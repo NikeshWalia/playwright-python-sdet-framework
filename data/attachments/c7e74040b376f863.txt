@@ -1,0 +1,20 @@
+10:51:31 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_claim_persistence.py::test_updating_a_draft_is_persisted
+10:51:31 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"645c8e06-bb20-4cb8-a613-25521fe56328","policy_number":"POL-1001","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"10000.00","is_active":true},{"id":"4eee7fd9-881a-4379-826e-230fc668b8f3","policy_number":"POL-1002","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"2500.00","is_active":true}]
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+10:51:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '645c8e06-bb20-4cb8-a613-25521fe56328', 'amount': '500.00', 'description': 'QA 02f913bf Friend employee fine more check personal instead.', 'incident_date': '2026-11-22'}
+  response: {"id":"6ecc095a-2171-49d5-b5d1-f33f194a1430","reference":"CLM-30915C15","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"500.00","description":"QA 02f913bf Friend employee fine more check personal instead.","incident_date":"2026-11-22","status":"DRAFT","created_at":"2026-11-29T10:51:31.117877Z","updated_at":"2026-11-29T10:51:31.117877Z","withdrawn_at":null,"decided_by_id":null}
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('6ecc095a-2171-49d5-b5d1-f33f194a1430',)
+  rows: 1
+10:51:31 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/6ecc095a-2171-49d5-b5d1-f33f194a1430 "HTTP/1.1 200 OK"
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/6ecc095a-2171-49d5-b5d1-f33f194a1430 -> 200 (8 ms)
+  request : {'description': 'Updated through the API'}
+  response: {"id":"6ecc095a-2171-49d5-b5d1-f33f194a1430","reference":"CLM-30915C15","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"500.00","description":"Updated through the API","incident_date":"2026-11-22","status":"DRAFT","created_at":"2026-11-29T10:51:31.117877Z","updated_at":"2026-11-29T10:51:31.130603Z","withdrawn_at":null,"decided_by_id":null}
+10:51:31 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('6ecc095a-2171-49d5-b5d1-f33f194a1430',)
+  rows: 1
+10:51:31 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_claim_persistence.py::test_updating_a_draft_is_persisted

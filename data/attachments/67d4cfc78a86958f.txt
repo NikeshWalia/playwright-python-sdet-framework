@@ -1,0 +1,28 @@
+10:51:27 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-start_review]
+10:51:27 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"645c8e06-bb20-4cb8-a613-25521fe56328","policy_number":"POL-1001","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"10000.00","is_active":true},{"id":"4eee7fd9-881a-4379-826e-230fc668b8f3","policy_number":"POL-1002","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"2500.00","is_active":true}]
+10:51:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '645c8e06-bb20-4cb8-a613-25521fe56328', 'amount': '100.00', 'description': 'QA 44d81e77 Religious exist know decade world.', 'incident_date': '2026-11-22'}
+  response: {"id":"0674abc5-1d7d-429a-a7f5-f557fa6c8e42","reference":"CLM-8BCF36C7","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 44d81e77 Religious exist know decade world.","incident_date":"2026-11-22","status":"DRAFT","created_at":"2026-11-29T10:51:27.783639Z","updated_at":"2026-11-29T10:51:27.783639Z","withdrawn_at":null,"decided_by_id":null}
+10:51:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions "HTTP/1.1 200 OK"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"0674abc5-1d7d-429a-a7f5-f557fa6c8e42","reference":"CLM-8BCF36C7","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 44d81e77 Religious exist know decade world.","incident_date":"2026-11-22","status":"SUBMITTED","created_at":"2026-11-29T10:51:27.783639Z","updated_at":"2026-11-29T10:51:27.795538Z","withdrawn_at":null,"decided_by_id":null}
+10:51:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions "HTTP/1.1 200 OK"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"0674abc5-1d7d-429a-a7f5-f557fa6c8e42","reference":"CLM-8BCF36C7","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 44d81e77 Religious exist know decade world.","incident_date":"2026-11-22","status":"UNDER_REVIEW","created_at":"2026-11-29T10:51:27.783639Z","updated_at":"2026-11-29T10:51:27.806017Z","withdrawn_at":null,"decided_by_id":null}
+10:51:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions "HTTP/1.1 200 OK"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions -> 200 (11 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"0674abc5-1d7d-429a-a7f5-f557fa6c8e42","reference":"CLM-8BCF36C7","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 44d81e77 Religious exist know decade world.","incident_date":"2026-11-22","status":"APPROVED","created_at":"2026-11-29T10:51:27.783639Z","updated_at":"2026-11-29T10:51:27.819656Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions "HTTP/1.1 409 Conflict"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42/transitions -> 409 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status APPROVED; it must be SUBMITTED."}
+10:51:27 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42 "HTTP/1.1 200 OK"
+10:51:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/0674abc5-1d7d-429a-a7f5-f557fa6c8e42 -> 200 (8 ms)
+  response: {"id":"0674abc5-1d7d-429a-a7f5-f557fa6c8e42","reference":"CLM-8BCF36C7","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 44d81e77 Religious exist know decade world.","incident_date":"2026-11-22","status":"APPROVED","created_at":"2026-11-29T10:51:27.783639Z","updated_at":"2026-11-29T10:51:27.819656Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:27 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-start_review]

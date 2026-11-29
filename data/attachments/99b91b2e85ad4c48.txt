@@ -1,0 +1,28 @@
+10:51:28 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-approve]
+10:51:28 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"645c8e06-bb20-4cb8-a613-25521fe56328","policy_number":"POL-1001","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"10000.00","is_active":true},{"id":"4eee7fd9-881a-4379-826e-230fc668b8f3","policy_number":"POL-1002","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"2500.00","is_active":true}]
+10:51:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '645c8e06-bb20-4cb8-a613-25521fe56328', 'amount': '100.00', 'description': 'QA 17d0b7ca Throw investment trial ready however.', 'incident_date': '2026-11-22'}
+  response: {"id":"2923c31c-59a1-47f8-aa3f-7a85cddccb58","reference":"CLM-D39845E6","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 17d0b7ca Throw investment trial ready however.","incident_date":"2026-11-22","status":"DRAFT","created_at":"2026-11-29T10:51:28.248507Z","updated_at":"2026-11-29T10:51:28.248507Z","withdrawn_at":null,"decided_by_id":null}
+10:51:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions "HTTP/1.1 200 OK"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"2923c31c-59a1-47f8-aa3f-7a85cddccb58","reference":"CLM-D39845E6","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 17d0b7ca Throw investment trial ready however.","incident_date":"2026-11-22","status":"SUBMITTED","created_at":"2026-11-29T10:51:28.248507Z","updated_at":"2026-11-29T10:51:28.256343Z","withdrawn_at":null,"decided_by_id":null}
+10:51:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions "HTTP/1.1 200 OK"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"2923c31c-59a1-47f8-aa3f-7a85cddccb58","reference":"CLM-D39845E6","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 17d0b7ca Throw investment trial ready however.","incident_date":"2026-11-22","status":"UNDER_REVIEW","created_at":"2026-11-29T10:51:28.248507Z","updated_at":"2026-11-29T10:51:28.264241Z","withdrawn_at":null,"decided_by_id":null}
+10:51:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions "HTTP/1.1 200 OK"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions -> 200 (10 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"2923c31c-59a1-47f8-aa3f-7a85cddccb58","reference":"CLM-D39845E6","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 17d0b7ca Throw investment trial ready however.","incident_date":"2026-11-22","status":"REJECTED","created_at":"2026-11-29T10:51:28.248507Z","updated_at":"2026-11-29T10:51:28.276249Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions "HTTP/1.1 409 Conflict"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58/transitions -> 409 (12 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status REJECTED; it must be UNDER_REVIEW."}
+10:51:28 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58 "HTTP/1.1 200 OK"
+10:51:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/2923c31c-59a1-47f8-aa3f-7a85cddccb58 -> 200 (7 ms)
+  response: {"id":"2923c31c-59a1-47f8-aa3f-7a85cddccb58","reference":"CLM-D39845E6","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"100.00","description":"QA 17d0b7ca Throw investment trial ready however.","incident_date":"2026-11-22","status":"REJECTED","created_at":"2026-11-29T10:51:28.248507Z","updated_at":"2026-11-29T10:51:28.276249Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:28 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-approve]

@@ -1,0 +1,26 @@
+10:51:23 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]
+10:51:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"645c8e06-bb20-4cb8-a613-25521fe56328","policy_number":"POL-1001","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"10000.00","is_active":true},{"id":"4eee7fd9-881a-4379-826e-230fc668b8f3","policy_number":"POL-1002","holder_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","coverage_limit":"2500.00","is_active":true}]
+10:51:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (49 ms)
+  request : {'policy_id': '645c8e06-bb20-4cb8-a613-25521fe56328', 'amount': '410.00', 'description': 'QA 02741f0c Morning laugh though sound sing lay.', 'incident_date': '2026-11-22'}
+  response: {"id":"3e0a7149-3021-4178-8bcd-725f0f4c869a","reference":"CLM-CE73EF22","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"410.00","description":"QA 02741f0c Morning laugh though sound sing lay.","incident_date":"2026-11-22","status":"DRAFT","created_at":"2026-11-29T10:51:23.686016Z","updated_at":"2026-11-29T10:51:23.686016Z","withdrawn_at":null,"decided_by_id":null}
+10:51:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions "HTTP/1.1 200 OK"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions -> 200 (26 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3e0a7149-3021-4178-8bcd-725f0f4c869a","reference":"CLM-CE73EF22","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"410.00","description":"QA 02741f0c Morning laugh though sound sing lay.","incident_date":"2026-11-22","status":"SUBMITTED","created_at":"2026-11-29T10:51:23.686016Z","updated_at":"2026-11-29T10:51:23.736101Z","withdrawn_at":null,"decided_by_id":null}
+10:51:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions "HTTP/1.1 200 OK"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions -> 200 (21 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"3e0a7149-3021-4178-8bcd-725f0f4c869a","reference":"CLM-CE73EF22","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"410.00","description":"QA 02741f0c Morning laugh though sound sing lay.","incident_date":"2026-11-22","status":"UNDER_REVIEW","created_at":"2026-11-29T10:51:23.686016Z","updated_at":"2026-11-29T10:51:23.762916Z","withdrawn_at":null,"decided_by_id":null}
+10:51:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions "HTTP/1.1 200 OK"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions -> 200 (39 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"3e0a7149-3021-4178-8bcd-725f0f4c869a","reference":"CLM-CE73EF22","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"410.00","description":"QA 02741f0c Morning laugh though sound sing lay.","incident_date":"2026-11-22","status":"APPROVED","created_at":"2026-11-29T10:51:23.686016Z","updated_at":"2026-11-29T10:51:23.783166Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions "HTTP/1.1 200 OK"
+10:51:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a/transitions -> 200 (39 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"3e0a7149-3021-4178-8bcd-725f0f4c869a","reference":"CLM-CE73EF22","policy_id":"645c8e06-bb20-4cb8-a613-25521fe56328","claimant_id":"1a28850c-7499-4252-bd78-9530b36dcbb7","amount":"410.00","description":"QA 02741f0c Morning laugh though sound sing lay.","incident_date":"2026-11-22","status":"PAID","created_at":"2026-11-29T10:51:23.686016Z","updated_at":"2026-11-29T10:51:23.824865Z","withdrawn_at":null,"decided_by_id":"cbbae8cf-4575-462b-b767-50a3f532e962"}
+10:51:23 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/3e0a7149-3021-4178-8bcd-725f0f4c869a
+10:51:23 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]
