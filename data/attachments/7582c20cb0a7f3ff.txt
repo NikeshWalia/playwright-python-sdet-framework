@@ -1,0 +1,26 @@
+12:05:52 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]
+12:05:52 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (16 ms)
+  response: [{"id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","policy_number":"POL-1001","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"10000.00","is_active":true},{"id":"5a306d88-74b0-4b68-984a-e5adfa859e24","policy_number":"POL-1002","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"2500.00","is_active":true}]
+12:05:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (17 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '410.00', 'description': 'QA a33dac66 Perform store Mrs film level crime budget boy.', 'incident_date': '2026-11-23'}
+  response: {"id":"570f5d55-1fbd-4c75-a3a4-9f9750764dd6","reference":"CLM-D846D7C7","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"410.00","description":"QA a33dac66 Perform store Mrs film level crime budget boy.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:52.793391Z","updated_at":"2026-11-30T12:05:52.793391Z","withdrawn_at":null,"decided_by_id":null}
+12:05:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions "HTTP/1.1 200 OK"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions -> 200 (16 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"570f5d55-1fbd-4c75-a3a4-9f9750764dd6","reference":"CLM-D846D7C7","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"410.00","description":"QA a33dac66 Perform store Mrs film level crime budget boy.","incident_date":"2026-11-23","status":"SUBMITTED","created_at":"2026-11-30T12:05:52.793391Z","updated_at":"2026-11-30T12:05:52.810401Z","withdrawn_at":null,"decided_by_id":null}
+12:05:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions "HTTP/1.1 200 OK"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions -> 200 (23 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"570f5d55-1fbd-4c75-a3a4-9f9750764dd6","reference":"CLM-D846D7C7","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"410.00","description":"QA a33dac66 Perform store Mrs film level crime budget boy.","incident_date":"2026-11-23","status":"UNDER_REVIEW","created_at":"2026-11-30T12:05:52.793391Z","updated_at":"2026-11-30T12:05:52.833534Z","withdrawn_at":null,"decided_by_id":null}
+12:05:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions "HTTP/1.1 200 OK"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions -> 200 (13 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"570f5d55-1fbd-4c75-a3a4-9f9750764dd6","reference":"CLM-D846D7C7","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"410.00","description":"QA a33dac66 Perform store Mrs film level crime budget boy.","incident_date":"2026-11-23","status":"APPROVED","created_at":"2026-11-30T12:05:52.793391Z","updated_at":"2026-11-30T12:05:52.851889Z","withdrawn_at":null,"decided_by_id":"57aab203-f699-40f8-9393-38fd2ef4078c"}
+12:05:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions "HTTP/1.1 200 OK"
+12:05:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6/transitions -> 200 (16 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"570f5d55-1fbd-4c75-a3a4-9f9750764dd6","reference":"CLM-D846D7C7","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"410.00","description":"QA a33dac66 Perform store Mrs film level crime budget boy.","incident_date":"2026-11-23","status":"PAID","created_at":"2026-11-30T12:05:52.793391Z","updated_at":"2026-11-30T12:05:52.865636Z","withdrawn_at":null,"decided_by_id":"57aab203-f699-40f8-9393-38fd2ef4078c"}
+12:05:52 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/570f5d55-1fbd-4c75-a3a4-9f9750764dd6
+12:05:53 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]

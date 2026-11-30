@@ -1,0 +1,32 @@
+12:05:59 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_every_transition_writes_exactly_one_audit_row
+12:05:59 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","policy_number":"POL-1001","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"10000.00","is_active":true},{"id":"5a306d88-74b0-4b68-984a-e5adfa859e24","policy_number":"POL-1002","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"2500.00","is_active":true}]
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+12:05:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '700.00', 'description': 'QA c5d9bf45 Art list customer range this north author.', 'incident_date': '2026-11-23'}
+  response: {"id":"8da6a17a-80bc-4e37-a626-3e07677f05fe","reference":"CLM-708D1951","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"700.00","description":"QA c5d9bf45 Art list customer range this north author.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:59.195955Z","updated_at":"2026-11-30T12:05:59.195955Z","withdrawn_at":null,"decided_by_id":null}
+12:05:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions "HTTP/1.1 200 OK"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"8da6a17a-80bc-4e37-a626-3e07677f05fe","reference":"CLM-708D1951","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"700.00","description":"QA c5d9bf45 Art list customer range this north author.","incident_date":"2026-11-23","status":"SUBMITTED","created_at":"2026-11-30T12:05:59.195955Z","updated_at":"2026-11-30T12:05:59.205078Z","withdrawn_at":null,"decided_by_id":null}
+12:05:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions "HTTP/1.1 200 OK"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"8da6a17a-80bc-4e37-a626-3e07677f05fe","reference":"CLM-708D1951","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"700.00","description":"QA c5d9bf45 Art list customer range this north author.","incident_date":"2026-11-23","status":"UNDER_REVIEW","created_at":"2026-11-30T12:05:59.195955Z","updated_at":"2026-11-30T12:05:59.213254Z","withdrawn_at":null,"decided_by_id":null}
+12:05:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions "HTTP/1.1 200 OK"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"8da6a17a-80bc-4e37-a626-3e07677f05fe","reference":"CLM-708D1951","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"700.00","description":"QA c5d9bf45 Art list customer range this north author.","incident_date":"2026-11-23","status":"APPROVED","created_at":"2026-11-30T12:05:59.195955Z","updated_at":"2026-11-30T12:05:59.221099Z","withdrawn_at":null,"decided_by_id":"57aab203-f699-40f8-9393-38fd2ef4078c"}
+12:05:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions "HTTP/1.1 200 OK"
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8da6a17a-80bc-4e37-a626-3e07677f05fe/transitions -> 200 (9 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"8da6a17a-80bc-4e37-a626-3e07677f05fe","reference":"CLM-708D1951","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"700.00","description":"QA c5d9bf45 Art list customer range this north author.","incident_date":"2026-11-23","status":"PAID","created_at":"2026-11-30T12:05:59.195955Z","updated_at":"2026-11-30T12:05:59.229537Z","withdrawn_at":null,"decided_by_id":"57aab203-f699-40f8-9393-38fd2ef4078c"}
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('8da6a17a-80bc-4e37-a626-3e07677f05fe',)
+  rows: 5
+12:05:59 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('8da6a17a-80bc-4e37-a626-3e07677f05fe',)
+  rows: 1
+12:05:59 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_every_transition_writes_exactly_one_audit_row

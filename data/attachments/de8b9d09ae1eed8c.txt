@@ -1,0 +1,25 @@
+12:05:50 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+12:05:50 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","policy_number":"POL-1001","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"10000.00","is_active":true},{"id":"5a306d88-74b0-4b68-984a-e5adfa859e24","policy_number":"POL-1002","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"2500.00","is_active":true}]
+12:05:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '250.00', 'description': 'QA df2b8d5c Talk evidence by very around forward because.', 'incident_date': '2026-11-23'}
+  response: {"id":"90fc27cc-7002-4926-afc6-bae2665d8a4b","reference":"CLM-CD1E3495","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"250.00","description":"QA df2b8d5c Talk evidence by very around forward because.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:50.207404Z","updated_at":"2026-11-30T12:05:50.207404Z","withdrawn_at":null,"decided_by_id":null}
+12:05:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '250.00', 'description': 'QA 226a5763 Foot across current recognize another trial sea near.', 'incident_date': '2026-11-23'}
+  response: {"id":"d2e552db-aa1e-43c8-bec0-468409654e76","reference":"CLM-6881EDAB","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"250.00","description":"QA 226a5763 Foot across current recognize another trial sea near.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:50.215526Z","updated_at":"2026-11-30T12:05:50.215526Z","withdrawn_at":null,"decided_by_id":null}
+12:05:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '250.00', 'description': 'QA 64313c14 Argue fish activity president east significant read.', 'incident_date': '2026-11-23'}
+  response: {"id":"e5af6929-9d10-4e43-95fc-9d8306411f9b","reference":"CLM-7FE642E5","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"250.00","description":"QA 64313c14 Argue fish activity president east significant read.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:50.223610Z","updated_at":"2026-11-30T12:05:50.223610Z","withdrawn_at":null,"decided_by_id":null}
+12:05:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '250.00', 'description': 'QA 911093a2 Wait remain unit next how country.', 'incident_date': '2026-11-23'}
+  response: {"id":"369da902-4aa1-433b-81cd-51081dafbc91","reference":"CLM-A4145FF4","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"250.00","description":"QA 911093a2 Wait remain unit next how country.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:50.232114Z","updated_at":"2026-11-30T12:05:50.232114Z","withdrawn_at":null,"decided_by_id":null}
+12:05:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+12:05:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'c3562f37-ebdf-49c1-9fb0-f6dc11f38dea', 'amount': '250.00', 'description': 'QA aa0fa9d8 However certain trip financial.', 'incident_date': '2026-11-23'}
+  response: {"id":"22980000-5246-46ef-a491-5238ceb6703f","reference":"CLM-29559132","policy_id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","claimant_id":"3736c6fc-6c08-439f-8395-4f116ab90220","amount":"250.00","description":"QA aa0fa9d8 However certain trip financial.","incident_date":"2026-11-23","status":"DRAFT","created_at":"2026-11-30T12:05:50.240475Z","updated_at":"2026-11-30T12:05:50.240475Z","withdrawn_at":null,"decided_by_id":null}
+12:05:50 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
