@@ -1,0 +1,9 @@
+19:46:19 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals]
+19:46:19 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+19:46:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"73195437-777d-46d4-92b5-387cea989ba7","policy_number":"POL-1001","holder_id":"bbed1d19-c4d1-4596-ada3-76db14d3f2d6","coverage_limit":"10000.00","is_active":true},{"id":"9b90f309-e799-454b-a885-1eda8ff61dfb","policy_number":"POL-1002","holder_id":"bbed1d19-c4d1-4596-ada3-76db14d3f2d6","coverage_limit":"2500.00","is_active":true}]
+19:46:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+19:46:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (5 ms)
+  request : {'policy_id': '73195437-777d-46d4-92b5-387cea989ba7', 'amount': '1.234', 'description': 'QA 88705d8b Sign science keep decision they forward.', 'incident_date': '2026-11-24'}
+  response: {"detail":[{"type":"decimal_max_places","loc":["body","amount"],"msg":"Decimal input should have no more than 2 decimal places","input":"1.234","ctx":{"decimal_places":2}}]}
+19:46:19 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals]

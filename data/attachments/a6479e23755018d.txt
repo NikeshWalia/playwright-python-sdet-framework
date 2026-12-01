@@ -1,9 +1,0 @@
-12:05:49 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_every_required_field_is_actually_required[policy_id]
-12:05:49 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-12:05:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
-  response: [{"id":"c3562f37-ebdf-49c1-9fb0-f6dc11f38dea","policy_number":"POL-1001","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"10000.00","is_active":true},{"id":"5a306d88-74b0-4b68-984a-e5adfa859e24","policy_number":"POL-1002","holder_id":"3736c6fc-6c08-439f-8395-4f116ab90220","coverage_limit":"2500.00","is_active":true}]
-12:05:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-12:05:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
-  request : {'amount': '250.00', 'description': 'QA fdc32d66 Course morning stage suddenly nearly ability program.', 'incident_date': '2026-11-23'}
-  response: {"detail":[{"type":"missing","loc":["body","policy_id"],"msg":"Field required","input":{"amount":"250.00","description":"QA fdc32d66 Course morning stage suddenly nearly ability program.","incident_date":"2026-11-23"}}]}
-12:05:50 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_every_required_field_is_actually_required[policy_id]
