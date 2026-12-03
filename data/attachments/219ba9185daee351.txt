@@ -1,0 +1,18 @@
+00:54:43 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
+00:54:43 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+00:54:43 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (9 ms)
+  response: [{"id":"6959e943-ddce-4380-9041-a59525b9b2d0","policy_number":"POL-1001","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"10000.00","is_active":true},{"id":"eb73d702-ab97-4857-bbe4-4d2ad4dbb5b7","policy_number":"POL-1002","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"2500.00","is_active":true}]
+00:54:43 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:43 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '5000.01', 'description': 'QA f133e863 Air TV tough tonight she among nation.', 'incident_date': '2026-11-26'}
+  response: {"id":"56e7fcbe-abd0-48c9-abde-e10a0d13f54d","reference":"CLM-8E536DC6","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"5000.01","description":"QA f133e863 Air TV tough tonight she among nation.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:43.442598Z","updated_at":"2026-12-03T00:54:43.442598Z","withdrawn_at":null,"decided_by_id":null}
+00:54:43 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/56e7fcbe-abd0-48c9-abde-e10a0d13f54d/transitions "HTTP/1.1 200 OK"
+00:54:43 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/56e7fcbe-abd0-48c9-abde-e10a0d13f54d/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"56e7fcbe-abd0-48c9-abde-e10a0d13f54d","reference":"CLM-8E536DC6","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"5000.01","description":"QA f133e863 Air TV tough tonight she among nation.","incident_date":"2026-11-26","status":"SUBMITTED","created_at":"2026-12-03T00:54:43.442598Z","updated_at":"2026-12-03T00:54:43.454548Z","withdrawn_at":null,"decided_by_id":null}
+00:54:43 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/56e7fcbe-abd0-48c9-abde-e10a0d13f54d/transitions "HTTP/1.1 200 OK"
+00:54:43 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/56e7fcbe-abd0-48c9-abde-e10a0d13f54d/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"56e7fcbe-abd0-48c9-abde-e10a0d13f54d","reference":"CLM-8E536DC6","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"5000.01","description":"QA f133e863 Air TV tough tonight she among nation.","incident_date":"2026-11-26","status":"UNDER_REVIEW","created_at":"2026-12-03T00:54:43.442598Z","updated_at":"2026-12-03T00:54:43.463631Z","withdrawn_at":null,"decided_by_id":null}
+00:54:43 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/56e7fcbe-abd0-48c9-abde-e10a0d13f54d
+00:54:43 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]

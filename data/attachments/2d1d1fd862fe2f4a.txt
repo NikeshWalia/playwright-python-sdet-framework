@@ -1,0 +1,31 @@
+00:54:47 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it
+00:54:47 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"6959e943-ddce-4380-9041-a59525b9b2d0","policy_number":"POL-1001","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"10000.00","is_active":true},{"id":"eb73d702-ab97-4857-bbe4-4d2ad4dbb5b7","policy_number":"POL-1002","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"2500.00","is_active":true}]
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('customer@example.com',)
+  rows: 1
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '700.00', 'description': 'QA a14b5f10 Citizen series effect social own single all.', 'incident_date': '2026-11-26'}
+  response: {"id":"173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed","reference":"CLM-A3C58A6B","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"700.00","description":"QA a14b5f10 Citizen series effect social own single all.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:47.534679Z","updated_at":"2026-12-03T00:54:47.534679Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions -> 200 (5 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed","reference":"CLM-A3C58A6B","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"700.00","description":"QA a14b5f10 Citizen series effect social own single all.","incident_date":"2026-11-26","status":"SUBMITTED","created_at":"2026-12-03T00:54:47.534679Z","updated_at":"2026-12-03T00:54:47.540851Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions -> 200 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed","reference":"CLM-A3C58A6B","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"700.00","description":"QA a14b5f10 Citizen series effect social own single all.","incident_date":"2026-11-26","status":"UNDER_REVIEW","created_at":"2026-12-03T00:54:47.534679Z","updated_at":"2026-12-03T00:54:47.546593Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed","reference":"CLM-A3C58A6B","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"700.00","description":"QA a14b5f10 Citizen series effect social own single all.","incident_date":"2026-11-26","status":"APPROVED","created_at":"2026-12-03T00:54:47.534679Z","updated_at":"2026-12-03T00:54:47.552468Z","withdrawn_at":null,"decided_by_id":"9735627a-99dc-4240-b442-b031c7290d23"}
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('173b39f2-dfbe-4b01-997d-1ba2c3cbc1ed',)
+  rows: 4
+00:54:47 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it

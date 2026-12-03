@@ -1,0 +1,25 @@
+00:54:38 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+00:54:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"6959e943-ddce-4380-9041-a59525b9b2d0","policy_number":"POL-1001","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"10000.00","is_active":true},{"id":"eb73d702-ab97-4857-bbe4-4d2ad4dbb5b7","policy_number":"POL-1002","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"2500.00","is_active":true}]
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '250.00', 'description': 'QA 4cb48b93 Pick successful care represent she skill increase.', 'incident_date': '2026-11-26'}
+  response: {"id":"00ec5883-7fda-4a31-908b-61ee788ea5c0","reference":"CLM-E267EFBC","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"250.00","description":"QA 4cb48b93 Pick successful care represent she skill increase.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:38.786135Z","updated_at":"2026-12-03T00:54:38.786135Z","withdrawn_at":null,"decided_by_id":null}
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '250.00', 'description': 'QA 18371dee Campaign garden somebody support.', 'incident_date': '2026-11-26'}
+  response: {"id":"6d4b159b-a99e-4a12-962f-8cb003c775af","reference":"CLM-C7FA90DF","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"250.00","description":"QA 18371dee Campaign garden somebody support.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:38.791543Z","updated_at":"2026-12-03T00:54:38.791543Z","withdrawn_at":null,"decided_by_id":null}
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '250.00', 'description': 'QA fa3a8a04 Debate evidence computer life dream network concern.', 'incident_date': '2026-11-26'}
+  response: {"id":"f9719f6c-a882-448e-9d21-b638762cb317","reference":"CLM-1573CD18","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"250.00","description":"QA fa3a8a04 Debate evidence computer life dream network concern.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:38.796889Z","updated_at":"2026-12-03T00:54:38.796889Z","withdrawn_at":null,"decided_by_id":null}
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '250.00', 'description': 'QA dcf18fe3 Machine through start yeah.', 'incident_date': '2026-11-26'}
+  response: {"id":"fc8ca9cf-8eb9-4443-a168-8ecd8a4ff298","reference":"CLM-CFE2EA42","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"250.00","description":"QA dcf18fe3 Machine through start yeah.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:38.802337Z","updated_at":"2026-12-03T00:54:38.802337Z","withdrawn_at":null,"decided_by_id":null}
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '250.00', 'description': 'QA e138a025 Activity tend while decision action indicate hand.', 'incident_date': '2026-11-26'}
+  response: {"id":"b0a3b4e3-de2d-409d-8545-b2fc15c7ef03","reference":"CLM-CF2029D4","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"250.00","description":"QA e138a025 Activity tend while decision action indicate hand.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:38.808045Z","updated_at":"2026-12-03T00:54:38.808045Z","withdrawn_at":null,"decided_by_id":null}
+00:54:38 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference

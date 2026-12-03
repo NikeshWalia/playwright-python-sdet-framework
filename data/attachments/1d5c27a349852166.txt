@@ -1,0 +1,9 @@
+00:54:38 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_non_numeric_amounts_are_rejected[comma-decimal-separator]
+00:54:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"6959e943-ddce-4380-9041-a59525b9b2d0","policy_number":"POL-1001","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"10000.00","is_active":true},{"id":"eb73d702-ab97-4857-bbe4-4d2ad4dbb5b7","policy_number":"POL-1002","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"2500.00","is_active":true}]
+00:54:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+00:54:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '12,50', 'description': 'QA 6e9afaef Act sometimes work industry risk.', 'incident_date': '2026-11-26'}
+  response: {"detail":[{"type":"decimal_parsing","loc":["body","amount"],"msg":"Input should be a valid decimal","input":"12,50"}]}
+00:54:38 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_non_numeric_amounts_are_rejected[comma-decimal-separator]

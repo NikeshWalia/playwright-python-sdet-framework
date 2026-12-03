@@ -1,0 +1,32 @@
+00:54:47 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_paying_the_same_claim_twice_is_refused
+00:54:47 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"6959e943-ddce-4380-9041-a59525b9b2d0","policy_number":"POL-1001","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"10000.00","is_active":true},{"id":"eb73d702-ab97-4857-bbe4-4d2ad4dbb5b7","policy_number":"POL-1002","holder_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","coverage_limit":"2500.00","is_active":true}]
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': '6959e943-ddce-4380-9041-a59525b9b2d0', 'amount': '300.00', 'description': 'QA 62b298e1 Listen simple and item federal recent.', 'incident_date': '2026-11-26'}
+  response: {"id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","reference":"CLM-B13DBFF7","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"300.00","description":"QA 62b298e1 Listen simple and item federal recent.","incident_date":"2026-11-26","status":"DRAFT","created_at":"2026-12-03T00:54:47.235222Z","updated_at":"2026-12-03T00:54:47.235222Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions -> 200 (12 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","reference":"CLM-B13DBFF7","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"300.00","description":"QA 62b298e1 Listen simple and item federal recent.","incident_date":"2026-11-26","status":"SUBMITTED","created_at":"2026-12-03T00:54:47.235222Z","updated_at":"2026-12-03T00:54:47.246877Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","reference":"CLM-B13DBFF7","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"300.00","description":"QA 62b298e1 Listen simple and item federal recent.","incident_date":"2026-11-26","status":"UNDER_REVIEW","created_at":"2026-12-03T00:54:47.235222Z","updated_at":"2026-12-03T00:54:47.257941Z","withdrawn_at":null,"decided_by_id":null}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","reference":"CLM-B13DBFF7","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"300.00","description":"QA 62b298e1 Listen simple and item federal recent.","incident_date":"2026-11-26","status":"APPROVED","created_at":"2026-12-03T00:54:47.235222Z","updated_at":"2026-12-03T00:54:47.266340Z","withdrawn_at":null,"decided_by_id":"9735627a-99dc-4240-b442-b031c7290d23"}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions -> 200 (8 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","reference":"CLM-B13DBFF7","policy_id":"6959e943-ddce-4380-9041-a59525b9b2d0","claimant_id":"a16ee5ae-3c4b-4fbf-ba90-7ea124cbb918","amount":"300.00","description":"QA 62b298e1 Listen simple and item federal recent.","incident_date":"2026-11-26","status":"PAID","created_at":"2026-12-03T00:54:47.235222Z","updated_at":"2026-12-03T00:54:47.273231Z","withdrawn_at":null,"decided_by_id":"9735627a-99dc-4240-b442-b031c7290d23"}
+00:54:47 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions "HTTP/1.1 409 Conflict"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/transitions -> 409 (4 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status PAID; it must be APPROVED."}
+00:54:47 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/payout "HTTP/1.1 200 OK"
+00:54:47 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/d7981d2d-af45-4dea-9e4d-be695f0ecbe4/payout -> 200 (5 ms)
+  response: {"id":"fe60f796-be39-4b47-9376-ed4c7d332317","claim_id":"d7981d2d-af45-4dea-9e4d-be695f0ecbe4","amount":"300.00","paid_by_id":"9735627a-99dc-4240-b442-b031c7290d23","paid_at":"2026-12-03T00:54:47.273231Z"}
+00:54:47 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_paying_the_same_claim_twice_is_refused
