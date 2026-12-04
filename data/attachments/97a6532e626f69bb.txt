@@ -1,0 +1,31 @@
+03:29:10 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it
+03:29:10 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","policy_number":"POL-1001","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"10000.00","is_active":true},{"id":"073eb416-5bf8-4ff9-b0d8-f37fc9313587","policy_number":"POL-1002","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"2500.00","is_active":true}]
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('customer@example.com',)
+  rows: 1
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+03:29:10 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f', 'amount': '700.00', 'description': 'QA ec9bebd8 Game after rule once small become.', 'incident_date': '2026-11-27'}
+  response: {"id":"445f51c2-3f05-4990-8eb6-c66e25d87ce8","reference":"CLM-8D6AD71A","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"700.00","description":"QA ec9bebd8 Game after rule once small become.","incident_date":"2026-11-27","status":"DRAFT","created_at":"2026-12-04T03:29:10.706957Z","updated_at":"2026-12-04T03:29:10.706957Z","withdrawn_at":null,"decided_by_id":null}
+03:29:10 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions "HTTP/1.1 200 OK"
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"445f51c2-3f05-4990-8eb6-c66e25d87ce8","reference":"CLM-8D6AD71A","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"700.00","description":"QA ec9bebd8 Game after rule once small become.","incident_date":"2026-11-27","status":"SUBMITTED","created_at":"2026-12-04T03:29:10.706957Z","updated_at":"2026-12-04T03:29:10.716080Z","withdrawn_at":null,"decided_by_id":null}
+03:29:10 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions "HTTP/1.1 200 OK"
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"445f51c2-3f05-4990-8eb6-c66e25d87ce8","reference":"CLM-8D6AD71A","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"700.00","description":"QA ec9bebd8 Game after rule once small become.","incident_date":"2026-11-27","status":"UNDER_REVIEW","created_at":"2026-12-04T03:29:10.706957Z","updated_at":"2026-12-04T03:29:10.724608Z","withdrawn_at":null,"decided_by_id":null}
+03:29:10 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions "HTTP/1.1 200 OK"
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/445f51c2-3f05-4990-8eb6-c66e25d87ce8/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"445f51c2-3f05-4990-8eb6-c66e25d87ce8","reference":"CLM-8D6AD71A","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"700.00","description":"QA ec9bebd8 Game after rule once small become.","incident_date":"2026-11-27","status":"APPROVED","created_at":"2026-12-04T03:29:10.706957Z","updated_at":"2026-12-04T03:29:10.733422Z","withdrawn_at":null,"decided_by_id":"5556c286-bcc3-42d2-b33e-c030cd4dd344"}
+03:29:10 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('445f51c2-3f05-4990-8eb6-c66e25d87ce8',)
+  rows: 4
+03:29:10 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it

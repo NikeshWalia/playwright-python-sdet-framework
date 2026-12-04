@@ -1,0 +1,26 @@
+03:29:04 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]
+03:29:04 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","policy_number":"POL-1001","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"10000.00","is_active":true},{"id":"073eb416-5bf8-4ff9-b0d8-f37fc9313587","policy_number":"POL-1002","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"2500.00","is_active":true}]
+03:29:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (23 ms)
+  request : {'policy_id': '96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f', 'amount': '410.00', 'description': 'QA af2cb0c7 Notice professor ahead provide.', 'incident_date': '2026-11-27'}
+  response: {"id":"0a7734f2-7f94-47c4-ad39-9857d444585d","reference":"CLM-14BD5CB6","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"410.00","description":"QA af2cb0c7 Notice professor ahead provide.","incident_date":"2026-11-27","status":"DRAFT","created_at":"2026-12-04T03:29:04.120743Z","updated_at":"2026-12-04T03:29:04.120743Z","withdrawn_at":null,"decided_by_id":null}
+03:29:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions "HTTP/1.1 200 OK"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"0a7734f2-7f94-47c4-ad39-9857d444585d","reference":"CLM-14BD5CB6","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"410.00","description":"QA af2cb0c7 Notice professor ahead provide.","incident_date":"2026-11-27","status":"SUBMITTED","created_at":"2026-12-04T03:29:04.120743Z","updated_at":"2026-12-04T03:29:04.140205Z","withdrawn_at":null,"decided_by_id":null}
+03:29:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions "HTTP/1.1 200 OK"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"0a7734f2-7f94-47c4-ad39-9857d444585d","reference":"CLM-14BD5CB6","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"410.00","description":"QA af2cb0c7 Notice professor ahead provide.","incident_date":"2026-11-27","status":"UNDER_REVIEW","created_at":"2026-12-04T03:29:04.120743Z","updated_at":"2026-12-04T03:29:04.150199Z","withdrawn_at":null,"decided_by_id":null}
+03:29:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions "HTTP/1.1 200 OK"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions -> 200 (14 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"0a7734f2-7f94-47c4-ad39-9857d444585d","reference":"CLM-14BD5CB6","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"410.00","description":"QA af2cb0c7 Notice professor ahead provide.","incident_date":"2026-11-27","status":"APPROVED","created_at":"2026-12-04T03:29:04.120743Z","updated_at":"2026-12-04T03:29:04.161279Z","withdrawn_at":null,"decided_by_id":"5556c286-bcc3-42d2-b33e-c030cd4dd344"}
+03:29:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions "HTTP/1.1 200 OK"
+03:29:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0a7734f2-7f94-47c4-ad39-9857d444585d/transitions -> 200 (13 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"0a7734f2-7f94-47c4-ad39-9857d444585d","reference":"CLM-14BD5CB6","policy_id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","claimant_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","amount":"410.00","description":"QA af2cb0c7 Notice professor ahead provide.","incident_date":"2026-11-27","status":"PAID","created_at":"2026-12-04T03:29:04.120743Z","updated_at":"2026-12-04T03:29:04.175311Z","withdrawn_at":null,"decided_by_id":"5556c286-bcc3-42d2-b33e-c030cd4dd344"}
+03:29:04 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/0a7734f2-7f94-47c4-ad39-9857d444585d
+03:29:04 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]
