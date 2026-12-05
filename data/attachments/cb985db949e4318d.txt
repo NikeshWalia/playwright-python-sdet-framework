@@ -1,0 +1,31 @@
+11:02:41 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_a_rejected_claim_is_never_paid
+11:02:41 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","policy_number":"POL-1001","holder_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","coverage_limit":"10000.00","is_active":true},{"id":"0746373d-368e-4840-ba1f-71d491e00dc8","policy_number":"POL-1002","holder_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","coverage_limit":"2500.00","is_active":true}]
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+11:02:41 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '7e463027-d5d9-431b-a3a2-e9a8ee2a96c4', 'amount': '800.00', 'description': 'QA 91cd7420 A part baby accept.', 'incident_date': '2026-11-28'}
+  response: {"id":"93c9307b-32d0-4a68-9d60-fe2510c7744f","reference":"CLM-14C20950","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"800.00","description":"QA 91cd7420 A part baby accept.","incident_date":"2026-11-28","status":"DRAFT","created_at":"2026-12-05T11:02:41.419904Z","updated_at":"2026-12-05T11:02:41.419904Z","withdrawn_at":null,"decided_by_id":null}
+11:02:41 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions "HTTP/1.1 200 OK"
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"93c9307b-32d0-4a68-9d60-fe2510c7744f","reference":"CLM-14C20950","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"800.00","description":"QA 91cd7420 A part baby accept.","incident_date":"2026-11-28","status":"SUBMITTED","created_at":"2026-12-05T11:02:41.419904Z","updated_at":"2026-12-05T11:02:41.425951Z","withdrawn_at":null,"decided_by_id":null}
+11:02:41 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions "HTTP/1.1 200 OK"
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions -> 200 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"93c9307b-32d0-4a68-9d60-fe2510c7744f","reference":"CLM-14C20950","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"800.00","description":"QA 91cd7420 A part baby accept.","incident_date":"2026-11-28","status":"UNDER_REVIEW","created_at":"2026-12-05T11:02:41.419904Z","updated_at":"2026-12-05T11:02:41.432011Z","withdrawn_at":null,"decided_by_id":null}
+11:02:41 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions "HTTP/1.1 200 OK"
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/93c9307b-32d0-4a68-9d60-fe2510c7744f/transitions -> 200 (5 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"93c9307b-32d0-4a68-9d60-fe2510c7744f","reference":"CLM-14C20950","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"800.00","description":"QA 91cd7420 A part baby accept.","incident_date":"2026-11-28","status":"REJECTED","created_at":"2026-12-05T11:02:41.419904Z","updated_at":"2026-12-05T11:02:41.437585Z","withdrawn_at":null,"decided_by_id":"1bd8f030-e524-444e-8a3f-d0d62c041b82"}
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('93c9307b-32d0-4a68-9d60-fe2510c7744f',)
+  rows: 1
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('93c9307b-32d0-4a68-9d60-fe2510c7744f',)
+  rows: 1
+11:02:41 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT coalesce(sum(amount), 0) FROM payouts WHERE claim_id = %s
+  params: ('93c9307b-32d0-4a68-9d60-fe2510c7744f',)
+  rows: 1
+11:02:41 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_a_rejected_claim_is_never_paid

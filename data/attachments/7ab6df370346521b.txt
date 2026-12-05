@@ -1,9 +1,0 @@
-03:29:00 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[wrong-format]
-03:29:00 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-03:29:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
-  response: [{"id":"96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f","policy_number":"POL-1001","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"10000.00","is_active":true},{"id":"073eb416-5bf8-4ff9-b0d8-f37fc9313587","policy_number":"POL-1002","holder_id":"fbb043b2-0c9a-48dc-b155-6f720b52174d","coverage_limit":"2500.00","is_active":true}]
-03:29:00 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-03:29:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (5 ms)
-  request : {'policy_id': '96daa2ed-cf5f-4292-bc04-9c8edf0e5c0f', 'amount': '250.00', 'description': 'QA c909fe7e Present any film those.', 'incident_date': '13/08/2026'}
-  response: {"detail":[{"type":"date_from_datetime_parsing","loc":["body","incident_date"],"msg":"Input should be a valid date or datetime, invalid character in year","input":"13/08/2026","ctx":{"error":"invalid character in year"}}]}
-03:29:00 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[wrong-format]
