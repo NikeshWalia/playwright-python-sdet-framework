@@ -1,0 +1,16 @@
+10:44:25 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]
+10:44:25 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:44:25 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (12 ms)
+  response: [{"id":"786c8347-f150-4838-a026-a2466f680024","policy_number":"POL-1001","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"10000.00","is_active":true},{"id":"b8a3c33f-7e31-4bd9-a529-bb107a2b7a85","policy_number":"POL-1002","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"2500.00","is_active":true}]
+10:44:25 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:44:25 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': '786c8347-f150-4838-a026-a2466f680024', 'amount': '250.00', 'description': 'QA 9c5683c4 Size indicate thing enjoy.', 'incident_date': '2026-11-29'}
+  response: {"id":"a82e17ab-8a6a-4ae8-aee8-f07b4fb78049","reference":"CLM-400AAF2C","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"250.00","description":"QA 9c5683c4 Size indicate thing enjoy.","incident_date":"2026-11-29","status":"DRAFT","created_at":"2026-12-06T10:44:25.863261Z","updated_at":"2026-12-06T10:44:25.863261Z","withdrawn_at":null,"decided_by_id":null}
+10:44:25 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/a82e17ab-8a6a-4ae8-aee8-f07b4fb78049 "HTTP/1.1 204 No Content"
+10:44:25 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/a82e17ab-8a6a-4ae8-aee8-f07b4fb78049 -> 204 (10 ms)
+  response: 
+10:44:25 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a82e17ab-8a6a-4ae8-aee8-f07b4fb78049/transitions "HTTP/1.1 409 Conflict"
+10:44:25 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a82e17ab-8a6a-4ae8-aee8-f07b4fb78049/transitions -> 409 (6 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status WITHDRAWN; it must be UNDER_REVIEW."}
+10:44:25 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]

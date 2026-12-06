@@ -1,5 +1,0 @@
-11:02:32 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
-11:02:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
-11:02:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (8 ms)
-  response: {"items":[{"id":"b0fa7bc0-2b64-4549-9188-073655916dd0","reference":"CLM-8153B5B6","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"1250.50","description":"QA 9829b489 Material ask great reduce meeting rest.","incident_date":"2026-11-28","status":"DRAFT","created_at":"2026-12-05T11:02:32.192383Z","updated_at":"2026-12-05T11:02:32.192383Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":50}
-11:02:32 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]

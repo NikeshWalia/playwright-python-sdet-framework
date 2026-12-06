@@ -1,0 +1,19 @@
+10:44:19 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_deactivating_a_user_immediately_ends_their_browser_session[chromium]
+10:44:19 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+10:44:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/users "HTTP/1.1 201 Created"
+10:44:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/users -> 201 (94 ms)
+  request : {'email': 'qa+09e45b2c@example.com', 'full_name': 'Donald Mcdaniel', 'role': 'CUSTOMER', 'password': 'Passw0rd!e2e-session'}
+  response: {"id":"0dc20f7a-cb5b-41a4-8998-87a74b7b6938","email":"qa+09e45b2c@example.com","full_name":"Donald Mcdaniel","role":"CUSTOMER","is_active":true,"created_at":"2026-12-06T10:44:19.216092Z"}
+10:44:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+10:44:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (82 ms)
+  request : {'email': 'qa+09e45b2c@example.com', 'password': 'Passw0rd!e2e-session'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwZGMyMGY3YS1jYjViLTQxYTQtODk5OC04N2E3NGI3YjY5MzgiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTY1NTM4NTksImV4cCI6MTc5NjU1NzQ1OX0.OCKYnwbnCbHseFcUcQXLB7iP38tZ1BRRu1i-U0b0axk","token_type":"bearer","expires_in":3600}
+10:44:19 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims
+10:44:19 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/users/0dc20f7a-cb5b-41a4-8998-87a74b7b6938 "HTTP/1.1 200 OK"
+10:44:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/users/0dc20f7a-cb5b-41a4-8998-87a74b7b6938 -> 200 (14 ms)
+  request : {'is_active': False}
+  response: {"id":"0dc20f7a-cb5b-41a4-8998-87a74b7b6938","email":"qa+09e45b2c@example.com","full_name":"Donald Mcdaniel","role":"CUSTOMER","is_active":false,"created_at":"2026-12-06T10:44:19.216092Z"}
+10:44:19 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('qa+09e45b2c@example.com',)
+  rows: 1
+10:44:19 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_deactivating_a_user_immediately_ends_their_browser_session[chromium]

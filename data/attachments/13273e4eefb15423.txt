@@ -1,0 +1,10 @@
+10:44:23 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claims_list.py::test_a_new_claim_is_absent_from_a_non_matching_status_filter[chromium]
+10:44:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:44:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"786c8347-f150-4838-a026-a2466f680024","policy_number":"POL-1001","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"10000.00","is_active":true},{"id":"b8a3c33f-7e31-4bd9-a529-bb107a2b7a85","policy_number":"POL-1002","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"2500.00","is_active":true}]
+10:44:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:44:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (16 ms)
+  request : {'policy_id': '786c8347-f150-4838-a026-a2466f680024', 'amount': '250.00', 'description': 'QA 46035841 Capital end road Mr easy though kid.', 'incident_date': '2026-11-29'}
+  response: {"id":"bf1dfefa-b2ef-4f8d-b4b4-7f9609c715ae","reference":"CLM-5434ECAF","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"250.00","description":"QA 46035841 Capital end road Mr easy though kid.","incident_date":"2026-11-29","status":"DRAFT","created_at":"2026-12-06T10:44:23.443181Z","updated_at":"2026-12-06T10:44:23.443181Z","withdrawn_at":null,"decided_by_id":null}
+10:44:23 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims
+10:44:23 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claims_list.py::test_a_new_claim_is_absent_from_a_non_matching_status_filter[chromium]

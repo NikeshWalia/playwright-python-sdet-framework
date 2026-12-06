@@ -1,0 +1,23 @@
+10:44:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+10:44:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (92 ms)
+  request : {'email': 'customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlNzZiN2JmMy1lN2Y1LTRjYjgtOTlhOC0yMzY0ZGJlM2MyYmUiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTY1NTM4NTcsImV4cCI6MTc5NjU1NzQ1N30.Z2D1w4Qpcovg8JNqRO_IbhuoyjE0HOGtQWSxpQKi8Jg","token_type":"bearer","expires_in":3600}
+10:44:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+10:44:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (77 ms)
+  request : {'email': 'adjuster@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MjcwYTYwNS1hNDcxLTQwN2ItYTcwNC0xZTk4MTJkNjcwMjIiLCJyb2xlIjoiQURKVVNURVIiLCJpYXQiOjE3OTY1NTM4NTcsImV4cCI6MTc5NjU1NzQ1N30._0CA8WOtTjGlzG8IcQ2wvoSY5jbsPeuZKux_azeu3gA","token_type":"bearer","expires_in":3600}
+10:44:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+10:44:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (86 ms)
+  request : {'email': 'admin@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZWJhNzhhNS00OTc3LTQ2ZjAtYmExOC02ZTY3OWZjZTg1MjYiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTY1NTM4NTgsImV4cCI6MTc5NjU1NzQ1OH0.btLYnBfUckyKlTaPJT-VzVBgQKWWDO6VFjpVb1dfoNY","token_type":"bearer","expires_in":3600}
+10:44:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+10:44:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (73 ms)
+  request : {'email': 'other.customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YTkwOTQ0Yy00ZmFkLTRlODgtOTQ1OC1kNmM5NzZkMjAwZDEiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTY1NTM4NTgsImV4cCI6MTc5NjU1NzQ1OH0.rCcTbuuxhX5Rl72ex6nfnw_pcOuGQWFeQHa2-uB-Ipk","token_type":"bearer","expires_in":3600}
+10:44:18 INFO     claimdesk_qa.tests._fixtures.browser Prepared storage states for customer, adjuster, admin, other_customer
+10:44:18 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_form.py::test_a_rejected_submission_keeps_what_the_user_typed[chromium]
+10:44:18 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/new
+10:44:18 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:44:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (12 ms)
+  response: [{"id":"786c8347-f150-4838-a026-a2466f680024","policy_number":"POL-1001","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"10000.00","is_active":true},{"id":"b8a3c33f-7e31-4bd9-a529-bb107a2b7a85","policy_number":"POL-1002","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"2500.00","is_active":true}]
+10:44:18 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_form.py::test_a_rejected_submission_keeps_what_the_user_typed[chromium]

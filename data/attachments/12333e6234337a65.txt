@@ -1,0 +1,26 @@
+10:44:19 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]
+10:44:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (14 ms)
+  response: [{"id":"786c8347-f150-4838-a026-a2466f680024","policy_number":"POL-1001","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"10000.00","is_active":true},{"id":"b8a3c33f-7e31-4bd9-a529-bb107a2b7a85","policy_number":"POL-1002","holder_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","coverage_limit":"2500.00","is_active":true}]
+10:44:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (22 ms)
+  request : {'policy_id': '786c8347-f150-4838-a026-a2466f680024', 'amount': '410.00', 'description': 'QA 5420697a Though data particularly prepare relate citizen.', 'incident_date': '2026-11-29'}
+  response: {"id":"52b4bb98-dffd-47e2-aede-f66690f20780","reference":"CLM-A713D9C3","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"410.00","description":"QA 5420697a Though data particularly prepare relate citizen.","incident_date":"2026-11-29","status":"DRAFT","created_at":"2026-12-06T10:44:20.058164Z","updated_at":"2026-12-06T10:44:20.058164Z","withdrawn_at":null,"decided_by_id":null}
+10:44:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions "HTTP/1.1 200 OK"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"52b4bb98-dffd-47e2-aede-f66690f20780","reference":"CLM-A713D9C3","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"410.00","description":"QA 5420697a Though data particularly prepare relate citizen.","incident_date":"2026-11-29","status":"SUBMITTED","created_at":"2026-12-06T10:44:20.058164Z","updated_at":"2026-12-06T10:44:20.076682Z","withdrawn_at":null,"decided_by_id":null}
+10:44:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions "HTTP/1.1 200 OK"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"52b4bb98-dffd-47e2-aede-f66690f20780","reference":"CLM-A713D9C3","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"410.00","description":"QA 5420697a Though data particularly prepare relate citizen.","incident_date":"2026-11-29","status":"UNDER_REVIEW","created_at":"2026-12-06T10:44:20.058164Z","updated_at":"2026-12-06T10:44:20.086834Z","withdrawn_at":null,"decided_by_id":null}
+10:44:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions "HTTP/1.1 200 OK"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions -> 200 (9 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"52b4bb98-dffd-47e2-aede-f66690f20780","reference":"CLM-A713D9C3","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"410.00","description":"QA 5420697a Though data particularly prepare relate citizen.","incident_date":"2026-11-29","status":"APPROVED","created_at":"2026-12-06T10:44:20.058164Z","updated_at":"2026-12-06T10:44:20.096979Z","withdrawn_at":null,"decided_by_id":"5270a605-a471-407b-a704-1e9812d67022"}
+10:44:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions "HTTP/1.1 200 OK"
+10:44:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/52b4bb98-dffd-47e2-aede-f66690f20780/transitions -> 200 (11 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"52b4bb98-dffd-47e2-aede-f66690f20780","reference":"CLM-A713D9C3","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"410.00","description":"QA 5420697a Though data particularly prepare relate citizen.","incident_date":"2026-11-29","status":"PAID","created_at":"2026-12-06T10:44:20.058164Z","updated_at":"2026-12-06T10:44:20.107071Z","withdrawn_at":null,"decided_by_id":"5270a605-a471-407b-a704-1e9812d67022"}
+10:44:20 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/52b4bb98-dffd-47e2-aede-f66690f20780
+10:44:20 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]

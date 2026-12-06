@@ -1,9 +1,0 @@
-11:02:32 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim
-11:02:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-11:02:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
-  response: [{"id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","policy_number":"POL-1001","holder_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","coverage_limit":"10000.00","is_active":true},{"id":"0746373d-368e-4840-ba1f-71d491e00dc8","policy_number":"POL-1002","holder_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","coverage_limit":"2500.00","is_active":true}]
-11:02:32 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
-11:02:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
-  request : {'policy_id': '7e463027-d5d9-431b-a3a2-e9a8ee2a96c4', 'amount': '250.00', 'description': 'QA ab54cb6a To foot great write.', 'incident_date': '2026-11-28', 'status': 'PAID', 'is_admin': True}
-  response: {"id":"51618f66-78e4-4ae9-8758-adae2d716470","reference":"CLM-D3A7FB47","policy_id":"7e463027-d5d9-431b-a3a2-e9a8ee2a96c4","claimant_id":"02d9e22d-3e5c-48f5-a281-77886b0f7f1a","amount":"250.00","description":"QA ab54cb6a To foot great write.","incident_date":"2026-11-28","status":"DRAFT","created_at":"2026-12-05T11:02:32.181050Z","updated_at":"2026-12-05T11:02:32.181050Z","withdrawn_at":null,"decided_by_id":null}
-11:02:32 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim
