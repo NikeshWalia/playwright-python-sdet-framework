@@ -1,0 +1,24 @@
+11:56:45 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[one-cent-above-limit]
+11:56:45 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","policy_number":"POL-1001","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"10000.00","is_active":true},{"id":"9e7c266f-57ed-4421-978b-66ca50b843aa","policy_number":"POL-1002","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"2500.00","is_active":true}]
+11:56:45 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '2a29ad4d-b2ad-44bf-9d55-33d9e3e83143', 'amount': '5000.01', 'description': 'QA 6a951726 Conference teacher herself go officer.', 'incident_date': '2026-11-30'}
+  response: {"id":"3b6e693a-901c-47b8-8ba2-c403f061217f","reference":"CLM-E78F88A8","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"5000.01","description":"QA 6a951726 Conference teacher herself go officer.","incident_date":"2026-11-30","status":"DRAFT","created_at":"2026-12-07T11:56:45.874725Z","updated_at":"2026-12-07T11:56:45.874725Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3b6e693a-901c-47b8-8ba2-c403f061217f","reference":"CLM-E78F88A8","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"5000.01","description":"QA 6a951726 Conference teacher herself go officer.","incident_date":"2026-11-30","status":"SUBMITTED","created_at":"2026-12-07T11:56:45.874725Z","updated_at":"2026-12-07T11:56:45.884866Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"3b6e693a-901c-47b8-8ba2-c403f061217f","reference":"CLM-E78F88A8","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"5000.01","description":"QA 6a951726 Conference teacher herself go officer.","incident_date":"2026-11-30","status":"UNDER_REVIEW","created_at":"2026-12-07T11:56:45.874725Z","updated_at":"2026-12-07T11:56:45.893618Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions "HTTP/1.1 403 Forbidden"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f/transitions -> 403 (5 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Amount 5000.01 exceeds the adjuster approval limit of 5000.00; an administrator must approve it."}
+11:56:45 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/3b6e693a-901c-47b8-8ba2-c403f061217f -> 200 (4 ms)
+  response: {"id":"3b6e693a-901c-47b8-8ba2-c403f061217f","reference":"CLM-E78F88A8","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"5000.01","description":"QA 6a951726 Conference teacher herself go officer.","incident_date":"2026-11-30","status":"UNDER_REVIEW","created_at":"2026-12-07T11:56:45.874725Z","updated_at":"2026-12-07T11:56:45.893618Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[one-cent-above-limit]

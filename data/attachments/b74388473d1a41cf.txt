@@ -1,0 +1,15 @@
+11:56:46 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_withdrawing_a_draft_moves_it_to_withdrawn_and_keeps_it_visible
+11:56:46 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+11:56:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","policy_number":"POL-1001","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"10000.00","is_active":true},{"id":"9e7c266f-57ed-4421-978b-66ca50b843aa","policy_number":"POL-1002","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"2500.00","is_active":true}]
+11:56:46 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+11:56:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '2a29ad4d-b2ad-44bf-9d55-33d9e3e83143', 'amount': '250.00', 'description': 'QA 4cfa0d92 Forget skill somebody simple about cost.', 'incident_date': '2026-11-30'}
+  response: {"id":"b839c6e1-7fbf-43b6-b3a2-494a9fbeb353","reference":"CLM-228AAD12","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"250.00","description":"QA 4cfa0d92 Forget skill somebody simple about cost.","incident_date":"2026-11-30","status":"DRAFT","created_at":"2026-12-07T11:56:46.427677Z","updated_at":"2026-12-07T11:56:46.427677Z","withdrawn_at":null,"decided_by_id":null}
+11:56:46 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/b839c6e1-7fbf-43b6-b3a2-494a9fbeb353 "HTTP/1.1 204 No Content"
+11:56:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/b839c6e1-7fbf-43b6-b3a2-494a9fbeb353 -> 204 (16 ms)
+  response: 
+11:56:46 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/b839c6e1-7fbf-43b6-b3a2-494a9fbeb353 "HTTP/1.1 200 OK"
+11:56:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/b839c6e1-7fbf-43b6-b3a2-494a9fbeb353 -> 200 (6 ms)
+  response: {"id":"b839c6e1-7fbf-43b6-b3a2-494a9fbeb353","reference":"CLM-228AAD12","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"250.00","description":"QA 4cfa0d92 Forget skill somebody simple about cost.","incident_date":"2026-11-30","status":"WITHDRAWN","created_at":"2026-12-07T11:56:46.427677Z","updated_at":"2026-12-07T11:56:46.439934Z","withdrawn_at":"2026-12-07T11:56:46.445952Z","decided_by_id":null}
+11:56:46 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_withdrawing_a_draft_moves_it_to_withdrawn_and_keeps_it_visible

@@ -1,2 +1,0 @@
-10:44:19 INFO    [qa-bbc26a0600] claimdesk_qa.claimdesk_qa.ui.base_page: Opening http://127.0.0.1:8000/claims
-10:44:20 INFO    [qa-bbc26a0600] claimdesk_qa.claimdesk_qa.ui.base_page: Opening http://127.0.0.1:8000/claims/ada4ce1c-635e-4bd7-93a9-49c6d34a977f

@@ -1,5 +1,0 @@
-10:44:15 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]
-10:44:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 "HTTP/1.1 200 OK"
-10:44:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 -> 200 (5 ms)
-  response: {"items":[{"id":"214b10ca-a51c-4432-860d-edd254e6b6fe","reference":"CLM-FB397518","policy_id":"786c8347-f150-4838-a026-a2466f680024","claimant_id":"e76b7bf3-e7f5-4cb8-99a8-2364dbe3c2be","amount":"250.00","description":"QA 5efc188c Step center marriage view land treat my technology.","incident_date":"2026-11-29","status":"WITHDRAWN","created_at":"2026-12-06T10:44:15.699173Z","updated_at":"2026-12-06T10:44:15.709305Z","withdrawn_at":"2026-12-06T10:44:15.711314Z","decided_by_id":null}],"page":1,"size":50,"total":1}
-10:44:15 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]

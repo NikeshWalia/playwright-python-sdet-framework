@@ -1,0 +1,19 @@
+11:56:45 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim
+11:56:45 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","policy_number":"POL-1001","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"10000.00","is_active":true},{"id":"9e7c266f-57ed-4421-978b-66ca50b843aa","policy_number":"POL-1002","holder_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","coverage_limit":"2500.00","is_active":true}]
+11:56:45 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': '2a29ad4d-b2ad-44bf-9d55-33d9e3e83143', 'amount': '250.00', 'description': 'QA 386a9b26 Center peace last dinner building field.', 'incident_date': '2026-11-30'}
+  response: {"id":"759b6804-4dea-4455-8fcc-09ccd73e0eac","reference":"CLM-BA087DC6","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"250.00","description":"QA 386a9b26 Center peace last dinner building field.","incident_date":"2026-11-30","status":"DRAFT","created_at":"2026-12-07T11:56:45.432447Z","updated_at":"2026-12-07T11:56:45.432447Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac "HTTP/1.1 404 Not Found"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac -> 404 (5 ms)
+  request : {'description': 'hijacked by another user'}
+  response: {"detail":"Claim not found"}
+11:56:45 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac "HTTP/1.1 404 Not Found"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac -> 404 (5 ms)
+  response: {"detail":"Claim not found"}
+11:56:45 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac "HTTP/1.1 200 OK"
+11:56:45 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/759b6804-4dea-4455-8fcc-09ccd73e0eac -> 200 (5 ms)
+  response: {"id":"759b6804-4dea-4455-8fcc-09ccd73e0eac","reference":"CLM-BA087DC6","policy_id":"2a29ad4d-b2ad-44bf-9d55-33d9e3e83143","claimant_id":"dfd2f8ac-8483-412b-9b49-8637fd69248d","amount":"250.00","description":"QA 386a9b26 Center peace last dinner building field.","incident_date":"2026-11-30","status":"DRAFT","created_at":"2026-12-07T11:56:45.432447Z","updated_at":"2026-12-07T11:56:45.432447Z","withdrawn_at":null,"decided_by_id":null}
+11:56:45 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim
