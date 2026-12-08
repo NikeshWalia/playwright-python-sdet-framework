@@ -1,0 +1,21 @@
+13:35:34 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_administrator_may_approve_above_the_adjuster_limit
+13:35:34 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:35:34 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","policy_number":"POL-1001","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"10000.00","is_active":true},{"id":"2249e6da-3e70-4aa7-af95-1d355a0dd206","policy_number":"POL-1002","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"2500.00","is_active":true}]
+13:35:34 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:35:34 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': 'fda55def-6fe9-4e78-841d-fddb4c821ac8', 'amount': '5000.01', 'description': 'QA 8632aff3 Sister society necessary career win three.', 'incident_date': '2026-12-01'}
+  response: {"id":"655922c3-de93-4b7e-807b-dd055ca8ef3b","reference":"CLM-BD458E1D","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"5000.01","description":"QA 8632aff3 Sister society necessary career win three.","incident_date":"2026-12-01","status":"DRAFT","created_at":"2026-12-08T13:35:34.990977Z","updated_at":"2026-12-08T13:35:34.990977Z","withdrawn_at":null,"decided_by_id":null}
+13:35:35 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions "HTTP/1.1 200 OK"
+13:35:35 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions -> 200 (5 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"655922c3-de93-4b7e-807b-dd055ca8ef3b","reference":"CLM-BD458E1D","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"5000.01","description":"QA 8632aff3 Sister society necessary career win three.","incident_date":"2026-12-01","status":"SUBMITTED","created_at":"2026-12-08T13:35:34.990977Z","updated_at":"2026-12-08T13:35:34.996901Z","withdrawn_at":null,"decided_by_id":null}
+13:35:35 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions "HTTP/1.1 200 OK"
+13:35:35 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions -> 200 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"655922c3-de93-4b7e-807b-dd055ca8ef3b","reference":"CLM-BD458E1D","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"5000.01","description":"QA 8632aff3 Sister society necessary career win three.","incident_date":"2026-12-01","status":"UNDER_REVIEW","created_at":"2026-12-08T13:35:34.990977Z","updated_at":"2026-12-08T13:35:35.003679Z","withdrawn_at":null,"decided_by_id":null}
+13:35:35 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions "HTTP/1.1 200 OK"
+13:35:35 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/655922c3-de93-4b7e-807b-dd055ca8ef3b/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"655922c3-de93-4b7e-807b-dd055ca8ef3b","reference":"CLM-BD458E1D","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"5000.01","description":"QA 8632aff3 Sister society necessary career win three.","incident_date":"2026-12-01","status":"APPROVED","created_at":"2026-12-08T13:35:34.990977Z","updated_at":"2026-12-08T13:35:35.009481Z","withdrawn_at":null,"decided_by_id":"04052958-c5a2-4729-94e1-b414ba903002"}
+13:35:35 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_administrator_may_approve_above_the_adjuster_limit

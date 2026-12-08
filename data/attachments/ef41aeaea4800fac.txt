@@ -1,0 +1,28 @@
+13:35:40 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-reject]
+13:35:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","policy_number":"POL-1001","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"10000.00","is_active":true},{"id":"2249e6da-3e70-4aa7-af95-1d355a0dd206","policy_number":"POL-1002","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"2500.00","is_active":true}]
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (14 ms)
+  request : {'policy_id': 'fda55def-6fe9-4e78-841d-fddb4c821ac8', 'amount': '100.00', 'description': 'QA 7b465628 Month issue administration time discover industry situation situation.', 'incident_date': '2026-12-01'}
+  response: {"id":"bac9a3ee-ac76-46b3-9424-96b9ba9ee996","reference":"CLM-5A70DFF5","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 7b465628 Month issue administration time discover industry situation situation.","incident_date":"2026-12-01","status":"DRAFT","created_at":"2026-12-08T13:35:40.482776Z","updated_at":"2026-12-08T13:35:40.482776Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"bac9a3ee-ac76-46b3-9424-96b9ba9ee996","reference":"CLM-5A70DFF5","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 7b465628 Month issue administration time discover industry situation situation.","incident_date":"2026-12-01","status":"SUBMITTED","created_at":"2026-12-08T13:35:40.482776Z","updated_at":"2026-12-08T13:35:40.496343Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"bac9a3ee-ac76-46b3-9424-96b9ba9ee996","reference":"CLM-5A70DFF5","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 7b465628 Month issue administration time discover industry situation situation.","incident_date":"2026-12-01","status":"UNDER_REVIEW","created_at":"2026-12-08T13:35:40.482776Z","updated_at":"2026-12-08T13:35:40.505230Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"bac9a3ee-ac76-46b3-9424-96b9ba9ee996","reference":"CLM-5A70DFF5","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 7b465628 Month issue administration time discover industry situation situation.","incident_date":"2026-12-01","status":"APPROVED","created_at":"2026-12-08T13:35:40.482776Z","updated_at":"2026-12-08T13:35:40.513188Z","withdrawn_at":null,"decided_by_id":"719a1740-2ec1-46eb-a300-d0885b558c5b"}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions "HTTP/1.1 409 Conflict"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996/transitions -> 409 (3 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status APPROVED; it must be UNDER_REVIEW."}
+13:35:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996 "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/bac9a3ee-ac76-46b3-9424-96b9ba9ee996 -> 200 (3 ms)
+  response: {"id":"bac9a3ee-ac76-46b3-9424-96b9ba9ee996","reference":"CLM-5A70DFF5","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 7b465628 Month issue administration time discover industry situation situation.","incident_date":"2026-12-01","status":"APPROVED","created_at":"2026-12-08T13:35:40.482776Z","updated_at":"2026-12-08T13:35:40.513188Z","withdrawn_at":null,"decided_by_id":"719a1740-2ec1-46eb-a300-d0885b558c5b"}
+13:35:40 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-reject]

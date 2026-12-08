@@ -1,0 +1,16 @@
+13:35:40 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]
+13:35:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","policy_number":"POL-1001","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"10000.00","is_active":true},{"id":"2249e6da-3e70-4aa7-af95-1d355a0dd206","policy_number":"POL-1002","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"2500.00","is_active":true}]
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'fda55def-6fe9-4e78-841d-fddb4c821ac8', 'amount': '250.00', 'description': 'QA f5ad24a4 Rate require discussion adult professor trouble political.', 'incident_date': '2026-12-01'}
+  response: {"id":"20fbd26f-c3b7-4972-8b8b-d34def922931","reference":"CLM-830A00F0","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"250.00","description":"QA f5ad24a4 Rate require discussion adult professor trouble political.","incident_date":"2026-12-01","status":"DRAFT","created_at":"2026-12-08T13:35:40.981577Z","updated_at":"2026-12-08T13:35:40.981577Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/20fbd26f-c3b7-4972-8b8b-d34def922931 "HTTP/1.1 204 No Content"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/20fbd26f-c3b7-4972-8b8b-d34def922931 -> 204 (5 ms)
+  response: 
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/20fbd26f-c3b7-4972-8b8b-d34def922931/transitions "HTTP/1.1 409 Conflict"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/20fbd26f-c3b7-4972-8b8b-d34def922931/transitions -> 409 (7 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status WITHDRAWN; it must be UNDER_REVIEW."}
+13:35:41 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]

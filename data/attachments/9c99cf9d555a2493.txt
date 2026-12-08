@@ -1,0 +1,32 @@
+13:35:40 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-start_review]
+13:35:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","policy_number":"POL-1001","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"10000.00","is_active":true},{"id":"2249e6da-3e70-4aa7-af95-1d355a0dd206","policy_number":"POL-1002","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"2500.00","is_active":true}]
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (4 ms)
+  request : {'policy_id': 'fda55def-6fe9-4e78-841d-fddb4c821ac8', 'amount': '100.00', 'description': 'QA 8abf0122 While toward least art first season.', 'incident_date': '2026-12-01'}
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"DRAFT","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.077840Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions -> 200 (4 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"SUBMITTED","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.082545Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions -> 200 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"UNDER_REVIEW","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.087121Z","withdrawn_at":null,"decided_by_id":null}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions -> 200 (9 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"APPROVED","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.092764Z","withdrawn_at":null,"decided_by_id":"719a1740-2ec1-46eb-a300-d0885b558c5b"}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"PAID","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.102720Z","withdrawn_at":null,"decided_by_id":"719a1740-2ec1-46eb-a300-d0885b558c5b"}
+13:35:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions "HTTP/1.1 409 Conflict"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89/transitions -> 409 (4 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status PAID; it must be SUBMITTED."}
+13:35:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89 "HTTP/1.1 200 OK"
+13:35:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/01fb022d-3f31-4ee6-98b2-900f58f2ed89 -> 200 (7 ms)
+  response: {"id":"01fb022d-3f31-4ee6-98b2-900f58f2ed89","reference":"CLM-E1AB7856","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"100.00","description":"QA 8abf0122 While toward least art first season.","incident_date":"2026-12-01","status":"PAID","created_at":"2026-12-08T13:35:40.077840Z","updated_at":"2026-12-08T13:35:40.102720Z","withdrawn_at":null,"decided_by_id":"719a1740-2ec1-46eb-a300-d0885b558c5b"}
+13:35:40 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-start_review]
