@@ -1,0 +1,2 @@
+15:19:05 INFO    [-] claimdesk_qa.tests.conftest: run_id=20261209-151904-db89 worker=gw1 env=ci base_url=http://127.0.0.1:8000
+15:19:06 INFO    [-] claimdesk_qa.claimdesk_qa.core.readiness: ClaimDesk at http://127.0.0.1:8000 became ready after 0.06s (1 attempt(s)): HTTP 200

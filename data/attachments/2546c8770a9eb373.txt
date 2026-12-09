@@ -1,9 +1,0 @@
-13:35:34 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_non_ascii_digits_are_normalised_rather_than_rejected[arabic-indic-digits]
-13:35:34 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-13:35:34 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
-  response: [{"id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","policy_number":"POL-1001","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"10000.00","is_active":true},{"id":"2249e6da-3e70-4aa7-af95-1d355a0dd206","policy_number":"POL-1002","holder_id":"646c1d69-4b4b-4536-af80-887a3328b783","coverage_limit":"2500.00","is_active":true}]
-13:35:34 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
-13:35:34 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
-  request : {'policy_id': 'fda55def-6fe9-4e78-841d-fddb4c821ac8', 'amount': '١٢٣', 'description': 'QA fd442ce8 Subject country second.', 'incident_date': '2026-12-01'}
-  response: {"id":"9c74e916-a103-469e-b157-92885a754f1c","reference":"CLM-4874113B","policy_id":"fda55def-6fe9-4e78-841d-fddb4c821ac8","claimant_id":"646c1d69-4b4b-4536-af80-887a3328b783","amount":"123.00","description":"QA fd442ce8 Subject country second.","incident_date":"2026-12-01","status":"DRAFT","created_at":"2026-12-08T13:35:34.661840Z","updated_at":"2026-12-08T13:35:34.661840Z","withdrawn_at":null,"decided_by_id":null}
-13:35:34 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_non_ascii_digits_are_normalised_rather_than_rejected[arabic-indic-digits]

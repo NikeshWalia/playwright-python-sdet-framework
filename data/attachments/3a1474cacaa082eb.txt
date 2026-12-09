@@ -1,0 +1,20 @@
+15:19:15 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-pay]
+15:19:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+15:19:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","policy_number":"POL-1001","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"10000.00","is_active":true},{"id":"66538cff-8a2a-4085-a9d8-dd31146d27c7","policy_number":"POL-1002","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"2500.00","is_active":true}]
+15:19:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '100.00', 'description': 'QA 117b8d05 Education manager artist memory myself once.', 'incident_date': '2026-12-02'}
+  response: {"id":"471848b4-4f14-4a20-962f-70ba752e0dfe","reference":"CLM-DEDA1C03","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"100.00","description":"QA 117b8d05 Education manager artist memory myself once.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:15.614523Z","updated_at":"2026-12-09T15:19:15.614523Z","withdrawn_at":null,"decided_by_id":null}
+15:19:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe/transitions "HTTP/1.1 200 OK"
+15:19:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe/transitions -> 200 (12 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"471848b4-4f14-4a20-962f-70ba752e0dfe","reference":"CLM-DEDA1C03","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"100.00","description":"QA 117b8d05 Education manager artist memory myself once.","incident_date":"2026-12-02","status":"SUBMITTED","created_at":"2026-12-09T15:19:15.614523Z","updated_at":"2026-12-09T15:19:15.626670Z","withdrawn_at":null,"decided_by_id":null}
+15:19:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe/transitions "HTTP/1.1 409 Conflict"
+15:19:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe/transitions -> 409 (6 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+15:19:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe "HTTP/1.1 200 OK"
+15:19:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/471848b4-4f14-4a20-962f-70ba752e0dfe -> 200 (4 ms)
+  response: {"id":"471848b4-4f14-4a20-962f-70ba752e0dfe","reference":"CLM-DEDA1C03","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"100.00","description":"QA 117b8d05 Education manager artist memory myself once.","incident_date":"2026-12-02","status":"SUBMITTED","created_at":"2026-12-09T15:19:15.614523Z","updated_at":"2026-12-09T15:19:15.626670Z","withdrawn_at":null,"decided_by_id":null}
+15:19:15 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-pay]

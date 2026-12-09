@@ -1,0 +1,5 @@
+15:19:06 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]
+15:19:06 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 "HTTP/1.1 200 OK"
+15:19:06 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 -> 200 (5 ms)
+  response: {"items":[{"id":"5f4a369f-0311-4158-a2db-d1d249eb5a36","reference":"CLM-28B69776","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA d0db471f Catch threat win star soldier view where.","incident_date":"2026-12-02","status":"WITHDRAWN","created_at":"2026-12-09T15:19:06.373349Z","updated_at":"2026-12-09T15:19:06.385400Z","withdrawn_at":"2026-12-09T15:19:06.387555Z","decided_by_id":null}],"page":1,"size":50,"total":1}
+15:19:06 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]

@@ -1,0 +1,12 @@
+15:19:06 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_a_customer_cannot_read_another_customers_claim
+15:19:06 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+15:19:06 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","policy_number":"POL-1001","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"10000.00","is_active":true},{"id":"66538cff-8a2a-4085-a9d8-dd31146d27c7","policy_number":"POL-1002","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"2500.00","is_active":true}]
+15:19:06 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:06 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA b228817e Both before add.', 'incident_date': '2026-12-02'}
+  response: {"id":"532e0eb4-7d96-46ad-81da-3bed90998c06","reference":"CLM-E567D2BC","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA b228817e Both before add.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:06.871153Z","updated_at":"2026-12-09T15:19:06.871153Z","withdrawn_at":null,"decided_by_id":null}
+15:19:06 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/532e0eb4-7d96-46ad-81da-3bed90998c06 "HTTP/1.1 404 Not Found"
+15:19:06 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/532e0eb4-7d96-46ad-81da-3bed90998c06 -> 404 (5 ms)
+  response: {"detail":"Claim not found"}
+15:19:06 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_a_customer_cannot_read_another_customers_claim

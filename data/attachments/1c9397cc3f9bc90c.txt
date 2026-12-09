@@ -1,0 +1,34 @@
+15:19:09 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]
+15:19:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (15 ms)
+  response: [{"id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","policy_number":"POL-1001","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"10000.00","is_active":true},{"id":"66538cff-8a2a-4085-a9d8-dd31146d27c7","policy_number":"POL-1002","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"2500.00","is_active":true}]
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+15:19:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '1975.25', 'description': 'QA bfc1381d Send together tax marriage pressure article open.', 'incident_date': '2026-12-02'}
+  response: {"id":"f5cb0fdb-1132-4692-bc23-44e11661f64d","reference":"CLM-734C72BC","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"1975.25","description":"QA bfc1381d Send together tax marriage pressure article open.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:09.408139Z","updated_at":"2026-12-09T15:19:09.408139Z","withdrawn_at":null,"decided_by_id":null}
+15:19:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f5cb0fdb-1132-4692-bc23-44e11661f64d/transitions "HTTP/1.1 200 OK"
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f5cb0fdb-1132-4692-bc23-44e11661f64d/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"f5cb0fdb-1132-4692-bc23-44e11661f64d","reference":"CLM-734C72BC","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"1975.25","description":"QA bfc1381d Send together tax marriage pressure article open.","incident_date":"2026-12-02","status":"SUBMITTED","created_at":"2026-12-09T15:19:09.408139Z","updated_at":"2026-12-09T15:19:09.420898Z","withdrawn_at":null,"decided_by_id":null}
+15:19:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f5cb0fdb-1132-4692-bc23-44e11661f64d/transitions "HTTP/1.1 200 OK"
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f5cb0fdb-1132-4692-bc23-44e11661f64d/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"f5cb0fdb-1132-4692-bc23-44e11661f64d","reference":"CLM-734C72BC","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"1975.25","description":"QA bfc1381d Send together tax marriage pressure article open.","incident_date":"2026-12-02","status":"UNDER_REVIEW","created_at":"2026-12-09T15:19:09.408139Z","updated_at":"2026-12-09T15:19:09.430669Z","withdrawn_at":null,"decided_by_id":null}
+15:19:09 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/f5cb0fdb-1132-4692-bc23-44e11661f64d
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('f5cb0fdb-1132-4692-bc23-44e11661f64d',)
+  rows: 1
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('f5cb0fdb-1132-4692-bc23-44e11661f64d',)
+  rows: 5
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('f5cb0fdb-1132-4692-bc23-44e11661f64d',)
+  rows: 1
+15:19:09 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('f5cb0fdb-1132-4692-bc23-44e11661f64d',)
+  rows: 1
+15:19:09 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]

@@ -1,0 +1,25 @@
+15:19:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+15:19:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","policy_number":"POL-1001","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"10000.00","is_active":true},{"id":"66538cff-8a2a-4085-a9d8-dd31146d27c7","policy_number":"POL-1002","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"2500.00","is_active":true}]
+15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA 457abc07 Long organization identify.', 'incident_date': '2026-12-02'}
+  response: {"id":"510ee75c-5b91-4482-8a8b-1b5797dbf467","reference":"CLM-D9A03D70","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA 457abc07 Long organization identify.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:07.712335Z","updated_at":"2026-12-09T15:19:07.712335Z","withdrawn_at":null,"decided_by_id":null}
+15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA edc46d60 Cold my into participant benefit.', 'incident_date': '2026-12-02'}
+  response: {"id":"ea58dee3-0bfb-4277-9495-203f9f0a0c92","reference":"CLM-CE6672C8","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA edc46d60 Cold my into participant benefit.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:07.722228Z","updated_at":"2026-12-09T15:19:07.722228Z","withdrawn_at":null,"decided_by_id":null}
+15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA e47c1236 Well Republican town onto material score effort.', 'incident_date': '2026-12-02'}
+  response: {"id":"6b773b42-1d6d-4658-b0d3-53e3642a4a4a","reference":"CLM-18C181FE","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA e47c1236 Well Republican town onto material score effort.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:07.730733Z","updated_at":"2026-12-09T15:19:07.730733Z","withdrawn_at":null,"decided_by_id":null}
+15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA 099b88d2 In minute people.', 'incident_date': '2026-12-02'}
+  response: {"id":"c118ac5e-02a2-4d40-ae26-ec348e81ce18","reference":"CLM-10DD03C9","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA 099b88d2 In minute people.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:07.742156Z","updated_at":"2026-12-09T15:19:07.742156Z","withdrawn_at":null,"decided_by_id":null}
+15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA d7ba9526 Green give window eight man.', 'incident_date': '2026-12-02'}
+  response: {"id":"5bfb8633-09ea-4a5f-88ee-618cf90f7692","reference":"CLM-B4AF095A","policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","claimant_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","amount":"250.00","description":"QA d7ba9526 Green give window eight man.","incident_date":"2026-12-02","status":"DRAFT","created_at":"2026-12-09T15:19:07.752347Z","updated_at":"2026-12-09T15:19:07.752347Z","withdrawn_at":null,"decided_by_id":null}
+15:19:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
