@@ -1,0 +1,21 @@
+17:08:57 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]
+17:08:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"51bb4bd1-3128-436e-9ab8-871da64654b7","policy_number":"POL-1001","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"10000.00","is_active":true},{"id":"4f72449a-f54e-4ba6-9872-6aa983355482","policy_number":"POL-1002","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"2500.00","is_active":true}]
+17:08:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (19 ms)
+  request : {'policy_id': '51bb4bd1-3128-436e-9ab8-871da64654b7', 'amount': '5000.00', 'description': 'QA dd070bce Great third garden go feel before hope.', 'incident_date': '2026-12-03'}
+  response: {"id":"fa21e13e-8ef9-497c-a92c-94483bdc2130","reference":"CLM-8C9F048E","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.00","description":"QA dd070bce Great third garden go feel before hope.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:08:57.937257Z","updated_at":"2026-12-10T17:08:57.937257Z","withdrawn_at":null,"decided_by_id":null}
+17:08:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions -> 200 (19 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"fa21e13e-8ef9-497c-a92c-94483bdc2130","reference":"CLM-8C9F048E","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.00","description":"QA dd070bce Great third garden go feel before hope.","incident_date":"2026-12-03","status":"SUBMITTED","created_at":"2026-12-10T17:08:57.937257Z","updated_at":"2026-12-10T17:08:57.954778Z","withdrawn_at":null,"decided_by_id":null}
+17:08:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"fa21e13e-8ef9-497c-a92c-94483bdc2130","reference":"CLM-8C9F048E","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.00","description":"QA dd070bce Great third garden go feel before hope.","incident_date":"2026-12-03","status":"UNDER_REVIEW","created_at":"2026-12-10T17:08:57.937257Z","updated_at":"2026-12-10T17:08:57.972240Z","withdrawn_at":null,"decided_by_id":null}
+17:08:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/fa21e13e-8ef9-497c-a92c-94483bdc2130/transitions -> 200 (12 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"fa21e13e-8ef9-497c-a92c-94483bdc2130","reference":"CLM-8C9F048E","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.00","description":"QA dd070bce Great third garden go feel before hope.","incident_date":"2026-12-03","status":"APPROVED","created_at":"2026-12-10T17:08:57.937257Z","updated_at":"2026-12-10T17:08:57.982983Z","withdrawn_at":null,"decided_by_id":"e6253dac-8257-44f7-be05-f11deb592ff8"}
+17:08:57 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]

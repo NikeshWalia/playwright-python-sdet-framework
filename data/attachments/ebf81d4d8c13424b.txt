@@ -1,0 +1,12 @@
+17:08:57 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_the_owner_can_read_their_own_claim
+17:08:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"51bb4bd1-3128-436e-9ab8-871da64654b7","policy_number":"POL-1001","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"10000.00","is_active":true},{"id":"4f72449a-f54e-4ba6-9872-6aa983355482","policy_number":"POL-1002","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"2500.00","is_active":true}]
+17:08:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (15 ms)
+  request : {'policy_id': '51bb4bd1-3128-436e-9ab8-871da64654b7', 'amount': '250.00', 'description': 'QA 47bdc271 Maybe real treat cup.', 'incident_date': '2026-12-03'}
+  response: {"id":"16208b2c-645d-49a1-8767-5c144f769641","reference":"CLM-CD44B86F","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"250.00","description":"QA 47bdc271 Maybe real treat cup.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:08:57.388483Z","updated_at":"2026-12-10T17:08:57.388483Z","withdrawn_at":null,"decided_by_id":null}
+17:08:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/16208b2c-645d-49a1-8767-5c144f769641 "HTTP/1.1 200 OK"
+17:08:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/16208b2c-645d-49a1-8767-5c144f769641 -> 200 (8 ms)
+  response: {"id":"16208b2c-645d-49a1-8767-5c144f769641","reference":"CLM-CD44B86F","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"250.00","description":"QA 47bdc271 Maybe real treat cup.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:08:57.388483Z","updated_at":"2026-12-10T17:08:57.388483Z","withdrawn_at":null,"decided_by_id":null}
+17:08:57 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_the_owner_can_read_their_own_claim

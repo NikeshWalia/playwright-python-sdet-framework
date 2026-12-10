@@ -1,0 +1,18 @@
+17:09:02 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
+17:09:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:09:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (10 ms)
+  response: [{"id":"51bb4bd1-3128-436e-9ab8-871da64654b7","policy_number":"POL-1001","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"10000.00","is_active":true},{"id":"4f72449a-f54e-4ba6-9872-6aa983355482","policy_number":"POL-1002","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"2500.00","is_active":true}]
+17:09:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:09:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (18 ms)
+  request : {'policy_id': '51bb4bd1-3128-436e-9ab8-871da64654b7', 'amount': '5000.01', 'description': 'QA 67084fa5 Store available exactly team policy.', 'incident_date': '2026-12-03'}
+  response: {"id":"49ae7ff0-0e47-464a-be93-e09b7d58766f","reference":"CLM-AF3C56EC","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.01","description":"QA 67084fa5 Store available exactly team policy.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:09:02.427321Z","updated_at":"2026-12-10T17:09:02.427321Z","withdrawn_at":null,"decided_by_id":null}
+17:09:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/49ae7ff0-0e47-464a-be93-e09b7d58766f/transitions "HTTP/1.1 200 OK"
+17:09:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/49ae7ff0-0e47-464a-be93-e09b7d58766f/transitions -> 200 (16 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"49ae7ff0-0e47-464a-be93-e09b7d58766f","reference":"CLM-AF3C56EC","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.01","description":"QA 67084fa5 Store available exactly team policy.","incident_date":"2026-12-03","status":"SUBMITTED","created_at":"2026-12-10T17:09:02.427321Z","updated_at":"2026-12-10T17:09:02.446942Z","withdrawn_at":null,"decided_by_id":null}
+17:09:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/49ae7ff0-0e47-464a-be93-e09b7d58766f/transitions "HTTP/1.1 200 OK"
+17:09:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/49ae7ff0-0e47-464a-be93-e09b7d58766f/transitions -> 200 (13 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"49ae7ff0-0e47-464a-be93-e09b7d58766f","reference":"CLM-AF3C56EC","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"5000.01","description":"QA 67084fa5 Store available exactly team policy.","incident_date":"2026-12-03","status":"UNDER_REVIEW","created_at":"2026-12-10T17:09:02.427321Z","updated_at":"2026-12-10T17:09:02.463292Z","withdrawn_at":null,"decided_by_id":null}
+17:09:02 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/49ae7ff0-0e47-464a-be93-e09b7d58766f
+17:09:02 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]

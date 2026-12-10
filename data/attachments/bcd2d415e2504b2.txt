@@ -1,0 +1,34 @@
+17:09:00 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]
+17:09:00 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:09:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (19 ms)
+  response: [{"id":"51bb4bd1-3128-436e-9ab8-871da64654b7","policy_number":"POL-1001","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"10000.00","is_active":true},{"id":"4f72449a-f54e-4ba6-9872-6aa983355482","policy_number":"POL-1002","holder_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","coverage_limit":"2500.00","is_active":true}]
+17:09:00 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+17:09:00 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:09:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (16 ms)
+  request : {'policy_id': '51bb4bd1-3128-436e-9ab8-871da64654b7', 'amount': '1975.25', 'description': 'QA 2432a7be Sister two off reason throw.', 'incident_date': '2026-12-03'}
+  response: {"id":"6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1","reference":"CLM-01036384","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"1975.25","description":"QA 2432a7be Sister two off reason throw.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:09:00.694718Z","updated_at":"2026-12-10T17:09:00.694718Z","withdrawn_at":null,"decided_by_id":null}
+17:09:00 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1/transitions "HTTP/1.1 200 OK"
+17:09:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1/transitions -> 200 (12 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1","reference":"CLM-01036384","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"1975.25","description":"QA 2432a7be Sister two off reason throw.","incident_date":"2026-12-03","status":"SUBMITTED","created_at":"2026-12-10T17:09:00.694718Z","updated_at":"2026-12-10T17:09:00.710989Z","withdrawn_at":null,"decided_by_id":null}
+17:09:00 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1/transitions "HTTP/1.1 200 OK"
+17:09:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1","reference":"CLM-01036384","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"1975.25","description":"QA 2432a7be Sister two off reason throw.","incident_date":"2026-12-03","status":"UNDER_REVIEW","created_at":"2026-12-10T17:09:00.694718Z","updated_at":"2026-12-10T17:09:00.722844Z","withdrawn_at":null,"decided_by_id":null}
+17:09:00 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1
+17:09:01 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+17:09:01 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1',)
+  rows: 1
+17:09:01 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1',)
+  rows: 5
+17:09:01 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1',)
+  rows: 1
+17:09:01 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1',)
+  rows: 1
+17:09:01 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]

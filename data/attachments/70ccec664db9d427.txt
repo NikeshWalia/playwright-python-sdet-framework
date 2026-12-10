@@ -1,9 +1,0 @@
-15:19:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_every_required_field_is_actually_required[incident_date]
-15:19:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
-  response: [{"id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","policy_number":"POL-1001","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"10000.00","is_active":true},{"id":"66538cff-8a2a-4085-a9d8-dd31146d27c7","policy_number":"POL-1002","holder_id":"0a16d7e0-0952-46e1-8d58-fac0b45bfc63","coverage_limit":"2500.00","is_active":true}]
-15:19:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-15:19:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (6 ms)
-  request : {'policy_id': '58fdd5ce-4b19-47fe-b286-d1a836e15807', 'amount': '250.00', 'description': 'QA 657d6b12 Natural forward military deal.'}
-  response: {"detail":[{"type":"missing","loc":["body","incident_date"],"msg":"Field required","input":{"policy_id":"58fdd5ce-4b19-47fe-b286-d1a836e15807","amount":"250.00","description":"QA 657d6b12 Natural forward military deal."}}]}
-15:19:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_every_required_field_is_actually_required[incident_date]
