@@ -1,0 +1,20 @@
+18:33:37 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-pay]
+18:33:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (10 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '100.00', 'description': 'QA d9c47e5d Situation generation similar take safe.', 'incident_date': '2026-12-04'}
+  response: {"id":"3e59b80f-da3c-428d-be9a-451b4dd8b346","reference":"CLM-E0C93955","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA d9c47e5d Situation generation similar take safe.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:37.616080Z","updated_at":"2026-12-11T18:33:37.616080Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346/transitions "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3e59b80f-da3c-428d-be9a-451b4dd8b346","reference":"CLM-E0C93955","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA d9c47e5d Situation generation similar take safe.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:37.616080Z","updated_at":"2026-12-11T18:33:37.627911Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346/transitions "HTTP/1.1 409 Conflict"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346/transitions -> 409 (7 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+18:33:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346 "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/3e59b80f-da3c-428d-be9a-451b4dd8b346 -> 200 (4 ms)
+  response: {"id":"3e59b80f-da3c-428d-be9a-451b4dd8b346","reference":"CLM-E0C93955","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA d9c47e5d Situation generation similar take safe.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:37.616080Z","updated_at":"2026-12-11T18:33:37.627911Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-pay]

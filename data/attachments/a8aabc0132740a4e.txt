@@ -1,0 +1,25 @@
+18:33:29 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+18:33:29 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA c9166efc Whose fast spring history staff cost could.', 'incident_date': '2026-12-04'}
+  response: {"id":"0f2d1c8a-2c69-4301-bf05-97df1a06a221","reference":"CLM-2F5ABC14","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA c9166efc Whose fast spring history staff cost could.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.505924Z","updated_at":"2026-12-11T18:33:29.505924Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA 45456a03 Man carry whom.', 'incident_date': '2026-12-04'}
+  response: {"id":"74f92f7f-99e8-4607-ae2e-a1412ffd980b","reference":"CLM-62379DA0","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA 45456a03 Man carry whom.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.516696Z","updated_at":"2026-12-11T18:33:29.516696Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (18 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA 99a1ca76 Computer property care generation operation in article.', 'incident_date': '2026-12-04'}
+  response: {"id":"e98d7855-d717-496c-8b06-9c17198a5aac","reference":"CLM-84CF60D8","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA 99a1ca76 Computer property care generation operation in article.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.530715Z","updated_at":"2026-12-11T18:33:29.530715Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA d97950eb Religious enter well full.', 'incident_date': '2026-12-04'}
+  response: {"id":"b29ab8ab-b7ea-4af5-9525-5445eddb3bb6","reference":"CLM-FF35B78E","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA d97950eb Religious enter well full.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.544787Z","updated_at":"2026-12-11T18:33:29.544787Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA b203585d Argue water coach heavy.', 'incident_date': '2026-12-04'}
+  response: {"id":"92d49c0d-5586-46fd-9615-5a48e6c72963","reference":"CLM-9514E7C4","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA b203585d Argue water coach heavy.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.556266Z","updated_at":"2026-12-11T18:33:29.556266Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference

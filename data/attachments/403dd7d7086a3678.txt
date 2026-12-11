@@ -1,0 +1,10 @@
+18:33:33 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claims_list.py::test_searching_narrows_the_table_to_one_claim[chromium]
+18:33:33 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:34 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:34 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (157 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '250.00', 'description': 'QA 9d8dc89c Benefit investment month head.', 'incident_date': '2026-12-04'}
+  response: {"id":"567fe1a4-7cc3-4600-99ea-41defef98316","reference":"CLM-E7C4833F","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"250.00","description":"QA 9d8dc89c Benefit investment month head.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:33.894490Z","updated_at":"2026-12-11T18:33:33.894490Z","withdrawn_at":null,"decided_by_id":null}
+18:33:34 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims
+18:33:34 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claims_list.py::test_searching_narrows_the_table_to_one_claim[chromium]

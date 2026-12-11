@@ -1,0 +1,6 @@
+18:33:28 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_auth.py::test_the_login_response_does_not_leak_the_password_hash
+18:33:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+18:33:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (78 ms)
+  request : {'email': 'customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMWFiNDZmOC1hZDg1LTQ1ODEtODE0Ni03YzA5YzZmYzliYWIiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTcwMTQwMDgsImV4cCI6MTc5NzAxNzYwOH0.x3z364_zfdN74GsEKiB1vk1ib_WwarWWFeP4WxqXMVU","token_type":"bearer","expires_in":3600}
+18:33:28 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_auth.py::test_the_login_response_does_not_leak_the_password_hash

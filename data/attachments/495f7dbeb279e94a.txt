@@ -1,0 +1,28 @@
+18:33:37 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_an_unpaid_claim_has_no_payout
+18:33:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (18 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '800.00', 'description': 'QA cad594ad Would plant eye seven front become.', 'incident_date': '2026-12-04'}
+  response: {"id":"6d29a724-f50c-4ce8-af40-8748ac032a6a","reference":"CLM-AA000718","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"800.00","description":"QA cad594ad Would plant eye seven front become.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:37.932156Z","updated_at":"2026-12-11T18:33:37.932156Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"6d29a724-f50c-4ce8-af40-8748ac032a6a","reference":"CLM-AA000718","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"800.00","description":"QA cad594ad Would plant eye seven front become.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:37.932156Z","updated_at":"2026-12-11T18:33:37.950937Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions -> 200 (23 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"6d29a724-f50c-4ce8-af40-8748ac032a6a","reference":"CLM-AA000718","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"800.00","description":"QA cad594ad Would plant eye seven front become.","incident_date":"2026-12-04","status":"UNDER_REVIEW","created_at":"2026-12-11T18:33:37.932156Z","updated_at":"2026-12-11T18:33:37.961428Z","withdrawn_at":null,"decided_by_id":null}
+18:33:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions "HTTP/1.1 200 OK"
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6d29a724-f50c-4ce8-af40-8748ac032a6a/transitions -> 200 (14 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"6d29a724-f50c-4ce8-af40-8748ac032a6a","reference":"CLM-AA000718","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"800.00","description":"QA cad594ad Would plant eye seven front become.","incident_date":"2026-12-04","status":"APPROVED","created_at":"2026-12-11T18:33:37.932156Z","updated_at":"2026-12-11T18:33:37.985980Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:37 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('6d29a724-f50c-4ce8-af40-8748ac032a6a',)
+  rows: 0
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('6d29a724-f50c-4ce8-af40-8748ac032a6a',)
+  rows: 1
+18:33:38 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_an_unpaid_claim_has_no_payout

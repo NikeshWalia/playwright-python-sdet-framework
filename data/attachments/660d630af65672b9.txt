@@ -1,0 +1,28 @@
+18:33:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-start_review]
+18:33:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (19 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '100.00', 'description': 'QA 9ef1f4f7 Form better fight Democrat bad work station.', 'incident_date': '2026-12-04'}
+  response: {"id":"cce10199-5411-4975-be84-9586fd944701","reference":"CLM-7CDD7A00","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA 9ef1f4f7 Form better fight Democrat bad work station.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:36.666067Z","updated_at":"2026-12-11T18:33:36.666067Z","withdrawn_at":null,"decided_by_id":null}
+18:33:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions "HTTP/1.1 200 OK"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions -> 200 (14 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"cce10199-5411-4975-be84-9586fd944701","reference":"CLM-7CDD7A00","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA 9ef1f4f7 Form better fight Democrat bad work station.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:36.666067Z","updated_at":"2026-12-11T18:33:36.686744Z","withdrawn_at":null,"decided_by_id":null}
+18:33:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions "HTTP/1.1 200 OK"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions -> 200 (27 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"cce10199-5411-4975-be84-9586fd944701","reference":"CLM-7CDD7A00","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA 9ef1f4f7 Form better fight Democrat bad work station.","incident_date":"2026-12-04","status":"UNDER_REVIEW","created_at":"2026-12-11T18:33:36.666067Z","updated_at":"2026-12-11T18:33:36.704109Z","withdrawn_at":null,"decided_by_id":null}
+18:33:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions "HTTP/1.1 200 OK"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions -> 200 (15 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"cce10199-5411-4975-be84-9586fd944701","reference":"CLM-7CDD7A00","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA 9ef1f4f7 Form better fight Democrat bad work station.","incident_date":"2026-12-04","status":"REJECTED","created_at":"2026-12-11T18:33:36.666067Z","updated_at":"2026-12-11T18:33:36.729481Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions "HTTP/1.1 409 Conflict"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701/transitions -> 409 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status REJECTED; it must be SUBMITTED."}
+18:33:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701 "HTTP/1.1 200 OK"
+18:33:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/cce10199-5411-4975-be84-9586fd944701 -> 200 (7 ms)
+  response: {"id":"cce10199-5411-4975-be84-9586fd944701","reference":"CLM-7CDD7A00","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"100.00","description":"QA 9ef1f4f7 Form better fight Democrat bad work station.","incident_date":"2026-12-04","status":"REJECTED","created_at":"2026-12-11T18:33:36.666067Z","updated_at":"2026-12-11T18:33:36.729481Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-start_review]

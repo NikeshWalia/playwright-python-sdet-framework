@@ -1,1 +1,0 @@
-17:09:00 INFO    [qa-d0dd60bc0c] claimdesk_qa.claimdesk_qa.ui.base_page: Opening http://127.0.0.1:8000/claims/6b5ce3b0-68ce-46e6-abec-020c0b7eb5a1

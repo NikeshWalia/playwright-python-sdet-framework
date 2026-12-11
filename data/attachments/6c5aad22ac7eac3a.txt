@@ -1,5 +1,0 @@
-17:08:58 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
-17:08:58 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
-17:08:58 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (11 ms)
-  response: {"items":[{"id":"aef5e8ae-ac08-47f9-88fa-cffda0e8756d","reference":"CLM-ACB25AF1","policy_id":"51bb4bd1-3128-436e-9ab8-871da64654b7","claimant_id":"5d447d75-ecab-4f7e-a204-6ad13e8b6dc5","amount":"250.00","description":"QA 3c9398cb Then well movie none either.","incident_date":"2026-12-03","status":"DRAFT","created_at":"2026-12-10T17:08:58.603167Z","updated_at":"2026-12-10T17:08:58.603167Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":58}
-17:08:58 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]

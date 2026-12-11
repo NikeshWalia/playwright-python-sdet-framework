@@ -1,0 +1,24 @@
+18:33:29 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]
+18:33:29 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (21 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '9999.99', 'description': 'QA 8ed29396 Way though media benefit different clear chance.', 'incident_date': '2026-12-04'}
+  response: {"id":"2fa08eb8-21b1-47df-a263-8f453961a08e","reference":"CLM-9629B041","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"9999.99","description":"QA 8ed29396 Way though media benefit different clear chance.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:29.222280Z","updated_at":"2026-12-11T18:33:29.222280Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions "HTTP/1.1 200 OK"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"2fa08eb8-21b1-47df-a263-8f453961a08e","reference":"CLM-9629B041","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"9999.99","description":"QA 8ed29396 Way though media benefit different clear chance.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:29.222280Z","updated_at":"2026-12-11T18:33:29.242435Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions "HTTP/1.1 200 OK"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"2fa08eb8-21b1-47df-a263-8f453961a08e","reference":"CLM-9629B041","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"9999.99","description":"QA 8ed29396 Way though media benefit different clear chance.","incident_date":"2026-12-04","status":"UNDER_REVIEW","created_at":"2026-12-11T18:33:29.222280Z","updated_at":"2026-12-11T18:33:29.252105Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions "HTTP/1.1 403 Forbidden"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e/transitions -> 403 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Amount 9999.99 exceeds the adjuster approval limit of 5000.00; an administrator must approve it."}
+18:33:29 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e "HTTP/1.1 200 OK"
+18:33:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/2fa08eb8-21b1-47df-a263-8f453961a08e -> 200 (5 ms)
+  response: {"id":"2fa08eb8-21b1-47df-a263-8f453961a08e","reference":"CLM-9629B041","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"9999.99","description":"QA 8ed29396 Way though media benefit different clear chance.","incident_date":"2026-12-04","status":"UNDER_REVIEW","created_at":"2026-12-11T18:33:29.222280Z","updated_at":"2026-12-11T18:33:29.252105Z","withdrawn_at":null,"decided_by_id":null}
+18:33:29 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]

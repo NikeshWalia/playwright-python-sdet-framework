@@ -1,1 +1,1 @@
-{"name":"ClaimDesk QA","stats":{"failed":0,"broken":0,"skipped":0,"passed":351,"unknown":0,"total":351},"status":"passed","duration":13808,"createdAt":1796922550240,"plugin":"Allure2","meta":{"reportId":"c364a948-1aa7-464e-a378-656114a619f9","singleFile":false}}
+{"name":"ClaimDesk QA","stats":{"failed":0,"broken":0,"skipped":0,"passed":351,"unknown":0,"total":351},"status":"passed","duration":11598,"createdAt":1797014019323,"plugin":"Allure2","meta":{"reportId":"57d49675-636c-43db-909d-e10fee44793d","singleFile":false}}

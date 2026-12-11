@@ -1,0 +1,36 @@
+18:33:38 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_paid_claim_cannot_be_edited
+18:33:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '300.00', 'description': 'QA f49b2801 Need strategy audience certain wall.', 'incident_date': '2026-12-04'}
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.201948Z","withdrawn_at":null,"decided_by_id":null}
+18:33:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.210765Z","withdrawn_at":null,"decided_by_id":null}
+18:33:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"UNDER_REVIEW","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.222353Z","withdrawn_at":null,"decided_by_id":null}
+18:33:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions -> 200 (10 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"APPROVED","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.233130Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e/transitions -> 200 (12 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"PAID","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.243181Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:38 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e "HTTP/1.1 409 Conflict"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e -> 409 (5 ms)
+  request : {'description': 'changed after payment'}
+  response: {"detail":"A claim in status PAID can no longer be edited."}
+18:33:38 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e "HTTP/1.1 409 Conflict"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e -> 409 (6 ms)
+  request : {'amount': '1.00'}
+  response: {"detail":"A claim in status PAID can no longer be edited."}
+18:33:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e "HTTP/1.1 200 OK"
+18:33:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/f61a4120-3f2a-40ab-87dd-4a90ad97e99e -> 200 (6 ms)
+  response: {"id":"f61a4120-3f2a-40ab-87dd-4a90ad97e99e","reference":"CLM-8BF2302A","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"300.00","description":"QA f49b2801 Need strategy audience certain wall.","incident_date":"2026-12-04","status":"PAID","created_at":"2026-12-11T18:33:38.201948Z","updated_at":"2026-12-11T18:33:38.243181Z","withdrawn_at":null,"decided_by_id":"a7ec6975-55ca-4080-944b-d8e673a1de11"}
+18:33:38 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_paid_claim_cannot_be_edited

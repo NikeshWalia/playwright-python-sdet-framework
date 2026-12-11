@@ -1,0 +1,14 @@
+18:33:31 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+18:33:31 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+18:33:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","policy_number":"POL-1001","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"10000.00","is_active":true},{"id":"00c34c6e-0976-423a-bcb3-5c2b4b9fa70e","policy_number":"POL-1002","holder_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","coverage_limit":"2500.00","is_active":true}]
+18:33:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+18:33:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (17 ms)
+  request : {'policy_id': 'd3c3ac3e-c4e5-4fb6-b8db-79c17278241f', 'amount': '820.00', 'description': 'QA ed3a6f2c Society against under perhaps case skin.', 'incident_date': '2026-12-04'}
+  response: {"id":"d61d829a-d6b7-4b09-a5b8-b236e5fc88d4","reference":"CLM-3B430E5D","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"820.00","description":"QA ed3a6f2c Society against under perhaps case skin.","incident_date":"2026-12-04","status":"DRAFT","created_at":"2026-12-11T18:33:31.083906Z","updated_at":"2026-12-11T18:33:31.083906Z","withdrawn_at":null,"decided_by_id":null}
+18:33:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d61d829a-d6b7-4b09-a5b8-b236e5fc88d4/transitions "HTTP/1.1 200 OK"
+18:33:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d61d829a-d6b7-4b09-a5b8-b236e5fc88d4/transitions -> 200 (16 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d61d829a-d6b7-4b09-a5b8-b236e5fc88d4","reference":"CLM-3B430E5D","policy_id":"d3c3ac3e-c4e5-4fb6-b8db-79c17278241f","claimant_id":"01ab46f8-ad85-4581-8146-7c09c6fc9bab","amount":"820.00","description":"QA ed3a6f2c Society against under perhaps case skin.","incident_date":"2026-12-04","status":"SUBMITTED","created_at":"2026-12-11T18:33:31.083906Z","updated_at":"2026-12-11T18:33:31.101496Z","withdrawn_at":null,"decided_by_id":null}
+18:33:31 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/d61d829a-d6b7-4b09-a5b8-b236e5fc88d4
+18:33:31 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
