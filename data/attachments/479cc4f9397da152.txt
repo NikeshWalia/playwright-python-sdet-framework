@@ -1,0 +1,16 @@
+17:12:37 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[approve]
+17:12:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA b2e1c06a Drop baby fish ever.', 'incident_date': '2026-12-05'}
+  response: {"id":"6a52e5bb-6b96-4e70-a494-65e0c617f5a5","reference":"CLM-41A4A91F","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA b2e1c06a Drop baby fish ever.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:37.354414Z","updated_at":"2026-12-12T17:12:37.354414Z","withdrawn_at":null,"decided_by_id":null}
+17:12:37 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/6a52e5bb-6b96-4e70-a494-65e0c617f5a5 "HTTP/1.1 204 No Content"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/6a52e5bb-6b96-4e70-a494-65e0c617f5a5 -> 204 (7 ms)
+  response: 
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6a52e5bb-6b96-4e70-a494-65e0c617f5a5/transitions "HTTP/1.1 409 Conflict"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6a52e5bb-6b96-4e70-a494-65e0c617f5a5/transitions -> 409 (10 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status WITHDRAWN; it must be UNDER_REVIEW."}
+17:12:37 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[approve]

@@ -1,2 +1,0 @@
-18:33:39 DEBUG    claimdesk_qa.tests.conftest start tests/framework/test_settings.py::test_dsn_is_built_correctly_and_url_encodes_the_password
-18:33:39 DEBUG    claimdesk_qa.tests.conftest end tests/framework/test_settings.py::test_dsn_is_built_correctly_and_url_encodes_the_password

@@ -1,0 +1,32 @@
+17:12:37 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-pay]
+17:12:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '100.00', 'description': 'QA 3b2fe823 Government picture news international clearly.', 'incident_date': '2026-12-05'}
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.229712Z","withdrawn_at":null,"decided_by_id":null}
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"SUBMITTED","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.237191Z","withdrawn_at":null,"decided_by_id":null}
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"UNDER_REVIEW","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.243556Z","withdrawn_at":null,"decided_by_id":null}
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"APPROVED","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.250649Z","withdrawn_at":null,"decided_by_id":"fa878f78-5801-4cbc-bb2e-1a983ec86f6f"}
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions -> 200 (6 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"PAID","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.257018Z","withdrawn_at":null,"decided_by_id":"fa878f78-5801-4cbc-bb2e-1a983ec86f6f"}
+17:12:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions "HTTP/1.1 409 Conflict"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4/transitions -> 409 (3 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status PAID; it must be APPROVED."}
+17:12:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4 "HTTP/1.1 200 OK"
+17:12:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/48361754-04b0-418d-a14d-62567db25cd4 -> 200 (3 ms)
+  response: {"id":"48361754-04b0-418d-a14d-62567db25cd4","reference":"CLM-D8E0B9C1","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 3b2fe823 Government picture news international clearly.","incident_date":"2026-12-05","status":"PAID","created_at":"2026-12-12T17:12:37.229712Z","updated_at":"2026-12-12T17:12:37.257018Z","withdrawn_at":null,"decided_by_id":"fa878f78-5801-4cbc-bb2e-1a983ec86f6f"}
+17:12:37 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-pay]

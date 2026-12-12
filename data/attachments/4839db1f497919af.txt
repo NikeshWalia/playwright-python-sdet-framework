@@ -1,0 +1,2 @@
+05:12:38 DEBUG    claimdesk_qa.tests.conftest start tests/framework/test_flakiness.py::test_a_mixed_marker_set_still_resolves
+05:12:38 DEBUG    claimdesk_qa.tests.conftest end tests/framework/test_flakiness.py::test_a_mixed_marker_set_still_resolves

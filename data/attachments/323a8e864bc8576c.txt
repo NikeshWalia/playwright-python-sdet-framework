@@ -1,0 +1,12 @@
+17:12:30 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_searching_finds_a_claim_the_test_created_itself
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA 5a7676b4 Plan grow fire human opportunity attention single.', 'incident_date': '2026-12-05'}
+  response: {"id":"e71d0c88-0799-4f1c-9a45-a40d02848586","reference":"CLM-CD281488","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 5a7676b4 Plan grow fire human opportunity attention single.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:30.520567Z","updated_at":"2026-12-12T17:12:30.520567Z","withdrawn_at":null,"decided_by_id":null}
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?q=5a7676b4 "HTTP/1.1 200 OK"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?q=5a7676b4 -> 200 (4 ms)
+  response: {"items":[{"id":"e71d0c88-0799-4f1c-9a45-a40d02848586","reference":"CLM-CD281488","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 5a7676b4 Plan grow fire human opportunity attention single.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:30.520567Z","updated_at":"2026-12-12T17:12:30.520567Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":20,"total":1}
+17:12:30 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_searching_finds_a_claim_the_test_created_itself

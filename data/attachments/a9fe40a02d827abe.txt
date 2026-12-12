@@ -1,0 +1,17 @@
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/health/ready "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA 72c3df6e What then discussion play station day prepare.', 'incident_date': '2026-12-05'}
+  response: {"id":"622b6d08-ca98-437b-acae-044ed0f6bb73","reference":"CLM-2E18FB53","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 72c3df6e What then discussion play station day prepare.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:30.347667Z","updated_at":"2026-12-12T17:12:30.347667Z","withdrawn_at":null,"decided_by_id":null}
+17:12:30 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/622b6d08-ca98-437b-acae-044ed0f6bb73 "HTTP/1.1 204 No Content"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/622b6d08-ca98-437b-acae-044ed0f6bb73 -> 204 (5 ms)
+  response: 
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/622b6d08-ca98-437b-acae-044ed0f6bb73/events "HTTP/1.1 200 OK"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/622b6d08-ca98-437b-acae-044ed0f6bb73/events -> 200 (5 ms)
+  response: [{"id":"7941423c-b6e7-49bd-bf89-dbf28ff1860a","claim_id":"622b6d08-ca98-437b-acae-044ed0f6bb73","actor_id":"09c2cb13-1455-4690-9f52-28853320f201","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-12T17:12:30.347667Z"},{"id":"f0c1b916-4f5a-4ff4-a7c2-3e8b02401369","claim_id":"622b6d08-ca98-437b-acae-044ed0f6bb73","actor_id":"09c2cb13-1455-4690-9f52-28853320f201","from_status":"DRAFT","to_status":"WITHDRAWN","note":null,"occurred_at":"2026-12-12T17:12:30.355254Z"}]
+17:12:30 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_withdrawal_is_recorded_in_the_audit_trail

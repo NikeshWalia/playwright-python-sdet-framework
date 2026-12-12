@@ -1,0 +1,19 @@
+17:12:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[DRAFT-cannot-start_review]
+17:12:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '100.00', 'description': 'QA a58112e3 Professor anything upon.', 'incident_date': '2026-12-05'}
+  response: {"id":"84acfc1f-b06f-4e95-9658-7ace19bff4c7","reference":"CLM-5EBAF7E8","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA a58112e3 Professor anything upon.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:36.291873Z","updated_at":"2026-12-12T17:12:36.291873Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7 "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7 -> 200 (4 ms)
+  response: {"id":"84acfc1f-b06f-4e95-9658-7ace19bff4c7","reference":"CLM-5EBAF7E8","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA a58112e3 Professor anything upon.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:36.291873Z","updated_at":"2026-12-12T17:12:36.291873Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7/transitions "HTTP/1.1 409 Conflict"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7/transitions -> 409 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status DRAFT; it must be SUBMITTED."}
+17:12:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7 "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/84acfc1f-b06f-4e95-9658-7ace19bff4c7 -> 200 (5 ms)
+  response: {"id":"84acfc1f-b06f-4e95-9658-7ace19bff4c7","reference":"CLM-5EBAF7E8","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA a58112e3 Professor anything upon.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:36.291873Z","updated_at":"2026-12-12T17:12:36.291873Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[DRAFT-cannot-start_review]

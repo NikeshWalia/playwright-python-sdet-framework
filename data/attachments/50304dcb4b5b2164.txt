@@ -1,0 +1,5 @@
+17:12:30 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]
+17:12:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 "HTTP/1.1 200 OK"
+17:12:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 -> 200 (4 ms)
+  response: {"items":[{"id":"622b6d08-ca98-437b-acae-044ed0f6bb73","reference":"CLM-2E18FB53","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 72c3df6e What then discussion play station day prepare.","incident_date":"2026-12-05","status":"WITHDRAWN","created_at":"2026-12-12T17:12:30.347667Z","updated_at":"2026-12-12T17:12:30.355254Z","withdrawn_at":"2026-12-12T17:12:30.356754Z","decided_by_id":null}],"page":1,"size":50,"total":1}
+17:12:30 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]

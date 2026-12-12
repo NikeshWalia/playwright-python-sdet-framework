@@ -1,0 +1,28 @@
+17:12:38 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_a_refused_transition_writes_no_audit_row
+17:12:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+17:12:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '700.00', 'description': 'QA 6ff4c28e Weight week expert choose skin race challenge husband.', 'incident_date': '2026-12-05'}
+  response: {"id":"837e591d-e1d8-425d-b4d0-d3f18ee75e60","reference":"CLM-AA34F41F","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"700.00","description":"QA 6ff4c28e Weight week expert choose skin race challenge husband.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:38.018381Z","updated_at":"2026-12-12T17:12:38.018381Z","withdrawn_at":null,"decided_by_id":null}
+17:12:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions "HTTP/1.1 200 OK"
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"837e591d-e1d8-425d-b4d0-d3f18ee75e60","reference":"CLM-AA34F41F","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"700.00","description":"QA 6ff4c28e Weight week expert choose skin race challenge husband.","incident_date":"2026-12-05","status":"SUBMITTED","created_at":"2026-12-12T17:12:38.018381Z","updated_at":"2026-12-12T17:12:38.025152Z","withdrawn_at":null,"decided_by_id":null}
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('837e591d-e1d8-425d-b4d0-d3f18ee75e60',)
+  rows: 1
+17:12:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions "HTTP/1.1 409 Conflict"
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions -> 409 (3 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+17:12:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions "HTTP/1.1 409 Conflict"
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/837e591d-e1d8-425d-b4d0-d3f18ee75e60/transitions -> 409 (4 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status SUBMITTED; it must be UNDER_REVIEW."}
+17:12:38 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('837e591d-e1d8-425d-b4d0-d3f18ee75e60',)
+  rows: 1
+17:12:38 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_a_refused_transition_writes_no_audit_row

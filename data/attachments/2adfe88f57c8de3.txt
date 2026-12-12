@@ -1,0 +1,28 @@
+17:12:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]
+17:12:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '100.00', 'description': 'QA 176f4bca Page newspaper trial be continue white than.', 'incident_date': '2026-12-05'}
+  response: {"id":"28fb72bc-ce60-42c4-84ae-1e883498bade","reference":"CLM-48D0E4DB","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 176f4bca Page newspaper trial be continue white than.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:36.660862Z","updated_at":"2026-12-12T17:12:36.660862Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"28fb72bc-ce60-42c4-84ae-1e883498bade","reference":"CLM-48D0E4DB","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 176f4bca Page newspaper trial be continue white than.","incident_date":"2026-12-05","status":"SUBMITTED","created_at":"2026-12-12T17:12:36.660862Z","updated_at":"2026-12-12T17:12:36.668380Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"28fb72bc-ce60-42c4-84ae-1e883498bade","reference":"CLM-48D0E4DB","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 176f4bca Page newspaper trial be continue white than.","incident_date":"2026-12-05","status":"UNDER_REVIEW","created_at":"2026-12-12T17:12:36.660862Z","updated_at":"2026-12-12T17:12:36.675991Z","withdrawn_at":null,"decided_by_id":null}
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"28fb72bc-ce60-42c4-84ae-1e883498bade","reference":"CLM-48D0E4DB","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 176f4bca Page newspaper trial be continue white than.","incident_date":"2026-12-05","status":"APPROVED","created_at":"2026-12-12T17:12:36.660862Z","updated_at":"2026-12-12T17:12:36.683091Z","withdrawn_at":null,"decided_by_id":"fa878f78-5801-4cbc-bb2e-1a983ec86f6f"}
+17:12:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions "HTTP/1.1 409 Conflict"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade/transitions -> 409 (3 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status APPROVED; it must be UNDER_REVIEW."}
+17:12:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade "HTTP/1.1 200 OK"
+17:12:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/28fb72bc-ce60-42c4-84ae-1e883498bade -> 200 (3 ms)
+  response: {"id":"28fb72bc-ce60-42c4-84ae-1e883498bade","reference":"CLM-48D0E4DB","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"100.00","description":"QA 176f4bca Page newspaper trial be continue white than.","incident_date":"2026-12-05","status":"APPROVED","created_at":"2026-12-12T17:12:36.660862Z","updated_at":"2026-12-12T17:12:36.683091Z","withdrawn_at":null,"decided_by_id":"fa878f78-5801-4cbc-bb2e-1a983ec86f6f"}
+17:12:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]

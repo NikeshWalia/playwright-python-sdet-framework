@@ -1,0 +1,25 @@
+17:12:31 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+17:12:31 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA b29076e1 During page entire enjoy hard popular must.', 'incident_date': '2026-12-05'}
+  response: {"id":"dbf32884-803f-4a9b-94b7-47e22bb5571e","reference":"CLM-CCBB1BEE","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA b29076e1 During page entire enjoy hard popular must.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:31.391852Z","updated_at":"2026-12-12T17:12:31.391852Z","withdrawn_at":null,"decided_by_id":null}
+17:12:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA ce6fd3e2 Time why sea fish such as hotel.', 'incident_date': '2026-12-05'}
+  response: {"id":"4dc93784-db14-4283-a2d5-52cf1104e04d","reference":"CLM-8FBE47FA","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA ce6fd3e2 Time why sea fish such as hotel.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:31.397298Z","updated_at":"2026-12-12T17:12:31.397298Z","withdrawn_at":null,"decided_by_id":null}
+17:12:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA 7a763dd8 Girl artist cultural prove culture resource more.', 'incident_date': '2026-12-05'}
+  response: {"id":"3fdb95d7-3990-46ff-a850-91ffb4960ef6","reference":"CLM-CDE09DCC","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 7a763dd8 Girl artist cultural prove culture resource more.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:31.402642Z","updated_at":"2026-12-12T17:12:31.402642Z","withdrawn_at":null,"decided_by_id":null}
+17:12:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA a4df004b That drug while campaign control growth loss.', 'incident_date': '2026-12-05'}
+  response: {"id":"b860f240-2e56-4e97-8d1f-61ef10c4862c","reference":"CLM-25A8C84D","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA a4df004b That drug while campaign control growth loss.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:31.408082Z","updated_at":"2026-12-12T17:12:31.408082Z","withdrawn_at":null,"decided_by_id":null}
+17:12:31 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:31 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '250.00', 'description': 'QA 04951117 Hour worker age.', 'incident_date': '2026-12-05'}
+  response: {"id":"1e5714ca-fe3e-404c-9c50-3fe1d0fc73d8","reference":"CLM-95FC696E","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"250.00","description":"QA 04951117 Hour worker age.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:31.413428Z","updated_at":"2026-12-12T17:12:31.413428Z","withdrawn_at":null,"decided_by_id":null}
+17:12:31 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference

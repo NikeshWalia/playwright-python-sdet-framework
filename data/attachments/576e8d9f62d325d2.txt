@@ -1,0 +1,18 @@
+17:12:33 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
+17:12:33 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:12:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","policy_number":"POL-1001","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"10000.00","is_active":true},{"id":"4a175314-313f-4bd4-be61-fadcf1e65777","policy_number":"POL-1002","holder_id":"09c2cb13-1455-4690-9f52-28853320f201","coverage_limit":"2500.00","is_active":true}]
+17:12:33 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:12:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'e3f6e577-33b6-4c70-bddc-c101ce521fa9', 'amount': '5000.01', 'description': 'QA 7068c0e7 Few price need box.', 'incident_date': '2026-12-05'}
+  response: {"id":"80217908-4f38-4f95-86c3-b3535efe2836","reference":"CLM-B4C58D6E","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"5000.01","description":"QA 7068c0e7 Few price need box.","incident_date":"2026-12-05","status":"DRAFT","created_at":"2026-12-12T17:12:33.599780Z","updated_at":"2026-12-12T17:12:33.599780Z","withdrawn_at":null,"decided_by_id":null}
+17:12:33 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/80217908-4f38-4f95-86c3-b3535efe2836/transitions "HTTP/1.1 200 OK"
+17:12:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/80217908-4f38-4f95-86c3-b3535efe2836/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"80217908-4f38-4f95-86c3-b3535efe2836","reference":"CLM-B4C58D6E","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"5000.01","description":"QA 7068c0e7 Few price need box.","incident_date":"2026-12-05","status":"SUBMITTED","created_at":"2026-12-12T17:12:33.599780Z","updated_at":"2026-12-12T17:12:33.610042Z","withdrawn_at":null,"decided_by_id":null}
+17:12:33 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/80217908-4f38-4f95-86c3-b3535efe2836/transitions "HTTP/1.1 200 OK"
+17:12:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/80217908-4f38-4f95-86c3-b3535efe2836/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"80217908-4f38-4f95-86c3-b3535efe2836","reference":"CLM-B4C58D6E","policy_id":"e3f6e577-33b6-4c70-bddc-c101ce521fa9","claimant_id":"09c2cb13-1455-4690-9f52-28853320f201","amount":"5000.01","description":"QA 7068c0e7 Few price need box.","incident_date":"2026-12-05","status":"UNDER_REVIEW","created_at":"2026-12-12T17:12:33.599780Z","updated_at":"2026-12-12T17:12:33.623137Z","withdrawn_at":null,"decided_by_id":null}
+17:12:33 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/80217908-4f38-4f95-86c3-b3535efe2836
+17:12:33 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
