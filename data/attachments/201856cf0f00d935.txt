@@ -1,0 +1,14 @@
+16:29:32 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+16:29:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+16:29:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","policy_number":"POL-1001","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"10000.00","is_active":true},{"id":"8e1f015d-95a1-47a5-8f24-2cccb7fc83ed","policy_number":"POL-1002","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"2500.00","is_active":true}]
+16:29:32 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+16:29:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (16 ms)
+  request : {'policy_id': 'c1b32b2a-9d6f-446b-a80a-349abc1da830', 'amount': '820.00', 'description': 'QA 5daa213f Fish social history seven environmental customer.', 'incident_date': '2026-12-06'}
+  response: {"id":"0eef1dfc-1ea9-4156-894b-b9524a033184","reference":"CLM-8FA7045B","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"820.00","description":"QA 5daa213f Fish social history seven environmental customer.","incident_date":"2026-12-06","status":"DRAFT","created_at":"2026-12-13T16:29:32.876679Z","updated_at":"2026-12-13T16:29:32.876679Z","withdrawn_at":null,"decided_by_id":null}
+16:29:32 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0eef1dfc-1ea9-4156-894b-b9524a033184/transitions "HTTP/1.1 200 OK"
+16:29:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0eef1dfc-1ea9-4156-894b-b9524a033184/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"0eef1dfc-1ea9-4156-894b-b9524a033184","reference":"CLM-8FA7045B","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"820.00","description":"QA 5daa213f Fish social history seven environmental customer.","incident_date":"2026-12-06","status":"SUBMITTED","created_at":"2026-12-13T16:29:32.876679Z","updated_at":"2026-12-13T16:29:32.892100Z","withdrawn_at":null,"decided_by_id":null}
+16:29:32 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/0eef1dfc-1ea9-4156-894b-b9524a033184
+16:29:33 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]

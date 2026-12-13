@@ -1,0 +1,29 @@
+16:29:40 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_the_audit_chain_has_no_gaps
+16:29:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","policy_number":"POL-1001","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"10000.00","is_active":true},{"id":"8e1f015d-95a1-47a5-8f24-2cccb7fc83ed","policy_number":"POL-1002","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"2500.00","is_active":true}]
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+16:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'c1b32b2a-9d6f-446b-a80a-349abc1da830', 'amount': '700.00', 'description': 'QA c263842d Environmental write toward keep.', 'incident_date': '2026-12-06'}
+  response: {"id":"3fab2524-9240-4ec6-b775-a7e6a8e48a75","reference":"CLM-42F429F1","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"700.00","description":"QA c263842d Environmental write toward keep.","incident_date":"2026-12-06","status":"DRAFT","created_at":"2026-12-13T16:29:40.589176Z","updated_at":"2026-12-13T16:29:40.589176Z","withdrawn_at":null,"decided_by_id":null}
+16:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions "HTTP/1.1 200 OK"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3fab2524-9240-4ec6-b775-a7e6a8e48a75","reference":"CLM-42F429F1","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"700.00","description":"QA c263842d Environmental write toward keep.","incident_date":"2026-12-06","status":"SUBMITTED","created_at":"2026-12-13T16:29:40.589176Z","updated_at":"2026-12-13T16:29:40.598543Z","withdrawn_at":null,"decided_by_id":null}
+16:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions "HTTP/1.1 200 OK"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"3fab2524-9240-4ec6-b775-a7e6a8e48a75","reference":"CLM-42F429F1","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"700.00","description":"QA c263842d Environmental write toward keep.","incident_date":"2026-12-06","status":"UNDER_REVIEW","created_at":"2026-12-13T16:29:40.589176Z","updated_at":"2026-12-13T16:29:40.608533Z","withdrawn_at":null,"decided_by_id":null}
+16:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions "HTTP/1.1 200 OK"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"3fab2524-9240-4ec6-b775-a7e6a8e48a75","reference":"CLM-42F429F1","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"700.00","description":"QA c263842d Environmental write toward keep.","incident_date":"2026-12-06","status":"APPROVED","created_at":"2026-12-13T16:29:40.589176Z","updated_at":"2026-12-13T16:29:40.617597Z","withdrawn_at":null,"decided_by_id":"d92dfe45-592a-49d2-b3a1-c92fc638d8ea"}
+16:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions "HTTP/1.1 200 OK"
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3fab2524-9240-4ec6-b775-a7e6a8e48a75/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"3fab2524-9240-4ec6-b775-a7e6a8e48a75","reference":"CLM-42F429F1","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"700.00","description":"QA c263842d Environmental write toward keep.","incident_date":"2026-12-06","status":"PAID","created_at":"2026-12-13T16:29:40.589176Z","updated_at":"2026-12-13T16:29:40.626449Z","withdrawn_at":null,"decided_by_id":"d92dfe45-592a-49d2-b3a1-c92fc638d8ea"}
+16:29:40 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('3fab2524-9240-4ec6-b775-a7e6a8e48a75',)
+  rows: 5
+16:29:40 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_the_audit_chain_has_no_gaps

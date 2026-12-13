@@ -1,0 +1,10 @@
+16:29:32 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]
+16:29:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+16:29:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (9 ms)
+  response: [{"id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","policy_number":"POL-1001","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"10000.00","is_active":true},{"id":"8e1f015d-95a1-47a5-8f24-2cccb7fc83ed","policy_number":"POL-1002","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"2500.00","is_active":true}]
+16:29:32 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+16:29:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (17 ms)
+  request : {'policy_id': 'c1b32b2a-9d6f-446b-a80a-349abc1da830', 'amount': '640.00', 'description': 'QA 00dd7f8c Worker full defense me guy business good.', 'incident_date': '2026-12-06'}
+  response: {"id":"2de71d10-5031-41ec-a437-84841f84fe50","reference":"CLM-4756883D","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"640.00","description":"QA 00dd7f8c Worker full defense me guy business good.","incident_date":"2026-12-06","status":"DRAFT","created_at":"2026-12-13T16:29:32.523904Z","updated_at":"2026-12-13T16:29:32.523904Z","withdrawn_at":null,"decided_by_id":null}
+16:29:32 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/2de71d10-5031-41ec-a437-84841f84fe50
+16:29:32 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]

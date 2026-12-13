@@ -1,0 +1,9 @@
+16:29:30 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim
+16:29:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+16:29:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","policy_number":"POL-1001","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"10000.00","is_active":true},{"id":"8e1f015d-95a1-47a5-8f24-2cccb7fc83ed","policy_number":"POL-1002","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"2500.00","is_active":true}]
+16:29:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+16:29:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'c1b32b2a-9d6f-446b-a80a-349abc1da830', 'amount': '250.00', 'description': 'QA 9b9ccb8c Door choose city prove wrong.', 'incident_date': '2026-12-06', 'status': 'PAID', 'is_admin': True}
+  response: {"id":"690b75df-dd9c-4adb-8027-7d38db3c7d72","reference":"CLM-C4D6A5F2","policy_id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","claimant_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","amount":"250.00","description":"QA 9b9ccb8c Door choose city prove wrong.","incident_date":"2026-12-06","status":"DRAFT","created_at":"2026-12-13T16:29:30.741661Z","updated_at":"2026-12-13T16:29:30.741661Z","withdrawn_at":null,"decided_by_id":null}
+16:29:30 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim
