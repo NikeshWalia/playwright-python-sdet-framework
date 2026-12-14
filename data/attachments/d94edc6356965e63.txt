@@ -1,0 +1,12 @@
+17:53:08 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_one_cent_over_the_coverage_limit_is_rejected
+17:53:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
+17:53:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
+17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (3 ms)
+  request : {'policy_id': '5c56abde-05bb-4d29-ba97-4c2401ecd2d3', 'amount': '2500.01', 'description': 'QA 3d1b7a7e Most away stage join decision such agency.', 'incident_date': '2026-12-07'}
+  response: {"detail":"Claim amount 2500.01 exceeds the policy coverage limit of 2500.00."}
+17:53:09 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_one_cent_over_the_coverage_limit_is_rejected

@@ -1,9 +1,0 @@
-16:29:30 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[far-future]
-16:29:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-16:29:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
-  response: [{"id":"c1b32b2a-9d6f-446b-a80a-349abc1da830","policy_number":"POL-1001","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"10000.00","is_active":true},{"id":"8e1f015d-95a1-47a5-8f24-2cccb7fc83ed","policy_number":"POL-1002","holder_id":"4ff42304-a898-46c8-ab13-c7cafdaf3c78","coverage_limit":"2500.00","is_active":true}]
-16:29:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-16:29:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (5 ms)
-  request : {'policy_id': 'c1b32b2a-9d6f-446b-a80a-349abc1da830', 'amount': '250.00', 'description': 'QA 8766f75b Edge everything success day region pattern up close.', 'incident_date': '2099-01-01'}
-  response: {"detail":[{"type":"value_error","loc":["body","incident_date"],"msg":"Value error, Incident date cannot be in the future.","input":"2099-01-01","ctx":{"error":{}}}]}
-16:29:30 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[far-future]

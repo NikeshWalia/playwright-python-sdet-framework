@@ -1,0 +1,24 @@
+17:53:09 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[one-cent-above-limit]
+17:53:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
+17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': '51deefa8-efcb-42df-8abd-d4c321672329', 'amount': '5000.01', 'description': 'QA 11e7df45 Nature effort nothing difficult family subject write.', 'incident_date': '2026-12-07'}
+  response: {"id":"795a1a23-3245-4ed4-9921-d298db876a15","reference":"CLM-5016CBC1","policy_id":"51deefa8-efcb-42df-8abd-d4c321672329","claimant_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","amount":"5000.01","description":"QA 11e7df45 Nature effort nothing difficult family subject write.","incident_date":"2026-12-07","status":"DRAFT","created_at":"2026-12-14T17:53:09.253794Z","updated_at":"2026-12-14T17:53:09.253794Z","withdrawn_at":null,"decided_by_id":null}
+17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"795a1a23-3245-4ed4-9921-d298db876a15","reference":"CLM-5016CBC1","policy_id":"51deefa8-efcb-42df-8abd-d4c321672329","claimant_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","amount":"5000.01","description":"QA 11e7df45 Nature effort nothing difficult family subject write.","incident_date":"2026-12-07","status":"SUBMITTED","created_at":"2026-12-14T17:53:09.253794Z","updated_at":"2026-12-14T17:53:09.261224Z","withdrawn_at":null,"decided_by_id":null}
+17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"795a1a23-3245-4ed4-9921-d298db876a15","reference":"CLM-5016CBC1","policy_id":"51deefa8-efcb-42df-8abd-d4c321672329","claimant_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","amount":"5000.01","description":"QA 11e7df45 Nature effort nothing difficult family subject write.","incident_date":"2026-12-07","status":"UNDER_REVIEW","created_at":"2026-12-14T17:53:09.253794Z","updated_at":"2026-12-14T17:53:09.268672Z","withdrawn_at":null,"decided_by_id":null}
+17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions "HTTP/1.1 403 Forbidden"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15/transitions -> 403 (4 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Amount 5000.01 exceeds the adjuster approval limit of 5000.00; an administrator must approve it."}
+17:53:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15 "HTTP/1.1 200 OK"
+17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/795a1a23-3245-4ed4-9921-d298db876a15 -> 200 (3 ms)
+  response: {"id":"795a1a23-3245-4ed4-9921-d298db876a15","reference":"CLM-5016CBC1","policy_id":"51deefa8-efcb-42df-8abd-d4c321672329","claimant_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","amount":"5000.01","description":"QA 11e7df45 Nature effort nothing difficult family subject write.","incident_date":"2026-12-07","status":"UNDER_REVIEW","created_at":"2026-12-14T17:53:09.253794Z","updated_at":"2026-12-14T17:53:09.268672Z","withdrawn_at":null,"decided_by_id":null}
+17:53:09 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[one-cent-above-limit]

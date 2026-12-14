@@ -1,0 +1,16 @@
+17:53:15 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[start_review]
+17:53:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:53:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (9 ms)
+  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
+17:53:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+17:53:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '51deefa8-efcb-42df-8abd-d4c321672329', 'amount': '250.00', 'description': 'QA 9dcae01d Rich occur material specific.', 'incident_date': '2026-12-07'}
+  response: {"id":"25a83ba5-ad25-4b8e-bc88-6c593435caab","reference":"CLM-FC4C7B0D","policy_id":"51deefa8-efcb-42df-8abd-d4c321672329","claimant_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","amount":"250.00","description":"QA 9dcae01d Rich occur material specific.","incident_date":"2026-12-07","status":"DRAFT","created_at":"2026-12-14T17:53:15.871522Z","updated_at":"2026-12-14T17:53:15.871522Z","withdrawn_at":null,"decided_by_id":null}
+17:53:15 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/25a83ba5-ad25-4b8e-bc88-6c593435caab "HTTP/1.1 204 No Content"
+17:53:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/25a83ba5-ad25-4b8e-bc88-6c593435caab -> 204 (6 ms)
+  response: 
+17:53:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/25a83ba5-ad25-4b8e-bc88-6c593435caab/transitions "HTTP/1.1 409 Conflict"
+17:53:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/25a83ba5-ad25-4b8e-bc88-6c593435caab/transitions -> 409 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status WITHDRAWN; it must be SUBMITTED."}
+17:53:15 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[start_review]

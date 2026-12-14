@@ -1,0 +1,6 @@
+17:53:12 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_form.py::test_a_description_below_the_minimum_length_is_rejected[chromium]
+17:53:13 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/new
+17:53:13 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+17:53:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (17 ms)
+  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
+17:53:13 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_form.py::test_a_description_below_the_minimum_length_is_rejected[chromium]
