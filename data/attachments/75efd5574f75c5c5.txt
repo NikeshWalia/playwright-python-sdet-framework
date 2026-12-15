@@ -1,0 +1,28 @@
+22:00:16 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]
+22:00:16 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '100.00', 'description': 'QA de17f8bf Give here school Congress fear.', 'incident_date': '2026-12-08'}
+  response: {"id":"58557f00-e155-404d-91fe-465c19121fbf","reference":"CLM-D361C837","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA de17f8bf Give here school Congress fear.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:16.558569Z","updated_at":"2026-12-15T22:00:16.558569Z","withdrawn_at":null,"decided_by_id":null}
+22:00:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions "HTTP/1.1 200 OK"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"58557f00-e155-404d-91fe-465c19121fbf","reference":"CLM-D361C837","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA de17f8bf Give here school Congress fear.","incident_date":"2026-12-08","status":"SUBMITTED","created_at":"2026-12-15T22:00:16.558569Z","updated_at":"2026-12-15T22:00:16.567248Z","withdrawn_at":null,"decided_by_id":null}
+22:00:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions "HTTP/1.1 200 OK"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"58557f00-e155-404d-91fe-465c19121fbf","reference":"CLM-D361C837","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA de17f8bf Give here school Congress fear.","incident_date":"2026-12-08","status":"UNDER_REVIEW","created_at":"2026-12-15T22:00:16.558569Z","updated_at":"2026-12-15T22:00:16.576315Z","withdrawn_at":null,"decided_by_id":null}
+22:00:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions "HTTP/1.1 200 OK"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"58557f00-e155-404d-91fe-465c19121fbf","reference":"CLM-D361C837","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA de17f8bf Give here school Congress fear.","incident_date":"2026-12-08","status":"APPROVED","created_at":"2026-12-15T22:00:16.558569Z","updated_at":"2026-12-15T22:00:16.583280Z","withdrawn_at":null,"decided_by_id":"316b7081-f28b-4355-892c-ed16b391094a"}
+22:00:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions "HTTP/1.1 409 Conflict"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf/transitions -> 409 (4 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status APPROVED; it must be UNDER_REVIEW."}
+22:00:16 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf "HTTP/1.1 200 OK"
+22:00:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/58557f00-e155-404d-91fe-465c19121fbf -> 200 (3 ms)
+  response: {"id":"58557f00-e155-404d-91fe-465c19121fbf","reference":"CLM-D361C837","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA de17f8bf Give here school Congress fear.","incident_date":"2026-12-08","status":"APPROVED","created_at":"2026-12-15T22:00:16.558569Z","updated_at":"2026-12-15T22:00:16.583280Z","withdrawn_at":null,"decided_by_id":"316b7081-f28b-4355-892c-ed16b391094a"}
+22:00:16 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]

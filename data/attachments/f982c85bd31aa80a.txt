@@ -1,0 +1,21 @@
+22:00:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[far-below-limit]
+22:00:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '0.01', 'description': 'QA 8c94964c Pattern cut become stock.', 'incident_date': '2026-12-08'}
+  response: {"id":"95577021-5e5c-4194-89da-db8d350d7df1","reference":"CLM-F46A00E5","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"0.01","description":"QA 8c94964c Pattern cut become stock.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:07.574814Z","updated_at":"2026-12-15T22:00:07.574814Z","withdrawn_at":null,"decided_by_id":null}
+22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions "HTTP/1.1 200 OK"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"95577021-5e5c-4194-89da-db8d350d7df1","reference":"CLM-F46A00E5","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"0.01","description":"QA 8c94964c Pattern cut become stock.","incident_date":"2026-12-08","status":"SUBMITTED","created_at":"2026-12-15T22:00:07.574814Z","updated_at":"2026-12-15T22:00:07.582546Z","withdrawn_at":null,"decided_by_id":null}
+22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions "HTTP/1.1 200 OK"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"95577021-5e5c-4194-89da-db8d350d7df1","reference":"CLM-F46A00E5","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"0.01","description":"QA 8c94964c Pattern cut become stock.","incident_date":"2026-12-08","status":"UNDER_REVIEW","created_at":"2026-12-15T22:00:07.574814Z","updated_at":"2026-12-15T22:00:07.591696Z","withdrawn_at":null,"decided_by_id":null}
+22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions "HTTP/1.1 200 OK"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/95577021-5e5c-4194-89da-db8d350d7df1/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"95577021-5e5c-4194-89da-db8d350d7df1","reference":"CLM-F46A00E5","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"0.01","description":"QA 8c94964c Pattern cut become stock.","incident_date":"2026-12-08","status":"APPROVED","created_at":"2026-12-15T22:00:07.574814Z","updated_at":"2026-12-15T22:00:07.598271Z","withdrawn_at":null,"decided_by_id":"316b7081-f28b-4355-892c-ed16b391094a"}
+22:00:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[far-below-limit]

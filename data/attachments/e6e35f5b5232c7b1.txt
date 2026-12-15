@@ -1,0 +1,9 @@
+22:00:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals-rounds-up]
+22:00:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '1.005', 'description': 'QA 23aab4c4 Other sea bad sort.', 'incident_date': '2026-12-08'}
+  response: {"detail":[{"type":"decimal_max_places","loc":["body","amount"],"msg":"Decimal input should have no more than 2 decimal places","input":"1.005","ctx":{"decimal_places":2}}]}
+22:00:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals-rounds-up]

@@ -1,0 +1,15 @@
+22:00:08 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_withdrawing_a_draft_moves_it_to_withdrawn_and_keeps_it_visible
+22:00:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '250.00', 'description': 'QA 97ae1d16 Ask knowledge national challenge.', 'incident_date': '2026-12-08'}
+  response: {"id":"9212730b-9ab6-4b8f-9611-632711c75921","reference":"CLM-657B2D8F","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"250.00","description":"QA 97ae1d16 Ask knowledge national challenge.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:08.021517Z","updated_at":"2026-12-15T22:00:08.021517Z","withdrawn_at":null,"decided_by_id":null}
+22:00:08 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/9212730b-9ab6-4b8f-9611-632711c75921 "HTTP/1.1 204 No Content"
+22:00:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/9212730b-9ab6-4b8f-9611-632711c75921 -> 204 (5 ms)
+  response: 
+22:00:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/9212730b-9ab6-4b8f-9611-632711c75921 "HTTP/1.1 200 OK"
+22:00:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/9212730b-9ab6-4b8f-9611-632711c75921 -> 200 (3 ms)
+  response: {"id":"9212730b-9ab6-4b8f-9611-632711c75921","reference":"CLM-657B2D8F","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"250.00","description":"QA 97ae1d16 Ask knowledge national challenge.","incident_date":"2026-12-08","status":"WITHDRAWN","created_at":"2026-12-15T22:00:08.021517Z","updated_at":"2026-12-15T22:00:08.028940Z","withdrawn_at":"2026-12-15T22:00:08.030252Z","decided_by_id":null}
+22:00:08 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_withdrawing_a_draft_moves_it_to_withdrawn_and_keeps_it_visible

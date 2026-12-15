@@ -1,9 +1,0 @@
-17:53:09 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[far-future]
-17:53:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
-  response: [{"id":"51deefa8-efcb-42df-8abd-d4c321672329","policy_number":"POL-1001","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"10000.00","is_active":true},{"id":"5c56abde-05bb-4d29-ba97-4c2401ecd2d3","policy_number":"POL-1002","holder_id":"34bb5949-1266-47b2-b6ba-c0e139cc6b5d","coverage_limit":"2500.00","is_active":true}]
-17:53:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-17:53:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
-  request : {'policy_id': '51deefa8-efcb-42df-8abd-d4c321672329', 'amount': '250.00', 'description': 'QA 3b50fc05 Dinner dream manage but since news land.', 'incident_date': '2099-01-01'}
-  response: {"detail":[{"type":"value_error","loc":["body","incident_date"],"msg":"Value error, Incident date cannot be in the future.","input":"2099-01-01","ctx":{"error":{}}}]}
-17:53:09 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[far-future]

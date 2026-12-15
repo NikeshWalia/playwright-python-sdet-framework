@@ -1,0 +1,10 @@
+22:00:12 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claims_list.py::test_a_claim_created_through_the_api_appears_in_the_table[chromium]
+22:00:12 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:12 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:12 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:12 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '432.10', 'description': 'QA 4166ca34 Hot partner tough Mrs share so organization.', 'incident_date': '2026-12-08'}
+  response: {"id":"1f246879-02a7-4655-be6a-30d1ab095347","reference":"CLM-30F0164B","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"432.10","description":"QA 4166ca34 Hot partner tough Mrs share so organization.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:12.280041Z","updated_at":"2026-12-15T22:00:12.280041Z","withdrawn_at":null,"decided_by_id":null}
+22:00:12 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims
+22:00:12 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claims_list.py::test_a_claim_created_through_the_api_appears_in_the_table[chromium]

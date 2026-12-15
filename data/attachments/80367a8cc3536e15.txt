@@ -1,0 +1,14 @@
+22:00:09 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+22:00:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (10 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (105 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '820.00', 'description': 'QA 10999dc9 Firm majority win player store program economic.', 'incident_date': '2026-12-08'}
+  response: {"id":"b3cc4a56-fb9b-4193-969a-05d34a671499","reference":"CLM-5B232B72","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"820.00","description":"QA 10999dc9 Firm majority win player store program economic.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:09.684492Z","updated_at":"2026-12-15T22:00:09.684492Z","withdrawn_at":null,"decided_by_id":null}
+22:00:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/b3cc4a56-fb9b-4193-969a-05d34a671499/transitions "HTTP/1.1 200 OK"
+22:00:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/b3cc4a56-fb9b-4193-969a-05d34a671499/transitions -> 200 (138 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"b3cc4a56-fb9b-4193-969a-05d34a671499","reference":"CLM-5B232B72","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"820.00","description":"QA 10999dc9 Firm majority win player store program economic.","incident_date":"2026-12-08","status":"SUBMITTED","created_at":"2026-12-15T22:00:09.684492Z","updated_at":"2026-12-15T22:00:09.788943Z","withdrawn_at":null,"decided_by_id":null}
+22:00:09 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/b3cc4a56-fb9b-4193-969a-05d34a671499
+22:00:10 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]

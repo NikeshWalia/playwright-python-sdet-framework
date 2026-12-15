@@ -1,0 +1,19 @@
+22:00:14 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[DRAFT-cannot-start_review]
+22:00:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '100.00', 'description': 'QA 59f3fb4f Huge scene their.', 'incident_date': '2026-12-08'}
+  response: {"id":"c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef","reference":"CLM-13F190DE","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA 59f3fb4f Huge scene their.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:14.717443Z","updated_at":"2026-12-15T22:00:14.717443Z","withdrawn_at":null,"decided_by_id":null}
+22:00:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef "HTTP/1.1 200 OK"
+22:00:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef -> 200 (3 ms)
+  response: {"id":"c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef","reference":"CLM-13F190DE","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA 59f3fb4f Huge scene their.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:14.717443Z","updated_at":"2026-12-15T22:00:14.717443Z","withdrawn_at":null,"decided_by_id":null}
+22:00:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef/transitions "HTTP/1.1 409 Conflict"
+22:00:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef/transitions -> 409 (3 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status DRAFT; it must be SUBMITTED."}
+22:00:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef "HTTP/1.1 200 OK"
+22:00:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef -> 200 (5 ms)
+  response: {"id":"c1ed9df1-83a4-4b7c-b147-a25bbcd5c4ef","reference":"CLM-13F190DE","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA 59f3fb4f Huge scene their.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:14.717443Z","updated_at":"2026-12-15T22:00:14.717443Z","withdrawn_at":null,"decided_by_id":null}
+22:00:14 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[DRAFT-cannot-start_review]

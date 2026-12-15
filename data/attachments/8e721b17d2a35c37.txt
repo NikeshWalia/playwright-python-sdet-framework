@@ -1,0 +1,23 @@
+22:00:17 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event
+22:00:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad443681-ba3e-4c40-aa2a-8807f47311df","policy_number":"POL-1001","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"10000.00","is_active":true},{"id":"e5111ebf-3a78-4fb7-9350-030da5ec259a","policy_number":"POL-1002","holder_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","coverage_limit":"2500.00","is_active":true}]
+22:00:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad443681-ba3e-4c40-aa2a-8807f47311df', 'amount': '300.00', 'description': 'QA a5d37db4 Which but site concern which.', 'incident_date': '2026-12-08'}
+  response: {"id":"6061ce2e-832d-4c27-90f3-6229aee7136c","reference":"CLM-49ECEA4E","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"300.00","description":"QA a5d37db4 Which but site concern which.","incident_date":"2026-12-08","status":"DRAFT","created_at":"2026-12-15T22:00:17.681505Z","updated_at":"2026-12-15T22:00:17.681505Z","withdrawn_at":null,"decided_by_id":null}
+22:00:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/transitions "HTTP/1.1 200 OK"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"6061ce2e-832d-4c27-90f3-6229aee7136c","reference":"CLM-49ECEA4E","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"300.00","description":"QA a5d37db4 Which but site concern which.","incident_date":"2026-12-08","status":"SUBMITTED","created_at":"2026-12-15T22:00:17.681505Z","updated_at":"2026-12-15T22:00:17.688689Z","withdrawn_at":null,"decided_by_id":null}
+22:00:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/events "HTTP/1.1 200 OK"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/events -> 200 (4 ms)
+  response: [{"id":"f29eeb9f-bb45-4211-a124-a83244a01599","claim_id":"6061ce2e-832d-4c27-90f3-6229aee7136c","actor_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-15T22:00:17.681505Z"},{"id":"5db33f14-5289-4f55-9a28-823942e16120","claim_id":"6061ce2e-832d-4c27-90f3-6229aee7136c","actor_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2026-12-15T22:00:17.688689Z"}]
+22:00:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/transitions "HTTP/1.1 409 Conflict"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/transitions -> 409 (4 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+22:00:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/events "HTTP/1.1 200 OK"
+22:00:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/6061ce2e-832d-4c27-90f3-6229aee7136c/events -> 200 (4 ms)
+  response: [{"id":"f29eeb9f-bb45-4211-a124-a83244a01599","claim_id":"6061ce2e-832d-4c27-90f3-6229aee7136c","actor_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-15T22:00:17.681505Z"},{"id":"5db33f14-5289-4f55-9a28-823942e16120","claim_id":"6061ce2e-832d-4c27-90f3-6229aee7136c","actor_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2026-12-15T22:00:17.688689Z"}]
+22:00:17 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event
