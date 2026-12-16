@@ -1,0 +1,9 @@
+13:40:48 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals-rounds-up]
+13:40:48 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:40:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","policy_number":"POL-1001","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"10000.00","is_active":true},{"id":"81b0cba0-1416-46f9-9df3-c1faf6dba753","policy_number":"POL-1002","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"2500.00","is_active":true}]
+13:40:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+13:40:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
+  request : {'policy_id': '4c3ac318-bb21-47f9-8c46-875e4400a94f', 'amount': '1.005', 'description': 'QA 7ff8aed6 Wall sense similar vote admit production home.', 'incident_date': '2026-12-09'}
+  response: {"detail":[{"type":"decimal_max_places","loc":["body","amount"],"msg":"Decimal input should have no more than 2 decimal places","input":"1.005","ctx":{"decimal_places":2}}]}
+13:40:48 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals-rounds-up]

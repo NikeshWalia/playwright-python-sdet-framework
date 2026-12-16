@@ -1,0 +1,14 @@
+13:40:50 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+13:40:50 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:40:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","policy_number":"POL-1001","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"10000.00","is_active":true},{"id":"81b0cba0-1416-46f9-9df3-c1faf6dba753","policy_number":"POL-1002","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"2500.00","is_active":true}]
+13:40:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:40:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': '4c3ac318-bb21-47f9-8c46-875e4400a94f', 'amount': '820.00', 'description': 'QA 87653540 South student myself economic director school.', 'incident_date': '2026-12-09'}
+  response: {"id":"9a17f62a-fbea-4d4e-9ae5-c62fbdc5237f","reference":"CLM-288A0DAB","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"820.00","description":"QA 87653540 South student myself economic director school.","incident_date":"2026-12-09","status":"DRAFT","created_at":"2026-12-16T13:40:50.677457Z","updated_at":"2026-12-16T13:40:50.677457Z","withdrawn_at":null,"decided_by_id":null}
+13:40:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9a17f62a-fbea-4d4e-9ae5-c62fbdc5237f/transitions "HTTP/1.1 200 OK"
+13:40:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9a17f62a-fbea-4d4e-9ae5-c62fbdc5237f/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"9a17f62a-fbea-4d4e-9ae5-c62fbdc5237f","reference":"CLM-288A0DAB","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"820.00","description":"QA 87653540 South student myself economic director school.","incident_date":"2026-12-09","status":"SUBMITTED","created_at":"2026-12-16T13:40:50.677457Z","updated_at":"2026-12-16T13:40:50.689848Z","withdrawn_at":null,"decided_by_id":null}
+13:40:50 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/9a17f62a-fbea-4d4e-9ae5-c62fbdc5237f
+13:40:50 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]

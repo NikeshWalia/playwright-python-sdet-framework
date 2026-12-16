@@ -1,5 +1,0 @@
-22:00:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
-22:00:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
-22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (6 ms)
-  response: {"items":[{"id":"f148396f-ca63-4b22-a6df-23f2b65716f6","reference":"CLM-A7FBDFF3","policy_id":"ad443681-ba3e-4c40-aa2a-8807f47311df","claimant_id":"c694be92-4b3b-40e5-876f-e5e355bf86af","amount":"100.00","description":"QA ff629e27 Imagine food authority board team we sport politics.","incident_date":"2026-12-08","status":"UNDER_REVIEW","created_at":"2026-12-15T22:00:07.863673Z","updated_at":"2026-12-15T22:00:07.878626Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":49}
-22:00:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]

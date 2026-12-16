@@ -1,6 +1,0 @@
-22:00:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_administrator_can_create_a_user
-22:00:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/users "HTTP/1.1 201 Created"
-22:00:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/users -> 201 (69 ms)
-  request : {'email': 'qa+e41904e6@example.com', 'full_name': 'Tonya Williams', 'role': 'CUSTOMER', 'password': 'Passw0rd!generated'}
-  response: {"id":"9f1932ef-57e0-498f-92f6-96c3f6fa8144","email":"qa+e41904e6@example.com","full_name":"Tonya Williams","role":"CUSTOMER","is_active":true,"created_at":"2026-12-15T22:00:07.493312Z"}
-22:00:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_administrator_can_create_a_user

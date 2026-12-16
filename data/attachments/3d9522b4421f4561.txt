@@ -1,0 +1,26 @@
+13:40:50 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]
+13:40:51 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (13 ms)
+  response: [{"id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","policy_number":"POL-1001","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"10000.00","is_active":true},{"id":"81b0cba0-1416-46f9-9df3-c1faf6dba753","policy_number":"POL-1002","holder_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","coverage_limit":"2500.00","is_active":true}]
+13:40:51 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (15 ms)
+  request : {'policy_id': '4c3ac318-bb21-47f9-8c46-875e4400a94f', 'amount': '410.00', 'description': 'QA 47e95869 Drug study capital suddenly.', 'incident_date': '2026-12-09'}
+  response: {"id":"a56c0d8c-1162-40e9-a7ec-51339ebe116f","reference":"CLM-1F2EB5F0","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"410.00","description":"QA 47e95869 Drug study capital suddenly.","incident_date":"2026-12-09","status":"DRAFT","created_at":"2026-12-16T13:40:51.034948Z","updated_at":"2026-12-16T13:40:51.034948Z","withdrawn_at":null,"decided_by_id":null}
+13:40:51 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions "HTTP/1.1 200 OK"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions -> 200 (14 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"a56c0d8c-1162-40e9-a7ec-51339ebe116f","reference":"CLM-1F2EB5F0","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"410.00","description":"QA 47e95869 Drug study capital suddenly.","incident_date":"2026-12-09","status":"SUBMITTED","created_at":"2026-12-16T13:40:51.034948Z","updated_at":"2026-12-16T13:40:51.046348Z","withdrawn_at":null,"decided_by_id":null}
+13:40:51 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions "HTTP/1.1 200 OK"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"a56c0d8c-1162-40e9-a7ec-51339ebe116f","reference":"CLM-1F2EB5F0","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"410.00","description":"QA 47e95869 Drug study capital suddenly.","incident_date":"2026-12-09","status":"UNDER_REVIEW","created_at":"2026-12-16T13:40:51.034948Z","updated_at":"2026-12-16T13:40:51.060657Z","withdrawn_at":null,"decided_by_id":null}
+13:40:51 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions "HTTP/1.1 200 OK"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions -> 200 (10 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"a56c0d8c-1162-40e9-a7ec-51339ebe116f","reference":"CLM-1F2EB5F0","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"410.00","description":"QA 47e95869 Drug study capital suddenly.","incident_date":"2026-12-09","status":"APPROVED","created_at":"2026-12-16T13:40:51.034948Z","updated_at":"2026-12-16T13:40:51.069732Z","withdrawn_at":null,"decided_by_id":"e7e8fa15-c0ad-49bc-ba26-41d6324e68d6"}
+13:40:51 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions "HTTP/1.1 200 OK"
+13:40:51 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"a56c0d8c-1162-40e9-a7ec-51339ebe116f","reference":"CLM-1F2EB5F0","policy_id":"4c3ac318-bb21-47f9-8c46-875e4400a94f","claimant_id":"74dc9dd2-6fc0-4f1d-97b9-e529ff66d2a4","amount":"410.00","description":"QA 47e95869 Drug study capital suddenly.","incident_date":"2026-12-09","status":"PAID","created_at":"2026-12-16T13:40:51.034948Z","updated_at":"2026-12-16T13:40:51.080680Z","withdrawn_at":null,"decided_by_id":"e7e8fa15-c0ad-49bc-ba26-41d6324e68d6"}
+13:40:51 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/a56c0d8c-1162-40e9-a7ec-51339ebe116f
+13:40:51 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_audit_trail_is_visible_and_complete[chromium]
