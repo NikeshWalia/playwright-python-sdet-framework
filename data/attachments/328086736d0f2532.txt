@@ -1,0 +1,35 @@
+08:45:03 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount
+08:45:03 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '2345.67', 'description': 'QA f55b3f06 Ten more measure politics theory.', 'incident_date': '2026-12-10'}
+  response: {"id":"caba003b-33ad-41b3-8a38-c8ed982af35c","reference":"CLM-758011B7","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"2345.67","description":"QA f55b3f06 Ten more measure politics theory.","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:45:03.951229Z","updated_at":"2026-12-17T08:45:03.951229Z","withdrawn_at":null,"decided_by_id":null}
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"caba003b-33ad-41b3-8a38-c8ed982af35c","reference":"CLM-758011B7","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"2345.67","description":"QA f55b3f06 Ten more measure politics theory.","incident_date":"2026-12-10","status":"SUBMITTED","created_at":"2026-12-17T08:45:03.951229Z","updated_at":"2026-12-17T08:45:03.961125Z","withdrawn_at":null,"decided_by_id":null}
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions -> 200 (11 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"caba003b-33ad-41b3-8a38-c8ed982af35c","reference":"CLM-758011B7","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"2345.67","description":"QA f55b3f06 Ten more measure politics theory.","incident_date":"2026-12-10","status":"UNDER_REVIEW","created_at":"2026-12-17T08:45:03.951229Z","updated_at":"2026-12-17T08:45:03.972901Z","withdrawn_at":null,"decided_by_id":null}
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions -> 200 (12 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"caba003b-33ad-41b3-8a38-c8ed982af35c","reference":"CLM-758011B7","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"2345.67","description":"QA f55b3f06 Ten more measure politics theory.","incident_date":"2026-12-10","status":"APPROVED","created_at":"2026-12-17T08:45:03.951229Z","updated_at":"2026-12-17T08:45:03.984858Z","withdrawn_at":null,"decided_by_id":"9517eb40-95f9-4092-8c92-b9bbb03eafa3"}
+08:45:04 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions "HTTP/1.1 200 OK"
+08:45:04 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/caba003b-33ad-41b3-8a38-c8ed982af35c/transitions -> 200 (13 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"caba003b-33ad-41b3-8a38-c8ed982af35c","reference":"CLM-758011B7","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"2345.67","description":"QA f55b3f06 Ten more measure politics theory.","incident_date":"2026-12-10","status":"PAID","created_at":"2026-12-17T08:45:03.951229Z","updated_at":"2026-12-17T08:45:03.998278Z","withdrawn_at":null,"decided_by_id":"9517eb40-95f9-4092-8c92-b9bbb03eafa3"}
+08:45:04 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('caba003b-33ad-41b3-8a38-c8ed982af35c',)
+  rows: 1
+08:45:04 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+08:45:04 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('caba003b-33ad-41b3-8a38-c8ed982af35c',)
+  rows: 1
+08:45:04 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount

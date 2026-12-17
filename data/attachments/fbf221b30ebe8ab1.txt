@@ -1,0 +1,23 @@
+08:45:03 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event
+08:45:03 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '300.00', 'description': 'QA c261a7e5 Source laugh side music crime door nice.', 'incident_date': '2026-12-10'}
+  response: {"id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","reference":"CLM-D8D2520E","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"300.00","description":"QA c261a7e5 Source laugh side music crime door nice.","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:45:03.526030Z","updated_at":"2026-12-17T08:45:03.526030Z","withdrawn_at":null,"decided_by_id":null}
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/transitions "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","reference":"CLM-D8D2520E","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"300.00","description":"QA c261a7e5 Source laugh side music crime door nice.","incident_date":"2026-12-10","status":"SUBMITTED","created_at":"2026-12-17T08:45:03.526030Z","updated_at":"2026-12-17T08:45:03.534797Z","withdrawn_at":null,"decided_by_id":null}
+08:45:03 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/events "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/events -> 200 (6 ms)
+  response: [{"id":"76ad690e-0dbe-4922-802e-b3486f45a557","claim_id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","actor_id":"45eef63f-9d17-4b94-8609-8baa0df05390","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-17T08:45:03.526030Z"},{"id":"8525ef46-9610-45aa-a311-8c5aaf880471","claim_id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","actor_id":"45eef63f-9d17-4b94-8609-8baa0df05390","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2026-12-17T08:45:03.534797Z"}]
+08:45:03 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/transitions "HTTP/1.1 409 Conflict"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/transitions -> 409 (5 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+08:45:03 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/events "HTTP/1.1 200 OK"
+08:45:03 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/cb9dc643-f046-49c3-96a4-6ab47afbc4f6/events -> 200 (5 ms)
+  response: [{"id":"76ad690e-0dbe-4922-802e-b3486f45a557","claim_id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","actor_id":"45eef63f-9d17-4b94-8609-8baa0df05390","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-17T08:45:03.526030Z"},{"id":"8525ef46-9610-45aa-a311-8c5aaf880471","claim_id":"cb9dc643-f046-49c3-96a4-6ab47afbc4f6","actor_id":"45eef63f-9d17-4b94-8609-8baa0df05390","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2026-12-17T08:45:03.534797Z"}]
+08:45:03 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event

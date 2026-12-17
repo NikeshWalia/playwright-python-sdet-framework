@@ -1,0 +1,19 @@
+08:44:54 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim
+08:44:54 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
+08:44:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '250.00', 'description': 'QA 92db5bef Opportunity cost next song news if.', 'incident_date': '2026-12-10'}
+  response: {"id":"a03ccfaf-2076-4715-bb2a-fd017e17054b","reference":"CLM-57445477","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"250.00","description":"QA 92db5bef Opportunity cost next song news if.","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:44:54.144770Z","updated_at":"2026-12-17T08:44:54.144770Z","withdrawn_at":null,"decided_by_id":null}
+08:44:54 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b "HTTP/1.1 404 Not Found"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b -> 404 (7 ms)
+  request : {'description': 'hijacked by another user'}
+  response: {"detail":"Claim not found"}
+08:44:54 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b "HTTP/1.1 404 Not Found"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b -> 404 (5 ms)
+  response: {"detail":"Claim not found"}
+08:44:54 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b "HTTP/1.1 200 OK"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/a03ccfaf-2076-4715-bb2a-fd017e17054b -> 200 (4 ms)
+  response: {"id":"a03ccfaf-2076-4715-bb2a-fd017e17054b","reference":"CLM-57445477","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"250.00","description":"QA 92db5bef Opportunity cost next song news if.","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:44:54.144770Z","updated_at":"2026-12-17T08:44:54.144770Z","withdrawn_at":null,"decided_by_id":null}
+08:44:54 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim

@@ -1,0 +1,9 @@
+08:44:54 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_description_length_boundaries[exactly-minimum]
+08:44:54 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
+08:44:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '250.00', 'description': 'QA 70', 'incident_date': '2026-12-10'}
+  response: {"id":"b0befdd8-91a3-4452-92d6-de88ad9579e7","reference":"CLM-1C5965A9","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"250.00","description":"QA 70","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:44:54.384537Z","updated_at":"2026-12-17T08:44:54.384537Z","withdrawn_at":null,"decided_by_id":null}
+08:44:54 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_description_length_boundaries[exactly-minimum]

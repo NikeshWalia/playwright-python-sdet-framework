@@ -1,0 +1,32 @@
+08:45:02 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-pay]
+08:45:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (13 ms)
+  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (15 ms)
+  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '100.00', 'description': 'QA 367ba40e Third then spring region program.', 'incident_date': '2026-12-10'}
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"DRAFT","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.683207Z","withdrawn_at":null,"decided_by_id":null}
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"SUBMITTED","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.696350Z","withdrawn_at":null,"decided_by_id":null}
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions -> 200 (13 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"UNDER_REVIEW","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.708621Z","withdrawn_at":null,"decided_by_id":null}
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions -> 200 (22 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"APPROVED","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.725430Z","withdrawn_at":null,"decided_by_id":"9517eb40-95f9-4092-8c92-b9bbb03eafa3"}
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions -> 200 (17 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"PAID","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.744685Z","withdrawn_at":null,"decided_by_id":"9517eb40-95f9-4092-8c92-b9bbb03eafa3"}
+08:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions "HTTP/1.1 409 Conflict"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0/transitions -> 409 (7 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status PAID; it must be APPROVED."}
+08:45:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0 "HTTP/1.1 200 OK"
+08:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/d865c38a-c007-45f9-aa15-621867a9d8b0 -> 200 (8 ms)
+  response: {"id":"d865c38a-c007-45f9-aa15-621867a9d8b0","reference":"CLM-65F244C4","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"100.00","description":"QA 367ba40e Third then spring region program.","incident_date":"2026-12-10","status":"PAID","created_at":"2026-12-17T08:45:02.683207Z","updated_at":"2026-12-17T08:45:02.744685Z","withdrawn_at":null,"decided_by_id":"9517eb40-95f9-4092-8c92-b9bbb03eafa3"}
+08:45:02 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-pay]
