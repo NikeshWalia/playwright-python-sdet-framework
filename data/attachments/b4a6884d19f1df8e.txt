@@ -1,9 +1,0 @@
-08:44:54 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_an_incident_dated_today_is_accepted
-08:44:54 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
-  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
-08:44:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
-08:44:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
-  request : {'policy_id': '3389ede8-c7b7-488e-9a74-83fb36c5b55a', 'amount': '250.00', 'description': 'QA b135c49c Wait do baby majority able.', 'incident_date': '2026-12-17'}
-  response: {"id":"e7237a17-d5d1-4643-b442-438408693a6c","reference":"CLM-ECEDFAFF","policy_id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","claimant_id":"45eef63f-9d17-4b94-8609-8baa0df05390","amount":"250.00","description":"QA b135c49c Wait do baby majority able.","incident_date":"2026-12-17","status":"DRAFT","created_at":"2026-12-17T08:44:54.644718Z","updated_at":"2026-12-17T08:44:54.644718Z","withdrawn_at":null,"decided_by_id":null}
-08:44:54 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_an_incident_dated_today_is_accepted

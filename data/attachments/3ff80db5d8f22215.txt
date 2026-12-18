@@ -1,0 +1,21 @@
+08:39:53 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_the_approving_actor_is_recorded_on_the_claim
+08:39:53 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","policy_number":"POL-1001","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"10000.00","is_active":true},{"id":"fb537be0-4dc5-4a2d-a0af-914b83fdd902","policy_number":"POL-1002","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"2500.00","is_active":true}]
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '22fd8bb8-7d43-45f1-8c6e-397d64372093', 'amount': '300.00', 'description': 'QA a92ab260 Total south size woman time sit family.', 'incident_date': '2026-12-11'}
+  response: {"id":"7f44d195-e559-4b7e-9ea4-3ebc989c7053","reference":"CLM-CE1BCE0D","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"300.00","description":"QA a92ab260 Total south size woman time sit family.","incident_date":"2026-12-11","status":"DRAFT","created_at":"2026-12-18T08:39:53.308505Z","updated_at":"2026-12-18T08:39:53.308505Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"7f44d195-e559-4b7e-9ea4-3ebc989c7053","reference":"CLM-CE1BCE0D","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"300.00","description":"QA a92ab260 Total south size woman time sit family.","incident_date":"2026-12-11","status":"SUBMITTED","created_at":"2026-12-18T08:39:53.308505Z","updated_at":"2026-12-18T08:39:53.316514Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions -> 200 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"7f44d195-e559-4b7e-9ea4-3ebc989c7053","reference":"CLM-CE1BCE0D","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"300.00","description":"QA a92ab260 Total south size woman time sit family.","incident_date":"2026-12-11","status":"UNDER_REVIEW","created_at":"2026-12-18T08:39:53.308505Z","updated_at":"2026-12-18T08:39:53.323685Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/7f44d195-e559-4b7e-9ea4-3ebc989c7053/transitions -> 200 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"7f44d195-e559-4b7e-9ea4-3ebc989c7053","reference":"CLM-CE1BCE0D","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"300.00","description":"QA a92ab260 Total south size woman time sit family.","incident_date":"2026-12-11","status":"APPROVED","created_at":"2026-12-18T08:39:53.308505Z","updated_at":"2026-12-18T08:39:53.329616Z","withdrawn_at":null,"decided_by_id":"2a0656f6-afda-440e-b30f-67df21dfc954"}
+08:39:53 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_the_approving_actor_is_recorded_on_the_claim

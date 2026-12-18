@@ -1,6 +1,0 @@
-08:45:00 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_form.py::test_an_amount_over_the_policy_coverage_limit_is_rejected[chromium]
-08:45:00 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/new
-08:45:00 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-08:45:00 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
-  response: [{"id":"3389ede8-c7b7-488e-9a74-83fb36c5b55a","policy_number":"POL-1001","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"10000.00","is_active":true},{"id":"4bfc5064-c4d9-489b-8726-b168839033f7","policy_number":"POL-1002","holder_id":"45eef63f-9d17-4b94-8609-8baa0df05390","coverage_limit":"2500.00","is_active":true}]
-08:45:00 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_form.py::test_an_amount_over_the_policy_coverage_limit_is_rejected[chromium]

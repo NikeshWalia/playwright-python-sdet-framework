@@ -1,0 +1,5 @@
+08:39:46 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_auth.py::test_the_correlation_id_is_echoed_back
+08:39:46 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/auth/me "HTTP/1.1 200 OK"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/auth/me -> 200 (2 ms)
+  response: {"id":"f47d48b7-c174-4af0-81e9-df095733990e","email":"customer@example.com","full_name":"Casey Customer","role":"CUSTOMER","is_active":true,"created_at":"2026-12-18T08:39:44.453438Z"}
+08:39:46 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_auth.py::test_the_correlation_id_is_echoed_back

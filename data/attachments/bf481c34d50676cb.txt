@@ -1,0 +1,35 @@
+08:39:53 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount
+08:39:53 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","policy_number":"POL-1001","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"10000.00","is_active":true},{"id":"fb537be0-4dc5-4a2d-a0af-914b83fdd902","policy_number":"POL-1002","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"2500.00","is_active":true}]
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': '22fd8bb8-7d43-45f1-8c6e-397d64372093', 'amount': '2345.67', 'description': 'QA 967b63a1 White recent notice third hot popular.', 'incident_date': '2026-12-11'}
+  response: {"id":"f8e17b47-3af3-499d-ab70-0d3c71c0c7fc","reference":"CLM-75BE1AE7","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"2345.67","description":"QA 967b63a1 White recent notice third hot popular.","incident_date":"2026-12-11","status":"DRAFT","created_at":"2026-12-18T08:39:53.561475Z","updated_at":"2026-12-18T08:39:53.561475Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"f8e17b47-3af3-499d-ab70-0d3c71c0c7fc","reference":"CLM-75BE1AE7","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"2345.67","description":"QA 967b63a1 White recent notice third hot popular.","incident_date":"2026-12-11","status":"SUBMITTED","created_at":"2026-12-18T08:39:53.561475Z","updated_at":"2026-12-18T08:39:53.569014Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"f8e17b47-3af3-499d-ab70-0d3c71c0c7fc","reference":"CLM-75BE1AE7","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"2345.67","description":"QA 967b63a1 White recent notice third hot popular.","incident_date":"2026-12-11","status":"UNDER_REVIEW","created_at":"2026-12-18T08:39:53.561475Z","updated_at":"2026-12-18T08:39:53.576251Z","withdrawn_at":null,"decided_by_id":null}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"f8e17b47-3af3-499d-ab70-0d3c71c0c7fc","reference":"CLM-75BE1AE7","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"2345.67","description":"QA 967b63a1 White recent notice third hot popular.","incident_date":"2026-12-11","status":"APPROVED","created_at":"2026-12-18T08:39:53.561475Z","updated_at":"2026-12-18T08:39:53.583396Z","withdrawn_at":null,"decided_by_id":"2a0656f6-afda-440e-b30f-67df21dfc954"}
+08:39:53 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions "HTTP/1.1 200 OK"
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/f8e17b47-3af3-499d-ab70-0d3c71c0c7fc/transitions -> 200 (7 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"f8e17b47-3af3-499d-ab70-0d3c71c0c7fc","reference":"CLM-75BE1AE7","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"2345.67","description":"QA 967b63a1 White recent notice third hot popular.","incident_date":"2026-12-11","status":"PAID","created_at":"2026-12-18T08:39:53.561475Z","updated_at":"2026-12-18T08:39:53.590457Z","withdrawn_at":null,"decided_by_id":"2a0656f6-afda-440e-b30f-67df21dfc954"}
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('f8e17b47-3af3-499d-ab70-0d3c71c0c7fc',)
+  rows: 1
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+08:39:53 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('f8e17b47-3af3-499d-ab70-0d3c71c0c7fc',)
+  rows: 1
+08:39:53 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount

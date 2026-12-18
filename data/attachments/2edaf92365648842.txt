@@ -1,0 +1,24 @@
+08:39:46 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_a_customer_cannot_approve_their_own_claim
+08:39:46 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","policy_number":"POL-1001","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"10000.00","is_active":true},{"id":"fb537be0-4dc5-4a2d-a0af-914b83fdd902","policy_number":"POL-1002","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"2500.00","is_active":true}]
+08:39:46 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '22fd8bb8-7d43-45f1-8c6e-397d64372093', 'amount': '100.00', 'description': 'QA 91b60792 Staff hit say future rule police plan.', 'incident_date': '2026-12-11'}
+  response: {"id":"d5b9aa20-5961-4cd6-a605-8a768f210c12","reference":"CLM-E4C96C81","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"100.00","description":"QA 91b60792 Staff hit say future rule police plan.","incident_date":"2026-12-11","status":"DRAFT","created_at":"2026-12-18T08:39:46.836858Z","updated_at":"2026-12-18T08:39:46.836858Z","withdrawn_at":null,"decided_by_id":null}
+08:39:46 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions "HTTP/1.1 200 OK"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d5b9aa20-5961-4cd6-a605-8a768f210c12","reference":"CLM-E4C96C81","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"100.00","description":"QA 91b60792 Staff hit say future rule police plan.","incident_date":"2026-12-11","status":"SUBMITTED","created_at":"2026-12-18T08:39:46.836858Z","updated_at":"2026-12-18T08:39:46.845540Z","withdrawn_at":null,"decided_by_id":null}
+08:39:46 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions "HTTP/1.1 200 OK"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions -> 200 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d5b9aa20-5961-4cd6-a605-8a768f210c12","reference":"CLM-E4C96C81","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"100.00","description":"QA 91b60792 Staff hit say future rule police plan.","incident_date":"2026-12-11","status":"UNDER_REVIEW","created_at":"2026-12-18T08:39:46.836858Z","updated_at":"2026-12-18T08:39:46.852676Z","withdrawn_at":null,"decided_by_id":null}
+08:39:46 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions "HTTP/1.1 403 Forbidden"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12/transitions -> 403 (5 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Role CUSTOMER may not approve a claim."}
+08:39:46 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12 "HTTP/1.1 200 OK"
+08:39:46 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/d5b9aa20-5961-4cd6-a605-8a768f210c12 -> 200 (3 ms)
+  response: {"id":"d5b9aa20-5961-4cd6-a605-8a768f210c12","reference":"CLM-E4C96C81","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"100.00","description":"QA 91b60792 Staff hit say future rule police plan.","incident_date":"2026-12-11","status":"UNDER_REVIEW","created_at":"2026-12-18T08:39:46.836858Z","updated_at":"2026-12-18T08:39:46.852676Z","withdrawn_at":null,"decided_by_id":null}
+08:39:46 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_a_customer_cannot_approve_their_own_claim

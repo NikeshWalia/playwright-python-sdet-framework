@@ -1,0 +1,21 @@
+08:39:48 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_a_claim_withdrawn_in_the_browser_survives_in_the_database[chromium]
+08:39:48 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (10 ms)
+  response: [{"id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","policy_number":"POL-1001","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"10000.00","is_active":true},{"id":"fb537be0-4dc5-4a2d-a0af-914b83fdd902","policy_number":"POL-1002","holder_id":"f47d48b7-c174-4af0-81e9-df095733990e","coverage_limit":"2500.00","is_active":true}]
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+08:39:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '22fd8bb8-7d43-45f1-8c6e-397d64372093', 'amount': '640.00', 'description': 'QA 0e7f48b0 Already building sort call film seven.', 'incident_date': '2026-12-11'}
+  response: {"id":"2f52b48d-b20e-45e5-8ca5-1bca153113b2","reference":"CLM-D9323566","policy_id":"22fd8bb8-7d43-45f1-8c6e-397d64372093","claimant_id":"f47d48b7-c174-4af0-81e9-df095733990e","amount":"640.00","description":"QA 0e7f48b0 Already building sort call film seven.","incident_date":"2026-12-11","status":"DRAFT","created_at":"2026-12-18T08:39:48.698697Z","updated_at":"2026-12-18T08:39:48.698697Z","withdrawn_at":null,"decided_by_id":null}
+08:39:48 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims
+08:39:48 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/2f52b48d-b20e-45e5-8ca5-1bca153113b2 "HTTP/1.1 204 No Content"
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/2f52b48d-b20e-45e5-8ca5-1bca153113b2 -> 204 (9 ms)
+  response: 
+08:39:48 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/2f52b48d-b20e-45e5-8ca5-1bca153113b2
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('2f52b48d-b20e-45e5-8ca5-1bca153113b2',)
+  rows: 1
+08:39:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('2f52b48d-b20e-45e5-8ca5-1bca153113b2',)
+  rows: 2
+08:39:48 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_a_claim_withdrawn_in_the_browser_survives_in_the_database[chromium]
