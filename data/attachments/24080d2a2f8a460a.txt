@@ -1,0 +1,14 @@
+08:22:38 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+08:22:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:22:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","policy_number":"POL-1001","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"10000.00","is_active":true},{"id":"23f06ace-a917-461c-af63-51103f860d9d","policy_number":"POL-1002","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"2500.00","is_active":true}]
+08:22:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:22:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (16 ms)
+  request : {'policy_id': '2a13e411-2782-4b8e-b17a-d4cb9622dd02', 'amount': '820.00', 'description': 'QA 5d552fa8 Leave her score receive.', 'incident_date': '2026-12-12'}
+  response: {"id":"fd3c33ad-4877-48ed-b298-a630273f1be1","reference":"CLM-0A8B2C3E","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"820.00","description":"QA 5d552fa8 Leave her score receive.","incident_date":"2026-12-12","status":"DRAFT","created_at":"2026-12-19T08:22:38.822827Z","updated_at":"2026-12-19T08:22:38.822827Z","withdrawn_at":null,"decided_by_id":null}
+08:22:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/fd3c33ad-4877-48ed-b298-a630273f1be1/transitions "HTTP/1.1 200 OK"
+08:22:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/fd3c33ad-4877-48ed-b298-a630273f1be1/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"fd3c33ad-4877-48ed-b298-a630273f1be1","reference":"CLM-0A8B2C3E","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"820.00","description":"QA 5d552fa8 Leave her score receive.","incident_date":"2026-12-12","status":"SUBMITTED","created_at":"2026-12-19T08:22:38.822827Z","updated_at":"2026-12-19T08:22:38.837863Z","withdrawn_at":null,"decided_by_id":null}
+08:22:38 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/fd3c33ad-4877-48ed-b298-a630273f1be1
+08:22:39 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]

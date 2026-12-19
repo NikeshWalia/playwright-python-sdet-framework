@@ -1,0 +1,9 @@
+08:22:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_non_numeric_amounts_are_rejected[comma-decimal-separator]
+08:22:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","policy_number":"POL-1001","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"10000.00","is_active":true},{"id":"23f06ace-a917-461c-af63-51103f860d9d","policy_number":"POL-1002","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"2500.00","is_active":true}]
+08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
+  request : {'policy_id': '2a13e411-2782-4b8e-b17a-d4cb9622dd02', 'amount': '12,50', 'description': 'QA 5b23859c Everything peace boy political condition attorney grow child.', 'incident_date': '2026-12-12'}
+  response: {"detail":[{"type":"decimal_parsing","loc":["body","amount"],"msg":"Input should be a valid decimal","input":"12,50"}]}
+08:22:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_non_numeric_amounts_are_rejected[comma-decimal-separator]

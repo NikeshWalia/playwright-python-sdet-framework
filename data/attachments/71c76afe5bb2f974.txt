@@ -1,0 +1,24 @@
+08:22:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]
+08:22:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","policy_number":"POL-1001","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"10000.00","is_active":true},{"id":"23f06ace-a917-461c-af63-51103f860d9d","policy_number":"POL-1002","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"2500.00","is_active":true}]
+08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '2a13e411-2782-4b8e-b17a-d4cb9622dd02', 'amount': '9999.99', 'description': 'QA 96311284 Worker determine wish.', 'incident_date': '2026-12-12'}
+  response: {"id":"440d210b-90cf-4ce0-82f9-3eb84a3cc309","reference":"CLM-7314D4FB","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"9999.99","description":"QA 96311284 Worker determine wish.","incident_date":"2026-12-12","status":"DRAFT","created_at":"2026-12-19T08:22:36.511592Z","updated_at":"2026-12-19T08:22:36.511592Z","withdrawn_at":null,"decided_by_id":null}
+08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions "HTTP/1.1 200 OK"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"440d210b-90cf-4ce0-82f9-3eb84a3cc309","reference":"CLM-7314D4FB","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"9999.99","description":"QA 96311284 Worker determine wish.","incident_date":"2026-12-12","status":"SUBMITTED","created_at":"2026-12-19T08:22:36.511592Z","updated_at":"2026-12-19T08:22:36.521445Z","withdrawn_at":null,"decided_by_id":null}
+08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions "HTTP/1.1 200 OK"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"440d210b-90cf-4ce0-82f9-3eb84a3cc309","reference":"CLM-7314D4FB","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"9999.99","description":"QA 96311284 Worker determine wish.","incident_date":"2026-12-12","status":"UNDER_REVIEW","created_at":"2026-12-19T08:22:36.511592Z","updated_at":"2026-12-19T08:22:36.529539Z","withdrawn_at":null,"decided_by_id":null}
+08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions "HTTP/1.1 403 Forbidden"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309/transitions -> 403 (5 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Amount 9999.99 exceeds the adjuster approval limit of 5000.00; an administrator must approve it."}
+08:22:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309 "HTTP/1.1 200 OK"
+08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/440d210b-90cf-4ce0-82f9-3eb84a3cc309 -> 200 (4 ms)
+  response: {"id":"440d210b-90cf-4ce0-82f9-3eb84a3cc309","reference":"CLM-7314D4FB","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"9999.99","description":"QA 96311284 Worker determine wish.","incident_date":"2026-12-12","status":"UNDER_REVIEW","created_at":"2026-12-19T08:22:36.511592Z","updated_at":"2026-12-19T08:22:36.529539Z","withdrawn_at":null,"decided_by_id":null}
+08:22:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]

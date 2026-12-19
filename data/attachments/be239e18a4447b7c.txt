@@ -1,0 +1,32 @@
+08:22:42 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-submit]
+08:22:42 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","policy_number":"POL-1001","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"10000.00","is_active":true},{"id":"23f06ace-a917-461c-af63-51103f860d9d","policy_number":"POL-1002","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"2500.00","is_active":true}]
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '2a13e411-2782-4b8e-b17a-d4cb9622dd02', 'amount': '100.00', 'description': 'QA 630c6ae4 Result guy cup.', 'incident_date': '2026-12-12'}
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"DRAFT","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.704302Z","withdrawn_at":null,"decided_by_id":null}
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"SUBMITTED","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.714111Z","withdrawn_at":null,"decided_by_id":null}
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"UNDER_REVIEW","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.723973Z","withdrawn_at":null,"decided_by_id":null}
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"APPROVED","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.731668Z","withdrawn_at":null,"decided_by_id":"42e498e1-e3f7-45bf-887a-2cf34a8d47b0"}
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions -> 200 (7 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"PAID","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.739270Z","withdrawn_at":null,"decided_by_id":"42e498e1-e3f7-45bf-887a-2cf34a8d47b0"}
+08:22:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions "HTTP/1.1 409 Conflict"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a/transitions -> 409 (3 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"detail":"Cannot submit a claim in status PAID; it must be DRAFT."}
+08:22:42 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a "HTTP/1.1 200 OK"
+08:22:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/e72cdf3f-2e3a-4c51-8716-ff3c452cd71a -> 200 (3 ms)
+  response: {"id":"e72cdf3f-2e3a-4c51-8716-ff3c452cd71a","reference":"CLM-9FB298C0","policy_id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","claimant_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","amount":"100.00","description":"QA 630c6ae4 Result guy cup.","incident_date":"2026-12-12","status":"PAID","created_at":"2026-12-19T08:22:42.704302Z","updated_at":"2026-12-19T08:22:42.739270Z","withdrawn_at":null,"decided_by_id":"42e498e1-e3f7-45bf-887a-2cf34a8d47b0"}
+08:22:42 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-submit]
