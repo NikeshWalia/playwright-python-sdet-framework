@@ -1,0 +1,18 @@
+08:37:53 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
+08:37:54 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:37:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (11 ms)
+  response: [{"id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","policy_number":"POL-1001","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"10000.00","is_active":true},{"id":"da0f8ab4-4db4-4f6c-bff1-58f68d540218","policy_number":"POL-1002","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"2500.00","is_active":true}]
+08:37:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:37:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (23 ms)
+  request : {'policy_id': 'a2d45556-3dd2-4efb-81e5-c50ab600741c', 'amount': '5000.01', 'description': 'QA 3150af79 Local all teacher cause interest.', 'incident_date': '2026-12-13'}
+  response: {"id":"49f0f4fb-7c04-4e46-b290-0a1825505af0","reference":"CLM-CD8B7A11","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.01","description":"QA 3150af79 Local all teacher cause interest.","incident_date":"2026-12-13","status":"DRAFT","created_at":"2026-12-20T08:37:54.035940Z","updated_at":"2026-12-20T08:37:54.035940Z","withdrawn_at":null,"decided_by_id":null}
+08:37:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/49f0f4fb-7c04-4e46-b290-0a1825505af0/transitions "HTTP/1.1 200 OK"
+08:37:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/49f0f4fb-7c04-4e46-b290-0a1825505af0/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"49f0f4fb-7c04-4e46-b290-0a1825505af0","reference":"CLM-CD8B7A11","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.01","description":"QA 3150af79 Local all teacher cause interest.","incident_date":"2026-12-13","status":"SUBMITTED","created_at":"2026-12-20T08:37:54.035940Z","updated_at":"2026-12-20T08:37:54.054367Z","withdrawn_at":null,"decided_by_id":null}
+08:37:54 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/49f0f4fb-7c04-4e46-b290-0a1825505af0/transitions "HTTP/1.1 200 OK"
+08:37:54 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/49f0f4fb-7c04-4e46-b290-0a1825505af0/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"49f0f4fb-7c04-4e46-b290-0a1825505af0","reference":"CLM-CD8B7A11","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.01","description":"QA 3150af79 Local all teacher cause interest.","incident_date":"2026-12-13","status":"UNDER_REVIEW","created_at":"2026-12-20T08:37:54.035940Z","updated_at":"2026-12-20T08:37:54.067292Z","withdrawn_at":null,"decided_by_id":null}
+08:37:54 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/49f0f4fb-7c04-4e46-b290-0a1825505af0
+08:37:54 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]

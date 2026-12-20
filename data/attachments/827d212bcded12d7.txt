@@ -1,0 +1,12 @@
+08:37:49 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_creating_a_claim_records_its_first_audit_event
+08:37:49 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:37:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","policy_number":"POL-1001","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"10000.00","is_active":true},{"id":"da0f8ab4-4db4-4f6c-bff1-58f68d540218","policy_number":"POL-1002","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"2500.00","is_active":true}]
+08:37:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:37:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'a2d45556-3dd2-4efb-81e5-c50ab600741c', 'amount': '250.00', 'description': 'QA 4353f0b2 Health modern agree institution.', 'incident_date': '2026-12-13'}
+  response: {"id":"00ac957d-2041-4d2d-95ab-dcbafefbe5c0","reference":"CLM-2F0FA03A","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"250.00","description":"QA 4353f0b2 Health modern agree institution.","incident_date":"2026-12-13","status":"DRAFT","created_at":"2026-12-20T08:37:49.517671Z","updated_at":"2026-12-20T08:37:49.517671Z","withdrawn_at":null,"decided_by_id":null}
+08:37:49 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/00ac957d-2041-4d2d-95ab-dcbafefbe5c0/events "HTTP/1.1 200 OK"
+08:37:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/00ac957d-2041-4d2d-95ab-dcbafefbe5c0/events -> 200 (5 ms)
+  response: [{"id":"d71473b6-73e6-4ab5-a7fc-71175e36d991","claim_id":"00ac957d-2041-4d2d-95ab-dcbafefbe5c0","actor_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-20T08:37:49.517671Z"}]
+08:37:49 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_creating_a_claim_records_its_first_audit_event

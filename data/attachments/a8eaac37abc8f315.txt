@@ -1,0 +1,21 @@
+08:37:50 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]
+08:37:50 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:37:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","policy_number":"POL-1001","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"10000.00","is_active":true},{"id":"da0f8ab4-4db4-4f6c-bff1-58f68d540218","policy_number":"POL-1002","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"2500.00","is_active":true}]
+08:37:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:37:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'a2d45556-3dd2-4efb-81e5-c50ab600741c', 'amount': '5000.00', 'description': 'QA 8926e19f Guy quickly admit city.', 'incident_date': '2026-12-13'}
+  response: {"id":"50d1de59-85ec-4078-b2a3-a0edafaddede","reference":"CLM-C961DF0E","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.00","description":"QA 8926e19f Guy quickly admit city.","incident_date":"2026-12-13","status":"DRAFT","created_at":"2026-12-20T08:37:50.742651Z","updated_at":"2026-12-20T08:37:50.742651Z","withdrawn_at":null,"decided_by_id":null}
+08:37:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions "HTTP/1.1 200 OK"
+08:37:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"50d1de59-85ec-4078-b2a3-a0edafaddede","reference":"CLM-C961DF0E","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.00","description":"QA 8926e19f Guy quickly admit city.","incident_date":"2026-12-13","status":"SUBMITTED","created_at":"2026-12-20T08:37:50.742651Z","updated_at":"2026-12-20T08:37:50.753206Z","withdrawn_at":null,"decided_by_id":null}
+08:37:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions "HTTP/1.1 200 OK"
+08:37:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions -> 200 (11 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"50d1de59-85ec-4078-b2a3-a0edafaddede","reference":"CLM-C961DF0E","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.00","description":"QA 8926e19f Guy quickly admit city.","incident_date":"2026-12-13","status":"UNDER_REVIEW","created_at":"2026-12-20T08:37:50.742651Z","updated_at":"2026-12-20T08:37:50.764946Z","withdrawn_at":null,"decided_by_id":null}
+08:37:50 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions "HTTP/1.1 200 OK"
+08:37:50 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/50d1de59-85ec-4078-b2a3-a0edafaddede/transitions -> 200 (10 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"50d1de59-85ec-4078-b2a3-a0edafaddede","reference":"CLM-C961DF0E","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"5000.00","description":"QA 8926e19f Guy quickly admit city.","incident_date":"2026-12-13","status":"APPROVED","created_at":"2026-12-20T08:37:50.742651Z","updated_at":"2026-12-20T08:37:50.774849Z","withdrawn_at":null,"decided_by_id":"9649ad57-1b86-4292-bfb9-e2e661f82671"}
+08:37:50 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]

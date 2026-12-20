@@ -1,0 +1,20 @@
+08:37:57 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-submit]
+08:37:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:37:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","policy_number":"POL-1001","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"10000.00","is_active":true},{"id":"da0f8ab4-4db4-4f6c-bff1-58f68d540218","policy_number":"POL-1002","holder_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","coverage_limit":"2500.00","is_active":true}]
+08:37:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:37:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'a2d45556-3dd2-4efb-81e5-c50ab600741c', 'amount': '100.00', 'description': 'QA 052ed75e I level music rest sport.', 'incident_date': '2026-12-13'}
+  response: {"id":"613c4a69-ab4d-4a0f-8c69-78ac09c593df","reference":"CLM-26963F16","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"100.00","description":"QA 052ed75e I level music rest sport.","incident_date":"2026-12-13","status":"DRAFT","created_at":"2026-12-20T08:37:57.971813Z","updated_at":"2026-12-20T08:37:57.971813Z","withdrawn_at":null,"decided_by_id":null}
+08:37:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df/transitions "HTTP/1.1 200 OK"
+08:37:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"613c4a69-ab4d-4a0f-8c69-78ac09c593df","reference":"CLM-26963F16","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"100.00","description":"QA 052ed75e I level music rest sport.","incident_date":"2026-12-13","status":"SUBMITTED","created_at":"2026-12-20T08:37:57.971813Z","updated_at":"2026-12-20T08:37:57.980014Z","withdrawn_at":null,"decided_by_id":null}
+08:37:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df/transitions "HTTP/1.1 409 Conflict"
+08:37:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df/transitions -> 409 (4 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"detail":"Cannot submit a claim in status SUBMITTED; it must be DRAFT."}
+08:37:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df "HTTP/1.1 200 OK"
+08:37:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/613c4a69-ab4d-4a0f-8c69-78ac09c593df -> 200 (4 ms)
+  response: {"id":"613c4a69-ab4d-4a0f-8c69-78ac09c593df","reference":"CLM-26963F16","policy_id":"a2d45556-3dd2-4efb-81e5-c50ab600741c","claimant_id":"05e1fe0a-9f60-4cde-bddd-456ab0b142de","amount":"100.00","description":"QA 052ed75e I level music rest sport.","incident_date":"2026-12-13","status":"SUBMITTED","created_at":"2026-12-20T08:37:57.971813Z","updated_at":"2026-12-20T08:37:57.980014Z","withdrawn_at":null,"decided_by_id":null}
+08:37:57 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-submit]

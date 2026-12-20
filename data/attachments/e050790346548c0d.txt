@@ -1,9 +1,0 @@
-08:22:36 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_creating_a_claim_against_an_unknown_policy_is_rejected
-08:22:36 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
-  response: [{"id":"2a13e411-2782-4b8e-b17a-d4cb9622dd02","policy_number":"POL-1001","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"10000.00","is_active":true},{"id":"23f06ace-a917-461c-af63-51103f860d9d","policy_number":"POL-1002","holder_id":"5eaecea4-f384-46f4-b2a3-d1f2f9a256f0","coverage_limit":"2500.00","is_active":true}]
-08:22:36 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 404 Not Found"
-08:22:36 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 404 (3 ms)
-  request : {'policy_id': '00000000-0000-0000-0000-000000000000', 'amount': '250.00', 'description': 'QA bcf8f913 Dream to describe discussion.', 'incident_date': '2026-12-12'}
-  response: {"detail":"Policy not found"}
-08:22:36 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_creating_a_claim_against_an_unknown_policy_is_rejected
