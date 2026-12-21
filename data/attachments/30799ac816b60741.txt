@@ -1,0 +1,21 @@
+09:27:18 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]
+09:27:18 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"0ae33b68-9a67-4b27-83f1-76225de230ce","policy_number":"POL-1001","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"10000.00","is_active":true},{"id":"132227b3-51c5-40bd-9533-364174c428b8","policy_number":"POL-1002","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"2500.00","is_active":true}]
+09:27:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '0ae33b68-9a67-4b27-83f1-76225de230ce', 'amount': '5000.00', 'description': 'QA 1c764210 Eye laugh boy boy southern development him.', 'incident_date': '2026-12-14'}
+  response: {"id":"de1153db-75f6-43cf-b9dd-5e8819a20f0b","reference":"CLM-F086E037","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"5000.00","description":"QA 1c764210 Eye laugh boy boy southern development him.","incident_date":"2026-12-14","status":"DRAFT","created_at":"2026-12-21T09:27:18.277468Z","updated_at":"2026-12-21T09:27:18.277468Z","withdrawn_at":null,"decided_by_id":null}
+09:27:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions "HTTP/1.1 200 OK"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"de1153db-75f6-43cf-b9dd-5e8819a20f0b","reference":"CLM-F086E037","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"5000.00","description":"QA 1c764210 Eye laugh boy boy southern development him.","incident_date":"2026-12-14","status":"SUBMITTED","created_at":"2026-12-21T09:27:18.277468Z","updated_at":"2026-12-21T09:27:18.286990Z","withdrawn_at":null,"decided_by_id":null}
+09:27:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions "HTTP/1.1 200 OK"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"de1153db-75f6-43cf-b9dd-5e8819a20f0b","reference":"CLM-F086E037","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"5000.00","description":"QA 1c764210 Eye laugh boy boy southern development him.","incident_date":"2026-12-14","status":"UNDER_REVIEW","created_at":"2026-12-21T09:27:18.277468Z","updated_at":"2026-12-21T09:27:18.294560Z","withdrawn_at":null,"decided_by_id":null}
+09:27:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions "HTTP/1.1 200 OK"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/de1153db-75f6-43cf-b9dd-5e8819a20f0b/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"de1153db-75f6-43cf-b9dd-5e8819a20f0b","reference":"CLM-F086E037","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"5000.00","description":"QA 1c764210 Eye laugh boy boy southern development him.","incident_date":"2026-12-14","status":"APPROVED","created_at":"2026-12-21T09:27:18.277468Z","updated_at":"2026-12-21T09:27:18.303637Z","withdrawn_at":null,"decided_by_id":"ce5227af-f2c9-4874-b2ff-70b43ad920df"}
+09:27:18 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_approve_up_to_and_including_the_limit[exactly-at-limit]

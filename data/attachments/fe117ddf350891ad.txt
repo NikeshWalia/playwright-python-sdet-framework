@@ -1,0 +1,10 @@
+09:27:20 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]
+09:27:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:27:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (11 ms)
+  response: [{"id":"0ae33b68-9a67-4b27-83f1-76225de230ce","policy_number":"POL-1001","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"10000.00","is_active":true},{"id":"132227b3-51c5-40bd-9533-364174c428b8","policy_number":"POL-1002","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"2500.00","is_active":true}]
+09:27:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:27:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (16 ms)
+  request : {'policy_id': '0ae33b68-9a67-4b27-83f1-76225de230ce', 'amount': '640.00', 'description': 'QA 8e8cb776 Only special her question letter.', 'incident_date': '2026-12-14'}
+  response: {"id":"a6ef73ac-224f-4936-939f-608a6e0ff078","reference":"CLM-CD7801FE","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"640.00","description":"QA 8e8cb776 Only special her question letter.","incident_date":"2026-12-14","status":"DRAFT","created_at":"2026-12-21T09:27:20.758347Z","updated_at":"2026-12-21T09:27:20.758347Z","withdrawn_at":null,"decided_by_id":null}
+09:27:20 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/a6ef73ac-224f-4936-939f-608a6e0ff078
+09:27:21 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]

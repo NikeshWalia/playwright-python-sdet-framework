@@ -1,0 +1,17 @@
+09:27:16 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/health/ready "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '0ae33b68-9a67-4b27-83f1-76225de230ce', 'amount': '250.00', 'description': 'QA 2b8a3562 Yes scene practice past professional voice southern.', 'incident_date': '2026-12-14'}
+  response: {"id":"03b07a30-6dd5-42e5-8615-7e591752fcbc","reference":"CLM-0F46593B","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"250.00","description":"QA 2b8a3562 Yes scene practice past professional voice southern.","incident_date":"2026-12-14","status":"DRAFT","created_at":"2026-12-21T09:27:17.289990Z","updated_at":"2026-12-21T09:27:17.289990Z","withdrawn_at":null,"decided_by_id":null}
+09:27:17 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/03b07a30-6dd5-42e5-8615-7e591752fcbc "HTTP/1.1 204 No Content"
+09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/03b07a30-6dd5-42e5-8615-7e591752fcbc -> 204 (7 ms)
+  response: 
+09:27:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/03b07a30-6dd5-42e5-8615-7e591752fcbc/events "HTTP/1.1 200 OK"
+09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/03b07a30-6dd5-42e5-8615-7e591752fcbc/events -> 200 (7 ms)
+  response: [{"id":"0bbdeed9-aa0c-410e-8c33-0841bee86426","claim_id":"03b07a30-6dd5-42e5-8615-7e591752fcbc","actor_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2026-12-21T09:27:17.289990Z"},{"id":"6296f184-9606-48f6-8bdf-b0672a96c50a","claim_id":"03b07a30-6dd5-42e5-8615-7e591752fcbc","actor_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","from_status":"DRAFT","to_status":"WITHDRAWN","note":null,"occurred_at":"2026-12-21T09:27:17.299369Z"}]
+09:27:17 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_withdrawal_is_recorded_in_the_audit_trail

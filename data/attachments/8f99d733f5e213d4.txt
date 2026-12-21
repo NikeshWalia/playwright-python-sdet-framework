@@ -1,0 +1,9 @@
+09:27:17 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals]
+09:27:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"0ae33b68-9a67-4b27-83f1-76225de230ce","policy_number":"POL-1001","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"10000.00","is_active":true},{"id":"132227b3-51c5-40bd-9533-364174c428b8","policy_number":"POL-1002","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"2500.00","is_active":true}]
+09:27:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (5 ms)
+  request : {'policy_id': '0ae33b68-9a67-4b27-83f1-76225de230ce', 'amount': '1.234', 'description': 'QA 2eeb4f2c Successful want woman close action condition range.', 'incident_date': '2026-12-14'}
+  response: {"detail":[{"type":"decimal_max_places","loc":["body","amount"],"msg":"Decimal input should have no more than 2 decimal places","input":"1.234","ctx":{"decimal_places":2}}]}
+09:27:17 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[three-decimals]

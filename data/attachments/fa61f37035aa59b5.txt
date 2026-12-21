@@ -1,0 +1,13 @@
+09:27:28 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_claim_persistence.py::test_a_claim_created_through_the_api_is_persisted
+09:27:28 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:27:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"0ae33b68-9a67-4b27-83f1-76225de230ce","policy_number":"POL-1001","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"10000.00","is_active":true},{"id":"132227b3-51c5-40bd-9533-364174c428b8","policy_number":"POL-1002","holder_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","coverage_limit":"2500.00","is_active":true}]
+09:27:28 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:27:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:27:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '0ae33b68-9a67-4b27-83f1-76225de230ce', 'amount': '1234.56', 'description': 'QA accb6b3e Couple including product.', 'incident_date': '2026-12-14'}
+  response: {"id":"bb614ff4-2648-4f40-8fb8-1aab0704752e","reference":"CLM-D473A280","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"1234.56","description":"QA accb6b3e Couple including product.","incident_date":"2026-12-14","status":"DRAFT","created_at":"2026-12-21T09:27:28.823678Z","updated_at":"2026-12-21T09:27:28.823678Z","withdrawn_at":null,"decided_by_id":null}
+09:27:28 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('bb614ff4-2648-4f40-8fb8-1aab0704752e',)
+  rows: 1
+09:27:28 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_claim_persistence.py::test_a_claim_created_through_the_api_is_persisted

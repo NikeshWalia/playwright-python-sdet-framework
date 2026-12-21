@@ -1,0 +1,5 @@
+09:27:18 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
+09:27:18 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
+09:27:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (7 ms)
+  response: {"items":[{"id":"d35af5fe-c9a7-4b0b-b840-5d09241f9371","reference":"CLM-4AB53C91","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"99.99","description":"QA 4887780b Wind west structure sign very young.","incident_date":"2026-12-14","status":"DRAFT","created_at":"2026-12-21T09:27:18.633290Z","updated_at":"2026-12-21T09:27:18.633290Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":51}
+09:27:18 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
