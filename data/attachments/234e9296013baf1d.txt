@@ -1,0 +1,13 @@
+09:24:39 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_an_unknown_action_is_rejected
+09:24:39 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:24:39 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","policy_number":"POL-1001","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"10000.00","is_active":true},{"id":"59689c7a-64a8-4621-82fa-11088190f96e","policy_number":"POL-1002","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"2500.00","is_active":true}]
+09:24:39 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:24:39 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'f9a80c4b-1517-4af4-b318-c0bac39174d2', 'amount': '250.00', 'description': 'QA 571ac1d4 Region line trade quite two head shake.', 'incident_date': '2026-12-15'}
+  response: {"id":"2ed08bef-cf36-4d6b-a2dd-4ff103c2b886","reference":"CLM-4B93A771","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"250.00","description":"QA 571ac1d4 Region line trade quite two head shake.","incident_date":"2026-12-15","status":"DRAFT","created_at":"2026-12-22T09:24:39.478278Z","updated_at":"2026-12-22T09:24:39.478278Z","withdrawn_at":null,"decided_by_id":null}
+09:24:39 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2ed08bef-cf36-4d6b-a2dd-4ff103c2b886/transitions "HTTP/1.1 422 Unprocessable Entity"
+09:24:39 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2ed08bef-cf36-4d6b-a2dd-4ff103c2b886/transitions -> 422 (4 ms)
+  request : {'action': 'teleport', 'note': None}
+  response: {"detail":[{"type":"enum","loc":["body","action"],"msg":"Input should be 'submit', 'start_review', 'approve', 'reject' or 'pay'","input":"teleport","ctx":{"expected":"'submit', 'start_review', 'approve', 'reject' or 'pay'"}}]}
+09:24:39 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_an_unknown_action_is_rejected

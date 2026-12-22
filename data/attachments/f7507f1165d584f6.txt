@@ -1,0 +1,5 @@
+09:24:32 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]
+09:24:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 "HTTP/1.1 200 OK"
+09:24:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 -> 200 (4 ms)
+  response: {"items":[{"id":"e13f19fc-bfc7-44d8-8a54-41564b48292c","reference":"CLM-4A8F346B","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"250.00","description":"QA 4652c2f6 More someone project cause finish stand actually.","incident_date":"2026-12-15","status":"WITHDRAWN","created_at":"2026-12-22T09:24:32.492019Z","updated_at":"2026-12-22T09:24:32.500083Z","withdrawn_at":"2026-12-22T09:24:32.501530Z","decided_by_id":null}],"page":1,"size":50,"total":1}
+09:24:32 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]

@@ -1,5 +1,0 @@
-09:27:17 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]
-09:27:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 "HTTP/1.1 200 OK"
-09:27:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?status=WITHDRAWN&size=50 -> 200 (6 ms)
-  response: {"items":[{"id":"03b07a30-6dd5-42e5-8615-7e591752fcbc","reference":"CLM-0F46593B","policy_id":"0ae33b68-9a67-4b27-83f1-76225de230ce","claimant_id":"997dfe16-52bc-4e16-bb84-86b74bc7dc2f","amount":"250.00","description":"QA 2b8a3562 Yes scene practice past professional voice southern.","incident_date":"2026-12-14","status":"WITHDRAWN","created_at":"2026-12-21T09:27:17.289990Z","updated_at":"2026-12-21T09:27:17.299369Z","withdrawn_at":"2026-12-21T09:27:17.301176Z","decided_by_id":null}],"page":1,"size":50,"total":1}
-09:27:17 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_filtering_by_status_returns_only_that_status[WITHDRAWN]

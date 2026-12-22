@@ -1,0 +1,9 @@
+09:24:33 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[empty]
+09:24:33 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:24:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","policy_number":"POL-1001","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"10000.00","is_active":true},{"id":"59689c7a-64a8-4621-82fa-11088190f96e","policy_number":"POL-1002","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"2500.00","is_active":true}]
+09:24:33 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
+09:24:33 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
+  request : {'policy_id': 'f9a80c4b-1517-4af4-b318-c0bac39174d2', 'amount': '250.00', 'description': 'QA 27fed100 Necessary mother possible.', 'incident_date': ''}
+  response: {"detail":[{"type":"date_from_datetime_parsing","loc":["body","incident_date"],"msg":"Input should be a valid date or datetime, input is too short","input":"","ctx":{"error":"input is too short"}}]}
+09:24:33 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_invalid_incident_dates_are_rejected[empty]

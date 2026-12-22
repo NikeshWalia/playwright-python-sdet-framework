@@ -1,0 +1,25 @@
+09:24:37 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_claim_can_travel_the_full_lifecycle
+09:24:37 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","policy_number":"POL-1001","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"10000.00","is_active":true},{"id":"59689c7a-64a8-4621-82fa-11088190f96e","policy_number":"POL-1002","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"2500.00","is_active":true}]
+09:24:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'f9a80c4b-1517-4af4-b318-c0bac39174d2', 'amount': '750.00', 'description': 'QA 2e667e02 Charge center remain remember.', 'incident_date': '2026-12-15'}
+  response: {"id":"65556338-a67d-4c1a-8d4b-633c33ae00b3","reference":"CLM-6CB5C3CB","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"750.00","description":"QA 2e667e02 Charge center remain remember.","incident_date":"2026-12-15","status":"DRAFT","created_at":"2026-12-22T09:24:37.757987Z","updated_at":"2026-12-22T09:24:37.757987Z","withdrawn_at":null,"decided_by_id":null}
+09:24:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions "HTTP/1.1 200 OK"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"65556338-a67d-4c1a-8d4b-633c33ae00b3","reference":"CLM-6CB5C3CB","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"750.00","description":"QA 2e667e02 Charge center remain remember.","incident_date":"2026-12-15","status":"SUBMITTED","created_at":"2026-12-22T09:24:37.757987Z","updated_at":"2026-12-22T09:24:37.768277Z","withdrawn_at":null,"decided_by_id":null}
+09:24:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions "HTTP/1.1 200 OK"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"65556338-a67d-4c1a-8d4b-633c33ae00b3","reference":"CLM-6CB5C3CB","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"750.00","description":"QA 2e667e02 Charge center remain remember.","incident_date":"2026-12-15","status":"UNDER_REVIEW","created_at":"2026-12-22T09:24:37.757987Z","updated_at":"2026-12-22T09:24:37.776113Z","withdrawn_at":null,"decided_by_id":null}
+09:24:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions "HTTP/1.1 200 OK"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"65556338-a67d-4c1a-8d4b-633c33ae00b3","reference":"CLM-6CB5C3CB","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"750.00","description":"QA 2e667e02 Charge center remain remember.","incident_date":"2026-12-15","status":"APPROVED","created_at":"2026-12-22T09:24:37.757987Z","updated_at":"2026-12-22T09:24:37.784965Z","withdrawn_at":null,"decided_by_id":"9c0c6d83-158c-41aa-97fe-13e3b8e3abc2"}
+09:24:37 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions "HTTP/1.1 200 OK"
+09:24:37 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/65556338-a67d-4c1a-8d4b-633c33ae00b3/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"65556338-a67d-4c1a-8d4b-633c33ae00b3","reference":"CLM-6CB5C3CB","policy_id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","claimant_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","amount":"750.00","description":"QA 2e667e02 Charge center remain remember.","incident_date":"2026-12-15","status":"PAID","created_at":"2026-12-22T09:24:37.757987Z","updated_at":"2026-12-22T09:24:37.793510Z","withdrawn_at":null,"decided_by_id":"9c0c6d83-158c-41aa-97fe-13e3b8e3abc2"}
+09:24:37 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_claim_can_travel_the_full_lifecycle
