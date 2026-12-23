@@ -1,9 +1,0 @@
-09:24:32 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[sub-cent]
-09:24:32 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-09:24:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
-  response: [{"id":"f9a80c4b-1517-4af4-b318-c0bac39174d2","policy_number":"POL-1001","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"10000.00","is_active":true},{"id":"59689c7a-64a8-4621-82fa-11088190f96e","policy_number":"POL-1002","holder_id":"2c4e9f04-0247-4975-a2cf-26643cd53039","coverage_limit":"2500.00","is_active":true}]
-09:24:32 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-09:24:32 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
-  request : {'policy_id': 'f9a80c4b-1517-4af4-b318-c0bac39174d2', 'amount': '0.001', 'description': 'QA eaef20a0 Financial own sport knowledge course break push as.', 'incident_date': '2026-12-15'}
-  response: {"detail":[{"type":"decimal_max_places","loc":["body","amount"],"msg":"Decimal input should have no more than 2 decimal places","input":"0.001","ctx":{"decimal_places":2}}]}
-09:24:32 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_amounts_with_more_than_two_decimal_places_are_rejected_not_rounded[sub-cent]

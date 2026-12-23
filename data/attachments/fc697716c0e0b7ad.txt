@@ -1,0 +1,33 @@
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (103 ms)
+  request : {'email': 'customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYWU0MzM5Yy0wMTAyLTRmYTAtYmU2NC1hYmQzNGJjNDhlMzMiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgwMTc1NTgsImV4cCI6MTc5ODAyMTE1OH0.fkQXjw5Eqak2F6usm4mfQp0Hu2KxIDc47JotS1iVA80","token_type":"bearer","expires_in":3600}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (92 ms)
+  request : {'email': 'adjuster@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmOGYwM2IwOS03NWZkLTRkYTItYWIwNS1iNjYyMTA1MGFmOTEiLCJyb2xlIjoiQURKVVNURVIiLCJpYXQiOjE3OTgwMTc1NTgsImV4cCI6MTc5ODAyMTE1OH0.XD7DMZvg_NoJLBroLxUPoGcJn6P2Un1fiiXzrM_H5Gw","token_type":"bearer","expires_in":3600}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (87 ms)
+  request : {'email': 'admin@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2M2ZlMGJlYy1lNzAyLTQ5M2UtYTVkYi0xZmQ0Njk5YjU1NjYiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTgwMTc1NTgsImV4cCI6MTc5ODAyMTE1OH0.StDW9Ez28tTQhBbrrytOlFOfheigtxGpf9AsTmS2GuU","token_type":"bearer","expires_in":3600}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (84 ms)
+  request : {'email': 'other.customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MDdlYjc0MC02OWQ1LTRiMDEtYWE3Ny04NWNmMWE0MWM3MTQiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgwMTc1NTgsImV4cCI6MTc5ODAyMTE1OH0.eJknp99U7ddj8-simtnceYlTLxSN3wOl-ENsQdEg8B4","token_type":"bearer","expires_in":3600}
+09:19:18 INFO     claimdesk_qa.tests._fixtures.browser Prepared storage states for customer, adjuster, admin, other_customer
+09:19:18 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_a_claim_filed_in_the_browser_is_visible_to_the_api_and_the_database[chromium]
+09:19:18 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (13 ms)
+  response: [{"id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","policy_number":"POL-1001","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"10000.00","is_active":true},{"id":"f7587d80-94f7-4fcd-948c-a71e26daf599","policy_number":"POL-1002","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"2500.00","is_active":true}]
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:19:18 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/new
+09:19:19 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?q=CLM-8591A6BE "HTTP/1.1 200 OK"
+09:19:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?q=CLM-8591A6BE -> 200 (12 ms)
+  response: {"items":[{"id":"672f3a57-9dc5-47f6-9b9c-23072ee640cc","reference":"CLM-8591A6BE","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"3456.78","description":"QA 51e7dac5 Billion management group unit return actually strategy.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:19.262126Z","updated_at":"2026-12-23T09:19:19.262126Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":20,"total":1}
+09:19:19 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE reference = %s
+  params: ('CLM-8591A6BE',)
+  rows: 1
+09:19:19 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('672f3a57-9dc5-47f6-9b9c-23072ee640cc',)
+  rows: 1
+09:19:19 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_a_claim_filed_in_the_browser_is_visible_to_the_api_and_the_database[chromium]

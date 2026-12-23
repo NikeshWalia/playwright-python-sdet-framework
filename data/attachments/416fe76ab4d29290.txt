@@ -1,0 +1,25 @@
+09:19:17 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+09:19:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:19:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","policy_number":"POL-1001","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"10000.00","is_active":true},{"id":"f7587d80-94f7-4fcd-948c-a71e26daf599","policy_number":"POL-1002","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"2500.00","is_active":true}]
+09:19:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '250.00', 'description': 'QA d94a67a7 Modern politics others offer call lose travel.', 'incident_date': '2026-12-16'}
+  response: {"id":"60f722f8-9ba2-4b7f-b03e-dab914b50549","reference":"CLM-DD32B172","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"250.00","description":"QA d94a67a7 Modern politics others offer call lose travel.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:17.981556Z","updated_at":"2026-12-23T09:19:17.981556Z","withdrawn_at":null,"decided_by_id":null}
+09:19:17 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '250.00', 'description': 'QA f6828c03 Brother however world available game.', 'incident_date': '2026-12-16'}
+  response: {"id":"543e7760-0008-458d-b64e-e92cc3955613","reference":"CLM-A2936D09","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"250.00","description":"QA f6828c03 Brother however world available game.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:17.990808Z","updated_at":"2026-12-23T09:19:17.990808Z","withdrawn_at":null,"decided_by_id":null}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '250.00', 'description': 'QA 5c9a20d0 Argue language instead customer room I speech.', 'incident_date': '2026-12-16'}
+  response: {"id":"8323ab44-cf68-4260-9674-f6d7a61aa7a9","reference":"CLM-91AC1693","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"250.00","description":"QA 5c9a20d0 Argue language instead customer room I speech.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:18.000041Z","updated_at":"2026-12-23T09:19:18.000041Z","withdrawn_at":null,"decided_by_id":null}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '250.00', 'description': 'QA ac941c23 Fall carry recent coach religious room girl sport.', 'incident_date': '2026-12-16'}
+  response: {"id":"3f4fe648-0c0f-4159-964b-bd663fe112e5","reference":"CLM-42CA1D76","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"250.00","description":"QA ac941c23 Fall carry recent coach religious room girl sport.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:18.009806Z","updated_at":"2026-12-23T09:19:18.009806Z","withdrawn_at":null,"decided_by_id":null}
+09:19:18 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:18 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '250.00', 'description': 'QA d9363fe1 Interview say option what space.', 'incident_date': '2026-12-16'}
+  response: {"id":"28478e02-43cf-4094-bc61-3dd0b80f4ac6","reference":"CLM-E79449BB","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"250.00","description":"QA d9363fe1 Interview say option what space.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:18.018057Z","updated_at":"2026-12-23T09:19:18.018057Z","withdrawn_at":null,"decided_by_id":null}
+09:19:18 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference

@@ -1,0 +1,26 @@
+09:19:20 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]
+09:19:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (13 ms)
+  response: [{"id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","policy_number":"POL-1001","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"10000.00","is_active":true},{"id":"f7587d80-94f7-4fcd-948c-a71e26daf599","policy_number":"POL-1002","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"2500.00","is_active":true}]
+09:19:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (17 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '410.00', 'description': 'QA 63591811 Note region TV unit front office make.', 'incident_date': '2026-12-16'}
+  response: {"id":"bfc9a581-44d4-4c7d-9b64-38992e3b449f","reference":"CLM-F5FBF985","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"410.00","description":"QA 63591811 Note region TV unit front office make.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:20.665211Z","updated_at":"2026-12-23T09:19:20.665211Z","withdrawn_at":null,"decided_by_id":null}
+09:19:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions "HTTP/1.1 200 OK"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"bfc9a581-44d4-4c7d-9b64-38992e3b449f","reference":"CLM-F5FBF985","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"410.00","description":"QA 63591811 Note region TV unit front office make.","incident_date":"2026-12-16","status":"SUBMITTED","created_at":"2026-12-23T09:19:20.665211Z","updated_at":"2026-12-23T09:19:20.682211Z","withdrawn_at":null,"decided_by_id":null}
+09:19:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions "HTTP/1.1 200 OK"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"bfc9a581-44d4-4c7d-9b64-38992e3b449f","reference":"CLM-F5FBF985","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"410.00","description":"QA 63591811 Note region TV unit front office make.","incident_date":"2026-12-16","status":"UNDER_REVIEW","created_at":"2026-12-23T09:19:20.665211Z","updated_at":"2026-12-23T09:19:20.694842Z","withdrawn_at":null,"decided_by_id":null}
+09:19:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions "HTTP/1.1 200 OK"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions -> 200 (10 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"bfc9a581-44d4-4c7d-9b64-38992e3b449f","reference":"CLM-F5FBF985","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"410.00","description":"QA 63591811 Note region TV unit front office make.","incident_date":"2026-12-16","status":"APPROVED","created_at":"2026-12-23T09:19:20.665211Z","updated_at":"2026-12-23T09:19:20.703737Z","withdrawn_at":null,"decided_by_id":"f8f03b09-75fd-4da2-ab05-b6621050af91"}
+09:19:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions "HTTP/1.1 200 OK"
+09:19:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f/transitions -> 200 (11 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"bfc9a581-44d4-4c7d-9b64-38992e3b449f","reference":"CLM-F5FBF985","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"410.00","description":"QA 63591811 Note region TV unit front office make.","incident_date":"2026-12-16","status":"PAID","created_at":"2026-12-23T09:19:20.665211Z","updated_at":"2026-12-23T09:19:20.714210Z","withdrawn_at":null,"decided_by_id":"f8f03b09-75fd-4da2-ab05-b6621050af91"}
+09:19:20 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/bfc9a581-44d4-4c7d-9b64-38992e3b449f
+09:19:20 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]

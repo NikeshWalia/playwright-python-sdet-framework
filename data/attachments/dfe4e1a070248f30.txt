@@ -1,0 +1,35 @@
+09:19:27 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount
+09:19:27 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","policy_number":"POL-1001","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"10000.00","is_active":true},{"id":"f7587d80-94f7-4fcd-948c-a71e26daf599","policy_number":"POL-1002","holder_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","coverage_limit":"2500.00","is_active":true}]
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:19:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'ab30dce9-8d32-46cc-83e0-e75b9c348642', 'amount': '2345.67', 'description': 'QA 42d4d4a0 Practice compare person yeah.', 'incident_date': '2026-12-16'}
+  response: {"id":"d7272eef-7e9d-425b-b077-d3cca6ad8610","reference":"CLM-5162AC0B","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"2345.67","description":"QA 42d4d4a0 Practice compare person yeah.","incident_date":"2026-12-16","status":"DRAFT","created_at":"2026-12-23T09:19:27.161737Z","updated_at":"2026-12-23T09:19:27.161737Z","withdrawn_at":null,"decided_by_id":null}
+09:19:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions "HTTP/1.1 200 OK"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d7272eef-7e9d-425b-b077-d3cca6ad8610","reference":"CLM-5162AC0B","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"2345.67","description":"QA 42d4d4a0 Practice compare person yeah.","incident_date":"2026-12-16","status":"SUBMITTED","created_at":"2026-12-23T09:19:27.161737Z","updated_at":"2026-12-23T09:19:27.172587Z","withdrawn_at":null,"decided_by_id":null}
+09:19:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions "HTTP/1.1 200 OK"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d7272eef-7e9d-425b-b077-d3cca6ad8610","reference":"CLM-5162AC0B","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"2345.67","description":"QA 42d4d4a0 Practice compare person yeah.","incident_date":"2026-12-16","status":"UNDER_REVIEW","created_at":"2026-12-23T09:19:27.161737Z","updated_at":"2026-12-23T09:19:27.182054Z","withdrawn_at":null,"decided_by_id":null}
+09:19:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions "HTTP/1.1 200 OK"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions -> 200 (9 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"d7272eef-7e9d-425b-b077-d3cca6ad8610","reference":"CLM-5162AC0B","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"2345.67","description":"QA 42d4d4a0 Practice compare person yeah.","incident_date":"2026-12-16","status":"APPROVED","created_at":"2026-12-23T09:19:27.161737Z","updated_at":"2026-12-23T09:19:27.191288Z","withdrawn_at":null,"decided_by_id":"f8f03b09-75fd-4da2-ab05-b6621050af91"}
+09:19:27 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions "HTTP/1.1 200 OK"
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d7272eef-7e9d-425b-b077-d3cca6ad8610/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"d7272eef-7e9d-425b-b077-d3cca6ad8610","reference":"CLM-5162AC0B","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"2345.67","description":"QA 42d4d4a0 Practice compare person yeah.","incident_date":"2026-12-16","status":"PAID","created_at":"2026-12-23T09:19:27.161737Z","updated_at":"2026-12-23T09:19:27.200561Z","withdrawn_at":null,"decided_by_id":"f8f03b09-75fd-4da2-ab05-b6621050af91"}
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('d7272eef-7e9d-425b-b077-d3cca6ad8610',)
+  rows: 1
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+09:19:27 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('d7272eef-7e9d-425b-b077-d3cca6ad8610',)
+  rows: 1
+09:19:27 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_paying_a_claim_writes_exactly_one_payout_for_the_right_amount
