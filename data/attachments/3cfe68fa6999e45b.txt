@@ -1,0 +1,32 @@
+09:11:23 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-submit]
+09:11:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"788c0afb-70ca-417b-919c-ba3b5238cc72","policy_number":"POL-1001","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"10000.00","is_active":true},{"id":"801a7a3d-8d86-40eb-9b43-270bbb0c874b","policy_number":"POL-1002","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"2500.00","is_active":true}]
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '788c0afb-70ca-417b-919c-ba3b5238cc72', 'amount': '100.00', 'description': 'QA a8215a70 Many police simply which.', 'incident_date': '2026-12-17'}
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"DRAFT","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.058079Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions -> 200 (26 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"SUBMITTED","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.066168Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"UNDER_REVIEW","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.094011Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions -> 200 (12 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"APPROVED","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.105862Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions -> 200 (20 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"PAID","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.120354Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions "HTTP/1.1 409 Conflict"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c/transitions -> 409 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"detail":"Cannot submit a claim in status PAID; it must be DRAFT."}
+09:11:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/d75cc418-15cf-45ff-bc34-898245216f9c -> 200 (5 ms)
+  response: {"id":"d75cc418-15cf-45ff-bc34-898245216f9c","reference":"CLM-613D0FD8","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA a8215a70 Many police simply which.","incident_date":"2026-12-17","status":"PAID","created_at":"2026-12-24T09:11:23.058079Z","updated_at":"2026-12-24T09:11:23.120354Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:23 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-submit]

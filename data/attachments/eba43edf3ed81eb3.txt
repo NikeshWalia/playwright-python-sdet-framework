@@ -1,5 +1,0 @@
-09:19:17 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
-09:19:17 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
-09:19:17 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (8 ms)
-  response: {"items":[{"id":"07bb99aa-5985-4ed1-b181-061cc7093134","reference":"CLM-F09C2F3C","policy_id":"ab30dce9-8d32-46cc-83e0-e75b9c348642","claimant_id":"dae4339c-0102-4fa0-be64-abd34bc48e33","amount":"100.00","description":"QA 9173006d Trip design color six hope.","incident_date":"2026-12-16","status":"UNDER_REVIEW","created_at":"2026-12-23T09:19:17.862585Z","updated_at":"2026-12-23T09:19:17.882755Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":49}
-09:19:17 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]

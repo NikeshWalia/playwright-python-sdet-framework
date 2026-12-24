@@ -1,0 +1,28 @@
+09:11:23 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-start_review]
+09:11:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"788c0afb-70ca-417b-919c-ba3b5238cc72","policy_number":"POL-1001","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"10000.00","is_active":true},{"id":"801a7a3d-8d86-40eb-9b43-270bbb0c874b","policy_number":"POL-1002","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"2500.00","is_active":true}]
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': '788c0afb-70ca-417b-919c-ba3b5238cc72', 'amount': '100.00', 'description': 'QA 25d93def Age not around something music day usually.', 'incident_date': '2026-12-17'}
+  response: {"id":"0f8cf574-cdf9-442c-af6e-40a79e6dfdd2","reference":"CLM-18AD3F16","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA 25d93def Age not around something music day usually.","incident_date":"2026-12-17","status":"DRAFT","created_at":"2026-12-24T09:11:23.318484Z","updated_at":"2026-12-24T09:11:23.318484Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"0f8cf574-cdf9-442c-af6e-40a79e6dfdd2","reference":"CLM-18AD3F16","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA 25d93def Age not around something music day usually.","incident_date":"2026-12-17","status":"SUBMITTED","created_at":"2026-12-24T09:11:23.318484Z","updated_at":"2026-12-24T09:11:23.330551Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"0f8cf574-cdf9-442c-af6e-40a79e6dfdd2","reference":"CLM-18AD3F16","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA 25d93def Age not around something music day usually.","incident_date":"2026-12-17","status":"UNDER_REVIEW","created_at":"2026-12-24T09:11:23.318484Z","updated_at":"2026-12-24T09:11:23.343241Z","withdrawn_at":null,"decided_by_id":null}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions -> 200 (9 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"0f8cf574-cdf9-442c-af6e-40a79e6dfdd2","reference":"CLM-18AD3F16","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA 25d93def Age not around something music day usually.","incident_date":"2026-12-17","status":"APPROVED","created_at":"2026-12-24T09:11:23.318484Z","updated_at":"2026-12-24T09:11:23.352457Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:23 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions "HTTP/1.1 409 Conflict"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2/transitions -> 409 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status APPROVED; it must be SUBMITTED."}
+09:11:23 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2 "HTTP/1.1 200 OK"
+09:11:23 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/0f8cf574-cdf9-442c-af6e-40a79e6dfdd2 -> 200 (5 ms)
+  response: {"id":"0f8cf574-cdf9-442c-af6e-40a79e6dfdd2","reference":"CLM-18AD3F16","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"100.00","description":"QA 25d93def Age not around something music day usually.","incident_date":"2026-12-17","status":"APPROVED","created_at":"2026-12-24T09:11:23.318484Z","updated_at":"2026-12-24T09:11:23.352457Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:23 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-start_review]

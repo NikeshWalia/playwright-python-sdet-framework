@@ -1,0 +1,16 @@
+09:11:26 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[pay]
+09:11:26 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"788c0afb-70ca-417b-919c-ba3b5238cc72","policy_number":"POL-1001","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"10000.00","is_active":true},{"id":"801a7a3d-8d86-40eb-9b43-270bbb0c874b","policy_number":"POL-1002","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"2500.00","is_active":true}]
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '788c0afb-70ca-417b-919c-ba3b5238cc72', 'amount': '250.00', 'description': 'QA be25c17a Paper memory point action school stay tell two.', 'incident_date': '2026-12-17'}
+  response: {"id":"2ead9796-932f-4a72-9054-aaea6843c87d","reference":"CLM-E4AAC726","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"250.00","description":"QA be25c17a Paper memory point action school stay tell two.","incident_date":"2026-12-17","status":"DRAFT","created_at":"2026-12-24T09:11:26.161245Z","updated_at":"2026-12-24T09:11:26.161245Z","withdrawn_at":null,"decided_by_id":null}
+09:11:26 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/2ead9796-932f-4a72-9054-aaea6843c87d "HTTP/1.1 204 No Content"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/2ead9796-932f-4a72-9054-aaea6843c87d -> 204 (7 ms)
+  response: 
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2ead9796-932f-4a72-9054-aaea6843c87d/transitions "HTTP/1.1 409 Conflict"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2ead9796-932f-4a72-9054-aaea6843c87d/transitions -> 409 (5 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status WITHDRAWN; it must be APPROVED."}
+09:11:26 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[pay]

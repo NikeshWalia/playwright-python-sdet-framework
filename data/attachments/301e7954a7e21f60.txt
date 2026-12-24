@@ -1,0 +1,31 @@
+09:11:26 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it
+09:11:26 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"788c0afb-70ca-417b-919c-ba3b5238cc72","policy_number":"POL-1001","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"10000.00","is_active":true},{"id":"801a7a3d-8d86-40eb-9b43-270bbb0c874b","policy_number":"POL-1002","holder_id":"914469d2-94cc-4a1d-99a2-244025767ca4","coverage_limit":"2500.00","is_active":true}]
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('customer@example.com',)
+  rows: 1
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '788c0afb-70ca-417b-919c-ba3b5238cc72', 'amount': '700.00', 'description': 'QA df106679 Defense fall address degree serve.', 'incident_date': '2026-12-17'}
+  response: {"id":"9ea988a0-2e70-41db-b5d5-3b68991ea83f","reference":"CLM-11EE4778","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"700.00","description":"QA df106679 Defense fall address degree serve.","incident_date":"2026-12-17","status":"DRAFT","created_at":"2026-12-24T09:11:26.839247Z","updated_at":"2026-12-24T09:11:26.839247Z","withdrawn_at":null,"decided_by_id":null}
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions "HTTP/1.1 200 OK"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"9ea988a0-2e70-41db-b5d5-3b68991ea83f","reference":"CLM-11EE4778","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"700.00","description":"QA df106679 Defense fall address degree serve.","incident_date":"2026-12-17","status":"SUBMITTED","created_at":"2026-12-24T09:11:26.839247Z","updated_at":"2026-12-24T09:11:26.847754Z","withdrawn_at":null,"decided_by_id":null}
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions "HTTP/1.1 200 OK"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"9ea988a0-2e70-41db-b5d5-3b68991ea83f","reference":"CLM-11EE4778","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"700.00","description":"QA df106679 Defense fall address degree serve.","incident_date":"2026-12-17","status":"UNDER_REVIEW","created_at":"2026-12-24T09:11:26.839247Z","updated_at":"2026-12-24T09:11:26.856595Z","withdrawn_at":null,"decided_by_id":null}
+09:11:26 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions "HTTP/1.1 200 OK"
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9ea988a0-2e70-41db-b5d5-3b68991ea83f/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"9ea988a0-2e70-41db-b5d5-3b68991ea83f","reference":"CLM-11EE4778","policy_id":"788c0afb-70ca-417b-919c-ba3b5238cc72","claimant_id":"914469d2-94cc-4a1d-99a2-244025767ca4","amount":"700.00","description":"QA df106679 Defense fall address degree serve.","incident_date":"2026-12-17","status":"APPROVED","created_at":"2026-12-24T09:11:26.839247Z","updated_at":"2026-12-24T09:11:26.865591Z","withdrawn_at":null,"decided_by_id":"dd315380-4ec8-4e5e-8fb6-7a24867cf1a0"}
+09:11:26 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('9ea988a0-2e70-41db-b5d5-3b68991ea83f',)
+  rows: 4
+09:11:26 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it
