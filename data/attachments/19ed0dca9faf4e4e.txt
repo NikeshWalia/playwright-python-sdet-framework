@@ -1,0 +1,21 @@
+09:22:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:22:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (63 ms)
+  request : {'email': 'admin@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhOWNjYTE0Yi02NTgxLTQ3MzMtOWViZC1lNDFjMmNkMjM1MWYiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTgxOTA1MzksImV4cCI6MTc5ODE5NDEzOX0.hZuErDKTSGiN_UXni0th8oxMpJOEETnTf_NnN2_5qg0","token_type":"bearer","expires_in":3600}
+09:22:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:22:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (61 ms)
+  request : {'email': 'adjuster@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZDQ3MzcxNC01YWFiLTRiODQtODg0YS01ODBlMzVkYmNjYTciLCJyb2xlIjoiQURKVVNURVIiLCJpYXQiOjE3OTgxOTA1MzksImV4cCI6MTc5ODE5NDEzOX0.1nR6K8yaOlnj1Oj-1L4wH_rNMKzICb6LYDq_6e9U5OA","token_type":"bearer","expires_in":3600}
+09:22:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:22:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (60 ms)
+  request : {'email': 'customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjMmI1ZWEwNy0zMzVlLTRmODItYjgyNi04NDdiZGNmNjFhODQiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgxOTA1MzksImV4cCI6MTc5ODE5NDEzOX0.YnuUOUuDSflqs2Amw82NbOWRx_mIkNguxQqChTVegvM","token_type":"bearer","expires_in":3600}
+09:22:19 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:22:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (60 ms)
+  request : {'email': 'other.customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MjIyNDk2Yy04Y2YzLTQ4M2YtODdiZS05M2U5ZDAwYzg1YTUiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTgxOTA1MzksImV4cCI6MTc5ODE5NDEzOX0.zF7Vlo3BwrFExa-HIkfYv4vOyJzpwjeuX608qWWs_ks","token_type":"bearer","expires_in":3600}
+09:22:19 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_auth.py::test_me_returns_the_caller_identity
+09:22:19 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/auth/me "HTTP/1.1 200 OK"
+09:22:19 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/auth/me -> 200 (5 ms)
+  response: {"id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","email":"customer@example.com","full_name":"Casey Customer","role":"CUSTOMER","is_active":true,"created_at":"2026-12-25T09:22:17.955097Z"}
+09:22:19 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_auth.py::test_me_returns_the_caller_identity

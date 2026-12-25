@@ -1,0 +1,9 @@
+09:22:20 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim
+09:22:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"d4e94370-36d8-4f69-8e32-7be2853af15a","policy_number":"POL-1001","holder_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","coverage_limit":"10000.00","is_active":true},{"id":"be3cd850-2baf-4328-b52e-3f8de42024a6","policy_number":"POL-1002","holder_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","coverage_limit":"2500.00","is_active":true}]
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA 3e1f03a5 Piece success speak interesting.', 'incident_date': '2026-12-18', 'status': 'PAID', 'is_admin': True}
+  response: {"id":"423b6a9c-e254-49f3-b6a5-4c62c212fe9e","reference":"CLM-49A2D305","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA 3e1f03a5 Piece success speak interesting.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.533253Z","updated_at":"2026-12-25T09:22:20.533253Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_an_unknown_field_does_not_change_the_claim

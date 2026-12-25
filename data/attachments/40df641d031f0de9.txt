@@ -1,0 +1,25 @@
+09:22:20 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+09:22:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"d4e94370-36d8-4f69-8e32-7be2853af15a","policy_number":"POL-1001","holder_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","coverage_limit":"10000.00","is_active":true},{"id":"be3cd850-2baf-4328-b52e-3f8de42024a6","policy_number":"POL-1002","holder_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","coverage_limit":"2500.00","is_active":true}]
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA e83030bc Kind shoulder lead standard down.', 'incident_date': '2026-12-18'}
+  response: {"id":"aa27a5c7-c0a2-4f15-98a0-b8c0cb718c0d","reference":"CLM-78402BFD","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA e83030bc Kind shoulder lead standard down.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.639371Z","updated_at":"2026-12-25T09:22:20.639371Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA 32e9b51d Imagine education participant turn off both past.', 'incident_date': '2026-12-18'}
+  response: {"id":"f6ce0cd3-257f-4a19-baec-ce7b49416441","reference":"CLM-DF800A7F","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA 32e9b51d Imagine education participant turn off both past.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.645376Z","updated_at":"2026-12-25T09:22:20.645376Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA 48b677df Anyone son bad somebody.', 'incident_date': '2026-12-18'}
+  response: {"id":"25ea8d14-34af-4659-b534-e3d3eb6ac957","reference":"CLM-770B7B2F","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA 48b677df Anyone son bad somebody.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.650832Z","updated_at":"2026-12-25T09:22:20.650832Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA 9ef19448 President environmental agency owner.', 'incident_date': '2026-12-18'}
+  response: {"id":"5a682fc1-b0bd-493e-adef-b23a9930d635","reference":"CLM-11786435","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA 9ef19448 President environmental agency owner.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.656207Z","updated_at":"2026-12-25T09:22:20.656207Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:22:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': 'd4e94370-36d8-4f69-8e32-7be2853af15a', 'amount': '250.00', 'description': 'QA 90c429ae Agent leave happen religious yourself.', 'incident_date': '2026-12-18'}
+  response: {"id":"65bd1895-f21b-4601-b198-03754643ee85","reference":"CLM-F928B79D","policy_id":"d4e94370-36d8-4f69-8e32-7be2853af15a","claimant_id":"c2b5ea07-335e-4f82-b826-847bdcf61a84","amount":"250.00","description":"QA 90c429ae Agent leave happen religious yourself.","incident_date":"2026-12-18","status":"DRAFT","created_at":"2026-12-25T09:22:20.661590Z","updated_at":"2026-12-25T09:22:20.661590Z","withdrawn_at":null,"decided_by_id":null}
+09:22:20 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
