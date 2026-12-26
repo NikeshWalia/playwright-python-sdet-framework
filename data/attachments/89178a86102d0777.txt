@@ -1,0 +1,28 @@
+08:56:30 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_a_refused_transition_writes_no_audit_row
+08:56:30 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","policy_number":"POL-1001","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"10000.00","is_active":true},{"id":"6eaed84a-a537-437e-8b60-80f1b8904669","policy_number":"POL-1002","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"2500.00","is_active":true}]
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+08:56:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'bd2b2905-e10b-4b86-9d51-fdd58672472c', 'amount': '700.00', 'description': 'QA 5535b80f Will first mention not.', 'incident_date': '2026-12-19'}
+  response: {"id":"8c5572a1-4485-41f2-b104-497bcadf9ff4","reference":"CLM-CDA8D355","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"700.00","description":"QA 5535b80f Will first mention not.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:30.237320Z","updated_at":"2026-12-26T08:56:30.237320Z","withdrawn_at":null,"decided_by_id":null}
+08:56:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions "HTTP/1.1 200 OK"
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions -> 200 (17 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"8c5572a1-4485-41f2-b104-497bcadf9ff4","reference":"CLM-CDA8D355","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"700.00","description":"QA 5535b80f Will first mention not.","incident_date":"2026-12-19","status":"SUBMITTED","created_at":"2026-12-26T08:56:30.237320Z","updated_at":"2026-12-26T08:56:30.246550Z","withdrawn_at":null,"decided_by_id":null}
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('8c5572a1-4485-41f2-b104-497bcadf9ff4',)
+  rows: 1
+08:56:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions "HTTP/1.1 409 Conflict"
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions -> 409 (5 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+08:56:30 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions "HTTP/1.1 409 Conflict"
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/8c5572a1-4485-41f2-b104-497bcadf9ff4/transitions -> 409 (5 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status SUBMITTED; it must be UNDER_REVIEW."}
+08:56:30 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('8c5572a1-4485-41f2-b104-497bcadf9ff4',)
+  rows: 1
+08:56:30 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_a_refused_transition_writes_no_audit_row

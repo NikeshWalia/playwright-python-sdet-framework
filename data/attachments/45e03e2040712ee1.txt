@@ -1,0 +1,28 @@
+08:56:29 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-pay]
+08:56:29 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","policy_number":"POL-1001","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"10000.00","is_active":true},{"id":"6eaed84a-a537-437e-8b60-80f1b8904669","policy_number":"POL-1002","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"2500.00","is_active":true}]
+08:56:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': 'bd2b2905-e10b-4b86-9d51-fdd58672472c', 'amount': '100.00', 'description': 'QA 1ccaa6cd Back commercial people career I beautiful.', 'incident_date': '2026-12-19'}
+  response: {"id":"a955703d-40bb-4ee7-9e52-9719b110138a","reference":"CLM-853EA9AA","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 1ccaa6cd Back commercial people career I beautiful.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:29.147483Z","updated_at":"2026-12-26T08:56:29.147483Z","withdrawn_at":null,"decided_by_id":null}
+08:56:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions "HTTP/1.1 200 OK"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"a955703d-40bb-4ee7-9e52-9719b110138a","reference":"CLM-853EA9AA","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 1ccaa6cd Back commercial people career I beautiful.","incident_date":"2026-12-19","status":"SUBMITTED","created_at":"2026-12-26T08:56:29.147483Z","updated_at":"2026-12-26T08:56:29.160212Z","withdrawn_at":null,"decided_by_id":null}
+08:56:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions "HTTP/1.1 200 OK"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions -> 200 (9 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"a955703d-40bb-4ee7-9e52-9719b110138a","reference":"CLM-853EA9AA","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 1ccaa6cd Back commercial people career I beautiful.","incident_date":"2026-12-19","status":"UNDER_REVIEW","created_at":"2026-12-26T08:56:29.147483Z","updated_at":"2026-12-26T08:56:29.169674Z","withdrawn_at":null,"decided_by_id":null}
+08:56:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions "HTTP/1.1 200 OK"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions -> 200 (11 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"a955703d-40bb-4ee7-9e52-9719b110138a","reference":"CLM-853EA9AA","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 1ccaa6cd Back commercial people career I beautiful.","incident_date":"2026-12-19","status":"REJECTED","created_at":"2026-12-26T08:56:29.147483Z","updated_at":"2026-12-26T08:56:29.179200Z","withdrawn_at":null,"decided_by_id":"e664c9d8-6052-4fc8-8c87-175659eb4d17"}
+08:56:29 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions "HTTP/1.1 409 Conflict"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a/transitions -> 409 (8 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status REJECTED; it must be APPROVED."}
+08:56:29 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a "HTTP/1.1 200 OK"
+08:56:29 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/a955703d-40bb-4ee7-9e52-9719b110138a -> 200 (9 ms)
+  response: {"id":"a955703d-40bb-4ee7-9e52-9719b110138a","reference":"CLM-853EA9AA","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 1ccaa6cd Back commercial people career I beautiful.","incident_date":"2026-12-19","status":"REJECTED","created_at":"2026-12-26T08:56:29.147483Z","updated_at":"2026-12-26T08:56:29.179200Z","withdrawn_at":null,"decided_by_id":"e664c9d8-6052-4fc8-8c87-175659eb4d17"}
+08:56:29 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-pay]

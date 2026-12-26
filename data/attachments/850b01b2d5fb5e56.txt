@@ -1,0 +1,5 @@
+08:56:21 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]
+08:56:21 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?size=1 "HTTP/1.1 200 OK"
+08:56:21 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?size=1 -> 200 (7 ms)
+  response: {"items":[{"id":"58dfd221-7112-4933-ad06-29872cdb7932","reference":"CLM-D8AEC242","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"250.00","description":"QA e5456e65 Box Mrs least.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:21.077835Z","updated_at":"2026-12-26T08:56:21.077835Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":1,"total":48}
+08:56:21 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_page_size_boundaries[size-minimum]

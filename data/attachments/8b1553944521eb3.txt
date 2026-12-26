@@ -1,0 +1,28 @@
+08:56:28 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]
+08:56:28 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","policy_number":"POL-1001","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"10000.00","is_active":true},{"id":"6eaed84a-a537-437e-8b60-80f1b8904669","policy_number":"POL-1002","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"2500.00","is_active":true}]
+08:56:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'bd2b2905-e10b-4b86-9d51-fdd58672472c', 'amount': '100.00', 'description': 'QA 7d920637 Administration serious to place become wish lay thus.', 'incident_date': '2026-12-19'}
+  response: {"id":"6fa35b20-2d21-4e23-94d8-e907ae8dd87f","reference":"CLM-CAD91AD3","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 7d920637 Administration serious to place become wish lay thus.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:28.372976Z","updated_at":"2026-12-26T08:56:28.372976Z","withdrawn_at":null,"decided_by_id":null}
+08:56:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions "HTTP/1.1 200 OK"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"6fa35b20-2d21-4e23-94d8-e907ae8dd87f","reference":"CLM-CAD91AD3","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 7d920637 Administration serious to place become wish lay thus.","incident_date":"2026-12-19","status":"SUBMITTED","created_at":"2026-12-26T08:56:28.372976Z","updated_at":"2026-12-26T08:56:28.386748Z","withdrawn_at":null,"decided_by_id":null}
+08:56:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions "HTTP/1.1 200 OK"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"6fa35b20-2d21-4e23-94d8-e907ae8dd87f","reference":"CLM-CAD91AD3","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 7d920637 Administration serious to place become wish lay thus.","incident_date":"2026-12-19","status":"UNDER_REVIEW","created_at":"2026-12-26T08:56:28.372976Z","updated_at":"2026-12-26T08:56:28.398553Z","withdrawn_at":null,"decided_by_id":null}
+08:56:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions "HTTP/1.1 200 OK"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions -> 200 (12 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"6fa35b20-2d21-4e23-94d8-e907ae8dd87f","reference":"CLM-CAD91AD3","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 7d920637 Administration serious to place become wish lay thus.","incident_date":"2026-12-19","status":"APPROVED","created_at":"2026-12-26T08:56:28.372976Z","updated_at":"2026-12-26T08:56:28.412767Z","withdrawn_at":null,"decided_by_id":"e664c9d8-6052-4fc8-8c87-175659eb4d17"}
+08:56:28 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions "HTTP/1.1 409 Conflict"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f/transitions -> 409 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Cannot approve a claim in status APPROVED; it must be UNDER_REVIEW."}
+08:56:28 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f "HTTP/1.1 200 OK"
+08:56:28 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/6fa35b20-2d21-4e23-94d8-e907ae8dd87f -> 200 (4 ms)
+  response: {"id":"6fa35b20-2d21-4e23-94d8-e907ae8dd87f","reference":"CLM-CAD91AD3","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"100.00","description":"QA 7d920637 Administration serious to place become wish lay thus.","incident_date":"2026-12-19","status":"APPROVED","created_at":"2026-12-26T08:56:28.372976Z","updated_at":"2026-12-26T08:56:28.412767Z","withdrawn_at":null,"decided_by_id":"e664c9d8-6052-4fc8-8c87-175659eb4d17"}
+08:56:28 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[APPROVED-cannot-approve]

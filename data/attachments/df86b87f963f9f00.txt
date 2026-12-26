@@ -1,0 +1,12 @@
+08:56:20 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_searching_by_reference_finds_exactly_that_claim
+08:56:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+08:56:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","policy_number":"POL-1001","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"10000.00","is_active":true},{"id":"6eaed84a-a537-437e-8b60-80f1b8904669","policy_number":"POL-1002","holder_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","coverage_limit":"2500.00","is_active":true}]
+08:56:20 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+08:56:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'bd2b2905-e10b-4b86-9d51-fdd58672472c', 'amount': '250.00', 'description': 'QA 34875145 Consumer something power maintain.', 'incident_date': '2026-12-19'}
+  response: {"id":"4034d788-3532-47b9-8342-bc7db5a01314","reference":"CLM-9A0AAB7F","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"250.00","description":"QA 34875145 Consumer something power maintain.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:20.111041Z","updated_at":"2026-12-26T08:56:20.111041Z","withdrawn_at":null,"decided_by_id":null}
+08:56:20 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?q=CLM-9A0AAB7F "HTTP/1.1 200 OK"
+08:56:20 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?q=CLM-9A0AAB7F -> 200 (5 ms)
+  response: {"items":[{"id":"4034d788-3532-47b9-8342-bc7db5a01314","reference":"CLM-9A0AAB7F","policy_id":"bd2b2905-e10b-4b86-9d51-fdd58672472c","claimant_id":"c56affd9-09eb-4107-8d61-65d2a6a7fa9c","amount":"250.00","description":"QA 34875145 Consumer something power maintain.","incident_date":"2026-12-19","status":"DRAFT","created_at":"2026-12-26T08:56:20.111041Z","updated_at":"2026-12-26T08:56:20.111041Z","withdrawn_at":null,"decided_by_id":null}],"page":1,"size":20,"total":1}
+08:56:20 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_searching_by_reference_finds_exactly_that_claim
