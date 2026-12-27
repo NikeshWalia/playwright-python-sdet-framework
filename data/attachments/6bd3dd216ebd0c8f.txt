@@ -1,0 +1,25 @@
+09:16:13 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+09:16:13 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"1cdcf9ec-c708-406d-a074-c9f70c371197","policy_number":"POL-1001","holder_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","coverage_limit":"10000.00","is_active":true},{"id":"35fee11c-b487-4a1b-8cf5-6af7ebb6f2dd","policy_number":"POL-1002","holder_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","coverage_limit":"2500.00","is_active":true}]
+09:16:13 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': '1cdcf9ec-c708-406d-a074-c9f70c371197', 'amount': '250.00', 'description': 'QA dcce90e2 Image safe western whole read officer.', 'incident_date': '2026-12-20'}
+  response: {"id":"b4611e39-d035-490d-bd1f-c09c8ce27e29","reference":"CLM-D02B62F7","policy_id":"1cdcf9ec-c708-406d-a074-c9f70c371197","claimant_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","amount":"250.00","description":"QA dcce90e2 Image safe western whole read officer.","incident_date":"2026-12-20","status":"DRAFT","created_at":"2026-12-27T09:16:13.105697Z","updated_at":"2026-12-27T09:16:13.105697Z","withdrawn_at":null,"decided_by_id":null}
+09:16:13 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '1cdcf9ec-c708-406d-a074-c9f70c371197', 'amount': '250.00', 'description': 'QA 7daea7b2 Experience Congress hard city computer ten them control.', 'incident_date': '2026-12-20'}
+  response: {"id":"2a8d3147-bf5c-423c-999f-9e4c4969372a","reference":"CLM-06CCF9AE","policy_id":"1cdcf9ec-c708-406d-a074-c9f70c371197","claimant_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","amount":"250.00","description":"QA 7daea7b2 Experience Congress hard city computer ten them control.","incident_date":"2026-12-20","status":"DRAFT","created_at":"2026-12-27T09:16:13.118161Z","updated_at":"2026-12-27T09:16:13.118161Z","withdrawn_at":null,"decided_by_id":null}
+09:16:13 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': '1cdcf9ec-c708-406d-a074-c9f70c371197', 'amount': '250.00', 'description': 'QA 5867bfef Moment operation century until.', 'incident_date': '2026-12-20'}
+  response: {"id":"890ab654-72b7-4977-9397-5232ebb35096","reference":"CLM-8C6C849A","policy_id":"1cdcf9ec-c708-406d-a074-c9f70c371197","claimant_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","amount":"250.00","description":"QA 5867bfef Moment operation century until.","incident_date":"2026-12-20","status":"DRAFT","created_at":"2026-12-27T09:16:13.127238Z","updated_at":"2026-12-27T09:16:13.127238Z","withdrawn_at":null,"decided_by_id":null}
+09:16:13 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': '1cdcf9ec-c708-406d-a074-c9f70c371197', 'amount': '250.00', 'description': 'QA 626bf06e Now high stand cell throughout.', 'incident_date': '2026-12-20'}
+  response: {"id":"c6353d46-43bd-4a69-afa0-662e3fd3ae0b","reference":"CLM-E137764B","policy_id":"1cdcf9ec-c708-406d-a074-c9f70c371197","claimant_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","amount":"250.00","description":"QA 626bf06e Now high stand cell throughout.","incident_date":"2026-12-20","status":"DRAFT","created_at":"2026-12-27T09:16:13.136090Z","updated_at":"2026-12-27T09:16:13.136090Z","withdrawn_at":null,"decided_by_id":null}
+09:16:13 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:16:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (18 ms)
+  request : {'policy_id': '1cdcf9ec-c708-406d-a074-c9f70c371197', 'amount': '250.00', 'description': 'QA 6b205ab1 Of foot wonder more station.', 'incident_date': '2026-12-20'}
+  response: {"id":"27ade1d8-d2b1-40ed-8adc-b98559f3e75b","reference":"CLM-FFE6A7E9","policy_id":"1cdcf9ec-c708-406d-a074-c9f70c371197","claimant_id":"9e6a276f-424d-4754-bc0c-cf8b0f1f62d3","amount":"250.00","description":"QA 6b205ab1 Of foot wonder more station.","incident_date":"2026-12-20","status":"DRAFT","created_at":"2026-12-27T09:16:13.151976Z","updated_at":"2026-12-27T09:16:13.151976Z","withdrawn_at":null,"decided_by_id":null}
+09:16:13 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
