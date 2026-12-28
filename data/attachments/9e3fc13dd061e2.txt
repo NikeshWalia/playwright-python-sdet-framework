@@ -1,0 +1,32 @@
+10:10:49 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-start_review]
+10:10:49 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","policy_number":"POL-1001","holder_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","coverage_limit":"10000.00","is_active":true},{"id":"2ba88bda-2ce4-4f83-b200-3287eaedf96d","policy_number":"POL-1002","holder_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","coverage_limit":"2500.00","is_active":true}]
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (29 ms)
+  request : {'policy_id': '7d355d97-48dd-4e29-9f6a-36cada20b5d2', 'amount': '100.00', 'description': 'QA 5915f9dd See magazine market heart head store.', 'incident_date': '2026-12-21'}
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"DRAFT","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.153575Z","withdrawn_at":null,"decided_by_id":null}
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions -> 200 (14 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"SUBMITTED","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.184830Z","withdrawn_at":null,"decided_by_id":null}
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions -> 200 (17 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"UNDER_REVIEW","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.197981Z","withdrawn_at":null,"decided_by_id":null}
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions -> 200 (11 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"APPROVED","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.216091Z","withdrawn_at":null,"decided_by_id":"f82679b0-17aa-4513-8738-cde2fa6300f4"}
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions -> 200 (9 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"PAID","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.225764Z","withdrawn_at":null,"decided_by_id":"f82679b0-17aa-4513-8738-cde2fa6300f4"}
+10:10:49 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions "HTTP/1.1 409 Conflict"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f/transitions -> 409 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status PAID; it must be SUBMITTED."}
+10:10:49 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f "HTTP/1.1 200 OK"
+10:10:49 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/9eb68a83-439c-4cdb-9be0-f92c2216fa5f -> 200 (8 ms)
+  response: {"id":"9eb68a83-439c-4cdb-9be0-f92c2216fa5f","reference":"CLM-311197F4","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"100.00","description":"QA 5915f9dd See magazine market heart head store.","incident_date":"2026-12-21","status":"PAID","created_at":"2026-12-28T10:10:49.153575Z","updated_at":"2026-12-28T10:10:49.225764Z","withdrawn_at":null,"decided_by_id":"f82679b0-17aa-4513-8738-cde2fa6300f4"}
+10:10:49 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[PAID-cannot-start_review]
