@@ -1,5 +1,0 @@
-10:10:42 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_the_seeded_corpus_is_present_for_the_list_tests
-10:10:42 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims?q=CLM-SEED&size=1 "HTTP/1.1 200 OK"
-10:10:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims?q=CLM-SEED&size=1 -> 200 (8 ms)
-  response: {"items":[{"id":"2aa83747-e3a9-4c94-976a-4f1966afb3c6","reference":"CLM-SEED0017","policy_id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","claimant_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","amount":"430.00","description":"Seeded claim 17 for list, filter and sort coverage","incident_date":"2026-11-07","status":"REJECTED","created_at":"2026-12-28T10:10:39.586200Z","updated_at":"2026-12-28T10:10:39.586200Z","withdrawn_at":null,"decided_by_id":"f82679b0-17aa-4513-8738-cde2fa6300f4"}],"page":1,"size":1,"total":24}
-10:10:42 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_the_seeded_corpus_is_present_for_the_list_tests

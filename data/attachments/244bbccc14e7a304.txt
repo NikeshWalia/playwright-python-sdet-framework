@@ -1,0 +1,14 @@
+09:53:57 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]
+09:53:57 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:53:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","policy_number":"POL-1001","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"10000.00","is_active":true},{"id":"2b3ac80b-c044-4981-a55f-e51402101645","policy_number":"POL-1002","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"2500.00","is_active":true}]
+09:53:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '820.00', 'description': 'QA 3e7040b5 Wife clear never teach player program point.', 'incident_date': '2026-12-22'}
+  response: {"id":"7151b587-7f2b-40a8-8458-034b635624ea","reference":"CLM-A9F6F267","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"820.00","description":"QA 3e7040b5 Wife clear never teach player program point.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:57.363126Z","updated_at":"2026-12-29T09:53:57.363126Z","withdrawn_at":null,"decided_by_id":null}
+09:53:57 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/7151b587-7f2b-40a8-8458-034b635624ea/transitions "HTTP/1.1 200 OK"
+09:53:57 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/7151b587-7f2b-40a8-8458-034b635624ea/transitions -> 200 (10 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"7151b587-7f2b-40a8-8458-034b635624ea","reference":"CLM-A9F6F267","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"820.00","description":"QA 3e7040b5 Wife clear never teach player program point.","incident_date":"2026-12-22","status":"SUBMITTED","created_at":"2026-12-29T09:53:57.363126Z","updated_at":"2026-12-29T09:53:57.373810Z","withdrawn_at":null,"decided_by_id":null}
+09:53:57 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/7151b587-7f2b-40a8-8458-034b635624ea
+09:53:57 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_an_adjuster_can_review_and_approve[chromium]

@@ -1,0 +1,13 @@
+09:54:02 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_an_unknown_action_is_rejected
+09:54:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","policy_number":"POL-1001","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"10000.00","is_active":true},{"id":"2b3ac80b-c044-4981-a55f-e51402101645","policy_number":"POL-1002","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"2500.00","is_active":true}]
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA 57ee0dd0 Environment short as place dream two but industry.', 'incident_date': '2026-12-22'}
+  response: {"id":"4f14ac06-658d-4d75-9718-533e7766a20f","reference":"CLM-EFAAD328","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA 57ee0dd0 Environment short as place dream two but industry.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:54:02.484222Z","updated_at":"2026-12-29T09:54:02.484222Z","withdrawn_at":null,"decided_by_id":null}
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/4f14ac06-658d-4d75-9718-533e7766a20f/transitions "HTTP/1.1 422 Unprocessable Entity"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/4f14ac06-658d-4d75-9718-533e7766a20f/transitions -> 422 (5 ms)
+  request : {'action': 'teleport', 'note': None}
+  response: {"detail":[{"type":"enum","loc":["body","action"],"msg":"Input should be 'submit', 'start_review', 'approve', 'reject' or 'pay'","input":"teleport","ctx":{"expected":"'submit', 'start_review', 'approve', 'reject' or 'pay'"}}]}
+09:54:02 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_an_unknown_action_is_rejected

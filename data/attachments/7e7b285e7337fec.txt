@@ -1,9 +1,0 @@
-10:10:42 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_validation.py::test_non_positive_amounts_are_rejected[negative]
-10:10:42 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-10:10:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
-  response: [{"id":"7d355d97-48dd-4e29-9f6a-36cada20b5d2","policy_number":"POL-1001","holder_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","coverage_limit":"10000.00","is_active":true},{"id":"2ba88bda-2ce4-4f83-b200-3287eaedf96d","policy_number":"POL-1002","holder_id":"c62de38f-83fb-4021-b2dd-50eed2c49115","coverage_limit":"2500.00","is_active":true}]
-10:10:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 422 Unprocessable Entity"
-10:10:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 422 (4 ms)
-  request : {'policy_id': '7d355d97-48dd-4e29-9f6a-36cada20b5d2', 'amount': '-500.00', 'description': 'QA bb599983 Good vote finish.', 'incident_date': '2026-12-21'}
-  response: {"detail":[{"type":"greater_than","loc":["body","amount"],"msg":"Input should be greater than 0","input":"-500.00","ctx":{"gt":0}}]}
-10:10:42 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_validation.py::test_non_positive_amounts_are_rejected[negative]

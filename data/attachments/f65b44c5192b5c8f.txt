@@ -1,0 +1,28 @@
+09:54:01 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-start_review]
+09:54:01 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","policy_number":"POL-1001","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"10000.00","is_active":true},{"id":"2b3ac80b-c044-4981-a55f-e51402101645","policy_number":"POL-1002","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"2500.00","is_active":true}]
+09:54:01 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '100.00', 'description': 'QA 7d04d58a Detail fact course election night dark paper.', 'incident_date': '2026-12-22'}
+  response: {"id":"e53135b5-1dde-4cfe-bc21-48b28ad99ec6","reference":"CLM-9ADFBCB5","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA 7d04d58a Detail fact course election night dark paper.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:54:01.324219Z","updated_at":"2026-12-29T09:54:01.324219Z","withdrawn_at":null,"decided_by_id":null}
+09:54:01 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions "HTTP/1.1 200 OK"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"e53135b5-1dde-4cfe-bc21-48b28ad99ec6","reference":"CLM-9ADFBCB5","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA 7d04d58a Detail fact course election night dark paper.","incident_date":"2026-12-22","status":"SUBMITTED","created_at":"2026-12-29T09:54:01.324219Z","updated_at":"2026-12-29T09:54:01.333969Z","withdrawn_at":null,"decided_by_id":null}
+09:54:01 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions "HTTP/1.1 200 OK"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"e53135b5-1dde-4cfe-bc21-48b28ad99ec6","reference":"CLM-9ADFBCB5","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA 7d04d58a Detail fact course election night dark paper.","incident_date":"2026-12-22","status":"UNDER_REVIEW","created_at":"2026-12-29T09:54:01.324219Z","updated_at":"2026-12-29T09:54:01.342693Z","withdrawn_at":null,"decided_by_id":null}
+09:54:01 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions "HTTP/1.1 200 OK"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions -> 200 (8 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"e53135b5-1dde-4cfe-bc21-48b28ad99ec6","reference":"CLM-9ADFBCB5","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA 7d04d58a Detail fact course election night dark paper.","incident_date":"2026-12-22","status":"REJECTED","created_at":"2026-12-29T09:54:01.324219Z","updated_at":"2026-12-29T09:54:01.350182Z","withdrawn_at":null,"decided_by_id":"e9e3277d-ea24-46d9-89be-8738e4369231"}
+09:54:01 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions "HTTP/1.1 409 Conflict"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6/transitions -> 409 (4 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"detail":"Cannot start_review a claim in status REJECTED; it must be SUBMITTED."}
+09:54:01 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6 "HTTP/1.1 200 OK"
+09:54:01 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/e53135b5-1dde-4cfe-bc21-48b28ad99ec6 -> 200 (3 ms)
+  response: {"id":"e53135b5-1dde-4cfe-bc21-48b28ad99ec6","reference":"CLM-9ADFBCB5","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA 7d04d58a Detail fact course election night dark paper.","incident_date":"2026-12-22","status":"REJECTED","created_at":"2026-12-29T09:54:01.324219Z","updated_at":"2026-12-29T09:54:01.350182Z","withdrawn_at":null,"decided_by_id":"e9e3277d-ea24-46d9-89be-8738e4369231"}
+09:54:01 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-start_review]

@@ -1,0 +1,28 @@
+09:54:02 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-pay]
+09:54:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","policy_number":"POL-1001","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"10000.00","is_active":true},{"id":"2b3ac80b-c044-4981-a55f-e51402101645","policy_number":"POL-1002","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"2500.00","is_active":true}]
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '100.00', 'description': 'QA a7cda59d Nice play main resource social tend.', 'incident_date': '2026-12-22'}
+  response: {"id":"e203ae2a-190a-4a66-8b36-59cdd37f629b","reference":"CLM-542DD445","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA a7cda59d Nice play main resource social tend.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:54:02.147132Z","updated_at":"2026-12-29T09:54:02.147132Z","withdrawn_at":null,"decided_by_id":null}
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"e203ae2a-190a-4a66-8b36-59cdd37f629b","reference":"CLM-542DD445","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA a7cda59d Nice play main resource social tend.","incident_date":"2026-12-22","status":"SUBMITTED","created_at":"2026-12-29T09:54:02.147132Z","updated_at":"2026-12-29T09:54:02.156611Z","withdrawn_at":null,"decided_by_id":null}
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"e203ae2a-190a-4a66-8b36-59cdd37f629b","reference":"CLM-542DD445","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA a7cda59d Nice play main resource social tend.","incident_date":"2026-12-22","status":"UNDER_REVIEW","created_at":"2026-12-29T09:54:02.147132Z","updated_at":"2026-12-29T09:54:02.169330Z","withdrawn_at":null,"decided_by_id":null}
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions -> 200 (9 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"e203ae2a-190a-4a66-8b36-59cdd37f629b","reference":"CLM-542DD445","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA a7cda59d Nice play main resource social tend.","incident_date":"2026-12-22","status":"REJECTED","created_at":"2026-12-29T09:54:02.147132Z","updated_at":"2026-12-29T09:54:02.180910Z","withdrawn_at":null,"decided_by_id":"e9e3277d-ea24-46d9-89be-8738e4369231"}
+09:54:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions "HTTP/1.1 409 Conflict"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b/transitions -> 409 (6 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status REJECTED; it must be APPROVED."}
+09:54:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b "HTTP/1.1 200 OK"
+09:54:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/e203ae2a-190a-4a66-8b36-59cdd37f629b -> 200 (5 ms)
+  response: {"id":"e203ae2a-190a-4a66-8b36-59cdd37f629b","reference":"CLM-542DD445","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"100.00","description":"QA a7cda59d Nice play main resource social tend.","incident_date":"2026-12-22","status":"REJECTED","created_at":"2026-12-29T09:54:02.147132Z","updated_at":"2026-12-29T09:54:02.180910Z","withdrawn_at":null,"decided_by_id":"e9e3277d-ea24-46d9-89be-8738e4369231"}
+09:54:02 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-pay]

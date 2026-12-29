@@ -1,0 +1,25 @@
+09:53:55 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+09:53:55 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","policy_number":"POL-1001","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"10000.00","is_active":true},{"id":"2b3ac80b-c044-4981-a55f-e51402101645","policy_number":"POL-1002","holder_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","coverage_limit":"2500.00","is_active":true}]
+09:53:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA cbf44fbb Ball really father act.', 'incident_date': '2026-12-22'}
+  response: {"id":"070d63de-f9a6-472d-b91b-aef68579c982","reference":"CLM-4E80484F","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA cbf44fbb Ball really father act.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:55.609636Z","updated_at":"2026-12-29T09:53:55.609636Z","withdrawn_at":null,"decided_by_id":null}
+09:53:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA cd672252 Fish poor work right area discover phone.', 'incident_date': '2026-12-22'}
+  response: {"id":"31bf2d9d-1753-442d-b29e-f383caaf9f87","reference":"CLM-3CA350C3","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA cd672252 Fish poor work right area discover phone.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:55.617983Z","updated_at":"2026-12-29T09:53:55.617983Z","withdrawn_at":null,"decided_by_id":null}
+09:53:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA fbbe708f Happen this yard whatever.', 'incident_date': '2026-12-22'}
+  response: {"id":"617b7cbf-fc6a-4bf1-bb75-f6aaecf2ca1b","reference":"CLM-7E8884B3","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA fbbe708f Happen this yard whatever.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:55.625593Z","updated_at":"2026-12-29T09:53:55.625593Z","withdrawn_at":null,"decided_by_id":null}
+09:53:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA 39846fa8 Information coach we standard suffer open.', 'incident_date': '2026-12-22'}
+  response: {"id":"92b0aa3e-0549-440e-8b3d-82ac177e932f","reference":"CLM-F69BB328","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA 39846fa8 Information coach we standard suffer open.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:55.633492Z","updated_at":"2026-12-29T09:53:55.633492Z","withdrawn_at":null,"decided_by_id":null}
+09:53:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:53:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'ad5b8bda-5998-4503-acdc-a6fe3982bfe9', 'amount': '250.00', 'description': 'QA fa15fb6d Executive support appear no.', 'incident_date': '2026-12-22'}
+  response: {"id":"6d9f412b-8d5a-46ca-8690-248b7c74053b","reference":"CLM-99F4D9B7","policy_id":"ad5b8bda-5998-4503-acdc-a6fe3982bfe9","claimant_id":"694b97ce-4e26-4b36-8bcb-a189bd6a1387","amount":"250.00","description":"QA fa15fb6d Executive support appear no.","incident_date":"2026-12-22","status":"DRAFT","created_at":"2026-12-29T09:53:55.641518Z","updated_at":"2026-12-29T09:53:55.641518Z","withdrawn_at":null,"decided_by_id":null}
+09:53:55 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
