@@ -1,0 +1,34 @@
+09:44:55 DEBUG    claimdesk_qa.tests.conftest start tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]
+09:44:55 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (19 ms)
+  response: [{"id":"8a108138-bb78-4a77-ba20-4d8297d1198f","policy_number":"POL-1001","holder_id":"a2f7de7d-c0bc-4331-9b2a-96a0cbfeba9a","coverage_limit":"10000.00","is_active":true},{"id":"f3293d77-fda7-46d2-b45d-e99a6c3b34ab","policy_number":"POL-1002","holder_id":"a2f7de7d-c0bc-4331-9b2a-96a0cbfeba9a","coverage_limit":"2500.00","is_active":true}]
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:44:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (14 ms)
+  request : {'policy_id': '8a108138-bb78-4a77-ba20-4d8297d1198f', 'amount': '1975.25', 'description': 'QA d201f18e Approach arm list book safe war throw.', 'incident_date': '2026-12-23'}
+  response: {"id":"56d4662f-81d7-4dd2-ac76-570594507fa3","reference":"CLM-BEA6CE8E","policy_id":"8a108138-bb78-4a77-ba20-4d8297d1198f","claimant_id":"a2f7de7d-c0bc-4331-9b2a-96a0cbfeba9a","amount":"1975.25","description":"QA d201f18e Approach arm list book safe war throw.","incident_date":"2026-12-23","status":"DRAFT","created_at":"2026-12-30T09:44:55.371271Z","updated_at":"2026-12-30T09:44:55.371271Z","withdrawn_at":null,"decided_by_id":null}
+09:44:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/56d4662f-81d7-4dd2-ac76-570594507fa3/transitions "HTTP/1.1 200 OK"
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/56d4662f-81d7-4dd2-ac76-570594507fa3/transitions -> 200 (19 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"56d4662f-81d7-4dd2-ac76-570594507fa3","reference":"CLM-BEA6CE8E","policy_id":"8a108138-bb78-4a77-ba20-4d8297d1198f","claimant_id":"a2f7de7d-c0bc-4331-9b2a-96a0cbfeba9a","amount":"1975.25","description":"QA d201f18e Approach arm list book safe war throw.","incident_date":"2026-12-23","status":"SUBMITTED","created_at":"2026-12-30T09:44:55.371271Z","updated_at":"2026-12-30T09:44:55.387154Z","withdrawn_at":null,"decided_by_id":null}
+09:44:55 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/56d4662f-81d7-4dd2-ac76-570594507fa3/transitions "HTTP/1.1 200 OK"
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/56d4662f-81d7-4dd2-ac76-570594507fa3/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"56d4662f-81d7-4dd2-ac76-570594507fa3","reference":"CLM-BEA6CE8E","policy_id":"8a108138-bb78-4a77-ba20-4d8297d1198f","claimant_id":"a2f7de7d-c0bc-4331-9b2a-96a0cbfeba9a","amount":"1975.25","description":"QA d201f18e Approach arm list book safe war throw.","incident_date":"2026-12-23","status":"UNDER_REVIEW","created_at":"2026-12-30T09:44:55.371271Z","updated_at":"2026-12-30T09:44:55.403953Z","withdrawn_at":null,"decided_by_id":null}
+09:44:55 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/56d4662f-81d7-4dd2-ac76-570594507fa3
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('56d4662f-81d7-4dd2-ac76-570594507fa3',)
+  rows: 1
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('56d4662f-81d7-4dd2-ac76-570594507fa3',)
+  rows: 5
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, amount, paid_by_id, paid_at FROM payouts WHERE claim_id = %s
+  params: ('56d4662f-81d7-4dd2-ac76-570594507fa3',)
+  rows: 1
+09:44:55 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('56d4662f-81d7-4dd2-ac76-570594507fa3',)
+  rows: 1
+09:44:55 DEBUG    claimdesk_qa.tests.conftest end tests/e2e/test_claim_lifecycle.py::test_a_claim_approved_in_the_browser_is_paid_correctly_in_the_ledger[chromium]

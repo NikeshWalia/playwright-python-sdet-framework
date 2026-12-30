@@ -1,0 +1,6 @@
+09:44:52 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/health/ready "HTTP/1.1 200 OK"
+09:44:52 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+09:44:52 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/auth/login -> 200 (64 ms)
+  request : {'email': 'customer@example.com', 'password': 'Passw0rd!seed'}
+  response: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMmY3ZGU3ZC1jMGJjLTQzMzEtOWIyYS05NmEwY2JmZWJhOWEiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3OTg2MjM4OTIsImV4cCI6MTc5ODYyNzQ5Mn0.GlwyKa5sXVZ273pawq2JL4pl8J_WnLPAmArSJQ17zlQ","token_type":"bearer","expires_in":3600}
+09:44:52 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_auth.py::test_login_with_valid_credentials_returns_a_bearer_token
