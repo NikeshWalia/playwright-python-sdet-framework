@@ -1,0 +1,16 @@
+09:45:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[pay]
+09:45:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA 63623bdb Figure game feeling foreign only.', 'incident_date': '2026-12-24'}
+  response: {"id":"7c7056e4-e438-4e6f-a770-bd14b7d0b70c","reference":"CLM-D028B9E9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA 63623bdb Figure game feeling foreign only.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:07.798098Z","updated_at":"2026-12-31T09:45:07.798098Z","withdrawn_at":null,"decided_by_id":null}
+09:45:07 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/7c7056e4-e438-4e6f-a770-bd14b7d0b70c "HTTP/1.1 204 No Content"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/7c7056e4-e438-4e6f-a770-bd14b7d0b70c -> 204 (12 ms)
+  response: 
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/7c7056e4-e438-4e6f-a770-bd14b7d0b70c/transitions "HTTP/1.1 409 Conflict"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/7c7056e4-e438-4e6f-a770-bd14b7d0b70c/transitions -> 409 (7 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status WITHDRAWN; it must be APPROVED."}
+09:45:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[pay]

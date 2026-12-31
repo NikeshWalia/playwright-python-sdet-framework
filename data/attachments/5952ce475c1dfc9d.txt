@@ -1,0 +1,26 @@
+09:45:02 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]
+09:45:02 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (15 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '410.00', 'description': 'QA eb91b1fb Mouth without drug possible turn budget.', 'incident_date': '2026-12-24'}
+  response: {"id":"47ab5d0e-e856-4570-9115-c4bed5939852","reference":"CLM-5C19903F","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"410.00","description":"QA eb91b1fb Mouth without drug possible turn budget.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:02.355428Z","updated_at":"2026-12-31T09:45:02.355428Z","withdrawn_at":null,"decided_by_id":null}
+09:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions "HTTP/1.1 200 OK"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions -> 200 (14 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"47ab5d0e-e856-4570-9115-c4bed5939852","reference":"CLM-5C19903F","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"410.00","description":"QA eb91b1fb Mouth without drug possible turn budget.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:02.355428Z","updated_at":"2026-12-31T09:45:02.373318Z","withdrawn_at":null,"decided_by_id":null}
+09:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions "HTTP/1.1 200 OK"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions -> 200 (11 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"47ab5d0e-e856-4570-9115-c4bed5939852","reference":"CLM-5C19903F","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"410.00","description":"QA eb91b1fb Mouth without drug possible turn budget.","incident_date":"2026-12-24","status":"UNDER_REVIEW","created_at":"2026-12-31T09:45:02.355428Z","updated_at":"2026-12-31T09:45:02.386494Z","withdrawn_at":null,"decided_by_id":null}
+09:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions "HTTP/1.1 200 OK"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions -> 200 (15 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"47ab5d0e-e856-4570-9115-c4bed5939852","reference":"CLM-5C19903F","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"410.00","description":"QA eb91b1fb Mouth without drug possible turn budget.","incident_date":"2026-12-24","status":"APPROVED","created_at":"2026-12-31T09:45:02.355428Z","updated_at":"2026-12-31T09:45:02.402868Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:02 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions "HTTP/1.1 200 OK"
+09:45:02 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/47ab5d0e-e856-4570-9115-c4bed5939852/transitions -> 200 (13 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"47ab5d0e-e856-4570-9115-c4bed5939852","reference":"CLM-5C19903F","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"410.00","description":"QA eb91b1fb Mouth without drug possible turn budget.","incident_date":"2026-12-24","status":"PAID","created_at":"2026-12-31T09:45:02.355428Z","updated_at":"2026-12-31T09:45:02.416083Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:02 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/47ab5d0e-e856-4570-9115-c4bed5939852
+09:45:02 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_settled_claim_offers_no_further_actions[chromium]

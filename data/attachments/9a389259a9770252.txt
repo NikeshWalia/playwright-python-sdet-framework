@@ -1,0 +1,28 @@
+09:45:07 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-reject]
+09:45:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '100.00', 'description': 'QA f693c57a Reflect person expect away top tough almost.', 'incident_date': '2026-12-24'}
+  response: {"id":"d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3","reference":"CLM-C04EB2D9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA f693c57a Reflect person expect away top tough almost.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:07.087609Z","updated_at":"2026-12-31T09:45:07.087609Z","withdrawn_at":null,"decided_by_id":null}
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3","reference":"CLM-C04EB2D9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA f693c57a Reflect person expect away top tough almost.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:07.087609Z","updated_at":"2026-12-31T09:45:07.096026Z","withdrawn_at":null,"decided_by_id":null}
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions -> 200 (7 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3","reference":"CLM-C04EB2D9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA f693c57a Reflect person expect away top tough almost.","incident_date":"2026-12-24","status":"UNDER_REVIEW","created_at":"2026-12-31T09:45:07.087609Z","updated_at":"2026-12-31T09:45:07.104287Z","withdrawn_at":null,"decided_by_id":null}
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions -> 200 (8 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3","reference":"CLM-C04EB2D9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA f693c57a Reflect person expect away top tough almost.","incident_date":"2026-12-24","status":"REJECTED","created_at":"2026-12-31T09:45:07.087609Z","updated_at":"2026-12-31T09:45:07.111886Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:07 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions "HTTP/1.1 409 Conflict"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3/transitions -> 409 (4 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status REJECTED; it must be UNDER_REVIEW."}
+09:45:07 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3 "HTTP/1.1 200 OK"
+09:45:07 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3 -> 200 (4 ms)
+  response: {"id":"d4e155b0-5dc4-41c0-b3d5-5eb45b4497d3","reference":"CLM-C04EB2D9","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA f693c57a Reflect person expect away top tough almost.","incident_date":"2026-12-24","status":"REJECTED","created_at":"2026-12-31T09:45:07.087609Z","updated_at":"2026-12-31T09:45:07.111886Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:07 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-reject]

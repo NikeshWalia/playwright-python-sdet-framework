@@ -1,0 +1,20 @@
+09:45:05 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-submit]
+09:45:05 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:05 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (7 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:05 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:05 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (14 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '100.00', 'description': 'QA a15df6d4 Small scientist add book anything.', 'incident_date': '2026-12-24'}
+  response: {"id":"3c4916e8-961b-477f-8c04-3487a5c2630b","reference":"CLM-8FAA22E7","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA a15df6d4 Small scientist add book anything.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:05.607920Z","updated_at":"2026-12-31T09:45:05.607920Z","withdrawn_at":null,"decided_by_id":null}
+09:45:05 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b/transitions "HTTP/1.1 200 OK"
+09:45:05 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b/transitions -> 200 (12 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3c4916e8-961b-477f-8c04-3487a5c2630b","reference":"CLM-8FAA22E7","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA a15df6d4 Small scientist add book anything.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:05.607920Z","updated_at":"2026-12-31T09:45:05.622104Z","withdrawn_at":null,"decided_by_id":null}
+09:45:05 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b/transitions "HTTP/1.1 409 Conflict"
+09:45:05 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b/transitions -> 409 (12 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"detail":"Cannot submit a claim in status SUBMITTED; it must be DRAFT."}
+09:45:05 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b "HTTP/1.1 200 OK"
+09:45:05 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/3c4916e8-961b-477f-8c04-3487a5c2630b -> 200 (6 ms)
+  response: {"id":"3c4916e8-961b-477f-8c04-3487a5c2630b","reference":"CLM-8FAA22E7","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"100.00","description":"QA a15df6d4 Small scientist add book anything.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:05.607920Z","updated_at":"2026-12-31T09:45:05.622104Z","withdrawn_at":null,"decided_by_id":null}
+09:45:05 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[SUBMITTED-cannot-submit]

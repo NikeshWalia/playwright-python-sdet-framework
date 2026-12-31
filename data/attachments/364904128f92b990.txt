@@ -1,0 +1,25 @@
+09:44:59 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+09:44:59 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:44:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (13 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA ae033be5 Already yourself decade ground cultural board.', 'incident_date': '2026-12-24'}
+  response: {"id":"30358647-bc4f-4b0a-a715-f6ab0701747b","reference":"CLM-93AED09A","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA ae033be5 Already yourself decade ground cultural board.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:44:59.171984Z","updated_at":"2026-12-31T09:44:59.171984Z","withdrawn_at":null,"decided_by_id":null}
+09:44:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA 7b21bfa3 Lawyer two simple.', 'incident_date': '2026-12-24'}
+  response: {"id":"7161669a-c616-4318-b87f-ac312dc67e25","reference":"CLM-B5B2804D","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA 7b21bfa3 Lawyer two simple.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:44:59.185633Z","updated_at":"2026-12-31T09:44:59.185633Z","withdrawn_at":null,"decided_by_id":null}
+09:44:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (11 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA 3be9999b Miss image finish light indeed mention authority.', 'incident_date': '2026-12-24'}
+  response: {"id":"24ad2d5a-bacb-4fd8-8e1b-689b7a482dfd","reference":"CLM-31C6E688","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA 3be9999b Miss image finish light indeed mention authority.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:44:59.196104Z","updated_at":"2026-12-31T09:44:59.196104Z","withdrawn_at":null,"decided_by_id":null}
+09:44:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA 69c2bc92 Article laugh either hair continue.', 'incident_date': '2026-12-24'}
+  response: {"id":"1b0eed32-1227-43ba-849f-f4fda5dbd2e4","reference":"CLM-4213F3F3","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA 69c2bc92 Article laugh either hair continue.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:44:59.208147Z","updated_at":"2026-12-31T09:44:59.208147Z","withdrawn_at":null,"decided_by_id":null}
+09:44:59 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:44:59 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '250.00', 'description': 'QA c506c233 Vote class here fall.', 'incident_date': '2026-12-24'}
+  response: {"id":"2fa19f9b-78df-41e4-b49e-971c1eb69d17","reference":"CLM-262FCD81","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"250.00","description":"QA c506c233 Vote class here fall.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:44:59.217977Z","updated_at":"2026-12-31T09:44:59.217977Z","withdrawn_at":null,"decided_by_id":null}
+09:44:59 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference

@@ -1,0 +1,31 @@
+09:45:08 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it
+09:45:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('customer@example.com',)
+  rows: 1
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, email, full_name, role, password_hash, is_active, created_at FROM users WHERE email = %s
+  params: ('adjuster@example.com',)
+  rows: 1
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '700.00', 'description': 'QA e17da2bd Capital evidence practice break cultural simple future.', 'incident_date': '2026-12-24'}
+  response: {"id":"c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a","reference":"CLM-5ABF3C1B","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"700.00","description":"QA e17da2bd Capital evidence practice break cultural simple future.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:08.664623Z","updated_at":"2026-12-31T09:45:08.664623Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a","reference":"CLM-5ABF3C1B","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"700.00","description":"QA e17da2bd Capital evidence practice break cultural simple future.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:08.664623Z","updated_at":"2026-12-31T09:45:08.674261Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a","reference":"CLM-5ABF3C1B","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"700.00","description":"QA e17da2bd Capital evidence practice break cultural simple future.","incident_date":"2026-12-24","status":"UNDER_REVIEW","created_at":"2026-12-31T09:45:08.664623Z","updated_at":"2026-12-31T09:45:08.682981Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a","reference":"CLM-5ABF3C1B","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"700.00","description":"QA e17da2bd Capital evidence practice break cultural simple future.","incident_date":"2026-12-24","status":"APPROVED","created_at":"2026-12-31T09:45:08.664623Z","updated_at":"2026-12-31T09:45:08.691094Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('c2cd4883-6dd2-41ab-81c0-0dcf7a6e2b8a',)
+  rows: 4
+09:45:08 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_each_audit_row_names_the_actor_who_caused_it

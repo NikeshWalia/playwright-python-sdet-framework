@@ -1,0 +1,40 @@
+09:45:08 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_a_second_payment_attempt_creates_no_second_payout
+09:45:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"a44e4933-9702-40db-8765-b49cdd0d348a","policy_number":"POL-1001","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"10000.00","is_active":true},{"id":"dd3c2072-3bc7-420b-8a6e-7959b5b01c18","policy_number":"POL-1002","holder_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","coverage_limit":"2500.00","is_active":true}]
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (10 ms)
+  request : {'policy_id': 'a44e4933-9702-40db-8765-b49cdd0d348a', 'amount': '800.00', 'description': 'QA ecbe6ba1 Trade admit group worker worry sound audience.', 'incident_date': '2026-12-24'}
+  response: {"id":"d77961ad-3587-4fb4-a65a-1962e86ccd1c","reference":"CLM-2BE911BC","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"800.00","description":"QA ecbe6ba1 Trade admit group worker worry sound audience.","incident_date":"2026-12-24","status":"DRAFT","created_at":"2026-12-31T09:45:08.879832Z","updated_at":"2026-12-31T09:45:08.879832Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"d77961ad-3587-4fb4-a65a-1962e86ccd1c","reference":"CLM-2BE911BC","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"800.00","description":"QA ecbe6ba1 Trade admit group worker worry sound audience.","incident_date":"2026-12-24","status":"SUBMITTED","created_at":"2026-12-31T09:45:08.879832Z","updated_at":"2026-12-31T09:45:08.890109Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"d77961ad-3587-4fb4-a65a-1962e86ccd1c","reference":"CLM-2BE911BC","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"800.00","description":"QA ecbe6ba1 Trade admit group worker worry sound audience.","incident_date":"2026-12-24","status":"UNDER_REVIEW","created_at":"2026-12-31T09:45:08.879832Z","updated_at":"2026-12-31T09:45:08.898933Z","withdrawn_at":null,"decided_by_id":null}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 200 (7 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"d77961ad-3587-4fb4-a65a-1962e86ccd1c","reference":"CLM-2BE911BC","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"800.00","description":"QA ecbe6ba1 Trade admit group worker worry sound audience.","incident_date":"2026-12-24","status":"APPROVED","created_at":"2026-12-31T09:45:08.879832Z","updated_at":"2026-12-31T09:45:08.906800Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 200 OK"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 200 (10 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"d77961ad-3587-4fb4-a65a-1962e86ccd1c","reference":"CLM-2BE911BC","policy_id":"a44e4933-9702-40db-8765-b49cdd0d348a","claimant_id":"a3b2298e-b2a5-4827-87f0-20e18eca021d","amount":"800.00","description":"QA ecbe6ba1 Trade admit group worker worry sound audience.","incident_date":"2026-12-24","status":"PAID","created_at":"2026-12-31T09:45:08.879832Z","updated_at":"2026-12-31T09:45:08.914943Z","withdrawn_at":null,"decided_by_id":"40a555c3-cee2-4d49-9e5f-43e8b44e3b64"}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 409 Conflict"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 409 (5 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status PAID; it must be APPROVED."}
+09:45:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions "HTTP/1.1 409 Conflict"
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/d77961ad-3587-4fb4-a65a-1962e86ccd1c/transitions -> 409 (5 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status PAID; it must be APPROVED."}
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('d77961ad-3587-4fb4-a65a-1962e86ccd1c',)
+  rows: 1
+09:45:08 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT coalesce(sum(amount), 0) FROM payouts WHERE claim_id = %s
+  params: ('d77961ad-3587-4fb4-a65a-1962e86ccd1c',)
+  rows: 1
+09:45:08 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_a_second_payment_attempt_creates_no_second_payout
