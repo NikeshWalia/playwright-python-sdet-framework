@@ -1,0 +1,24 @@
+10:04:13 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[UNDER_REVIEW-cannot-submit]
+10:04:13 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '100.00', 'description': 'QA e419ad88 Congress laugh without treatment design.', 'incident_date': '2026-12-25'}
+  response: {"id":"1ce2d144-234a-4998-8ed7-dbf7dd3971df","reference":"CLM-14FFA568","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA e419ad88 Congress laugh without treatment design.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:14.003079Z","updated_at":"2027-01-01T10:04:14.003079Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"1ce2d144-234a-4998-8ed7-dbf7dd3971df","reference":"CLM-14FFA568","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA e419ad88 Congress laugh without treatment design.","incident_date":"2026-12-25","status":"SUBMITTED","created_at":"2027-01-01T10:04:14.003079Z","updated_at":"2027-01-01T10:04:14.010700Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions -> 200 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"1ce2d144-234a-4998-8ed7-dbf7dd3971df","reference":"CLM-14FFA568","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA e419ad88 Congress laugh without treatment design.","incident_date":"2026-12-25","status":"UNDER_REVIEW","created_at":"2027-01-01T10:04:14.003079Z","updated_at":"2027-01-01T10:04:14.017590Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions "HTTP/1.1 409 Conflict"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df/transitions -> 409 (3 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"detail":"Cannot submit a claim in status UNDER_REVIEW; it must be DRAFT."}
+10:04:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/1ce2d144-234a-4998-8ed7-dbf7dd3971df -> 200 (3 ms)
+  response: {"id":"1ce2d144-234a-4998-8ed7-dbf7dd3971df","reference":"CLM-14FFA568","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA e419ad88 Congress laugh without treatment design.","incident_date":"2026-12-25","status":"UNDER_REVIEW","created_at":"2027-01-01T10:04:14.003079Z","updated_at":"2027-01-01T10:04:14.017590Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[UNDER_REVIEW-cannot-submit]

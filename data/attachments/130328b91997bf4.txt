@@ -1,0 +1,19 @@
+10:04:08 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim
+10:04:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:08 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA f6c03f45 Raise heart professor impact ground while measure assume.', 'incident_date': '2026-12-25'}
+  response: {"id":"a290d12a-d96e-41a3-996a-10b6f54f431d","reference":"CLM-40F49CC1","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA f6c03f45 Raise heart professor impact ground while measure assume.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:08.942940Z","updated_at":"2027-01-01T10:04:08.942940Z","withdrawn_at":null,"decided_by_id":null}
+10:04:08 INFO     httpx HTTP Request: PATCH http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d "HTTP/1.1 404 Not Found"
+10:04:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client PATCH http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d -> 404 (5 ms)
+  request : {'description': 'hijacked by another user'}
+  response: {"detail":"Claim not found"}
+10:04:08 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d "HTTP/1.1 404 Not Found"
+10:04:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d -> 404 (4 ms)
+  response: {"detail":"Claim not found"}
+10:04:08 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d "HTTP/1.1 200 OK"
+10:04:08 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/a290d12a-d96e-41a3-996a-10b6f54f431d -> 200 (3 ms)
+  response: {"id":"a290d12a-d96e-41a3-996a-10b6f54f431d","reference":"CLM-40F49CC1","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA f6c03f45 Raise heart professor impact ground while measure assume.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:08.942940Z","updated_at":"2027-01-01T10:04:08.942940Z","withdrawn_at":null,"decided_by_id":null}
+10:04:08 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_a_customer_cannot_modify_another_customers_claim

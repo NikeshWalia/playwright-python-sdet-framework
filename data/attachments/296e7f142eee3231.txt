@@ -1,0 +1,31 @@
+10:04:15 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_a_rejected_claim_is_never_paid
+10:04:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+10:04:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '800.00', 'description': 'QA 74a9ec4c Look within behind pressure true peace easy.', 'incident_date': '2026-12-25'}
+  response: {"id":"99d96a9c-7004-4706-be22-efb53c63e036","reference":"CLM-B9FE71B5","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"800.00","description":"QA 74a9ec4c Look within behind pressure true peace easy.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:15.983391Z","updated_at":"2027-01-01T10:04:15.983391Z","withdrawn_at":null,"decided_by_id":null}
+10:04:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions -> 200 (6 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"99d96a9c-7004-4706-be22-efb53c63e036","reference":"CLM-B9FE71B5","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"800.00","description":"QA 74a9ec4c Look within behind pressure true peace easy.","incident_date":"2026-12-25","status":"SUBMITTED","created_at":"2027-01-01T10:04:15.983391Z","updated_at":"2027-01-01T10:04:15.989665Z","withdrawn_at":null,"decided_by_id":null}
+10:04:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions "HTTP/1.1 200 OK"
+10:04:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions -> 200 (6 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"99d96a9c-7004-4706-be22-efb53c63e036","reference":"CLM-B9FE71B5","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"800.00","description":"QA 74a9ec4c Look within behind pressure true peace easy.","incident_date":"2026-12-25","status":"UNDER_REVIEW","created_at":"2027-01-01T10:04:15.983391Z","updated_at":"2027-01-01T10:04:15.996137Z","withdrawn_at":null,"decided_by_id":null}
+10:04:16 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions "HTTP/1.1 200 OK"
+10:04:16 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/99d96a9c-7004-4706-be22-efb53c63e036/transitions -> 200 (5 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"99d96a9c-7004-4706-be22-efb53c63e036","reference":"CLM-B9FE71B5","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"800.00","description":"QA 74a9ec4c Look within behind pressure true peace easy.","incident_date":"2026-12-25","status":"REJECTED","created_at":"2027-01-01T10:04:15.983391Z","updated_at":"2027-01-01T10:04:16.002140Z","withdrawn_at":null,"decided_by_id":"1a856b79-5754-4b96-86e0-0ad3e8fc1b91"}
+10:04:16 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, reference, policy_id, claimant_id, amount, description, incident_date, status, created_at, updated_at, withdrawn_at, decided_by_id FROM claims WHERE id = %s
+  params: ('99d96a9c-7004-4706-be22-efb53c63e036',)
+  rows: 1
+10:04:16 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM payouts WHERE claim_id = %s
+  params: ('99d96a9c-7004-4706-be22-efb53c63e036',)
+  rows: 1
+10:04:16 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT coalesce(sum(amount), 0) FROM payouts WHERE claim_id = %s
+  params: ('99d96a9c-7004-4706-be22-efb53c63e036',)
+  rows: 1
+10:04:16 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_a_rejected_claim_is_never_paid

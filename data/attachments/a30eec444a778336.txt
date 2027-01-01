@@ -1,0 +1,28 @@
+10:04:14 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-reject]
+10:04:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (4 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (7 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '100.00', 'description': 'QA 926f99eb City together hand ahead rock treat among.', 'incident_date': '2026-12-25'}
+  response: {"id":"1430172d-ec8f-4830-9f4c-0c8dc56a3b7e","reference":"CLM-7085D301","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA 926f99eb City together hand ahead rock treat among.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:14.818679Z","updated_at":"2027-01-01T10:04:14.818679Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"1430172d-ec8f-4830-9f4c-0c8dc56a3b7e","reference":"CLM-7085D301","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA 926f99eb City together hand ahead rock treat among.","incident_date":"2026-12-25","status":"SUBMITTED","created_at":"2027-01-01T10:04:14.818679Z","updated_at":"2027-01-01T10:04:14.826399Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions -> 200 (5 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"1430172d-ec8f-4830-9f4c-0c8dc56a3b7e","reference":"CLM-7085D301","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA 926f99eb City together hand ahead rock treat among.","incident_date":"2026-12-25","status":"UNDER_REVIEW","created_at":"2027-01-01T10:04:14.818679Z","updated_at":"2027-01-01T10:04:14.833103Z","withdrawn_at":null,"decided_by_id":null}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions -> 200 (5 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"id":"1430172d-ec8f-4830-9f4c-0c8dc56a3b7e","reference":"CLM-7085D301","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA 926f99eb City together hand ahead rock treat among.","incident_date":"2026-12-25","status":"REJECTED","created_at":"2027-01-01T10:04:14.818679Z","updated_at":"2027-01-01T10:04:14.838061Z","withdrawn_at":null,"decided_by_id":"1a856b79-5754-4b96-86e0-0ad3e8fc1b91"}
+10:04:14 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions "HTTP/1.1 409 Conflict"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e/transitions -> 409 (3 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status REJECTED; it must be UNDER_REVIEW."}
+10:04:14 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e "HTTP/1.1 200 OK"
+10:04:14 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/1430172d-ec8f-4830-9f4c-0c8dc56a3b7e -> 200 (2 ms)
+  response: {"id":"1430172d-ec8f-4830-9f4c-0c8dc56a3b7e","reference":"CLM-7085D301","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"100.00","description":"QA 926f99eb City together hand ahead rock treat among.","incident_date":"2026-12-25","status":"REJECTED","created_at":"2027-01-01T10:04:14.818679Z","updated_at":"2027-01-01T10:04:14.838061Z","withdrawn_at":null,"decided_by_id":"1a856b79-5754-4b96-86e0-0ad3e8fc1b91"}
+10:04:14 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_illegal_transitions_are_refused[REJECTED-cannot-reject]

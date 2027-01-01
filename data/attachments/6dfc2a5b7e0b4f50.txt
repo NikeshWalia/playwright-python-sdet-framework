@@ -1,0 +1,23 @@
+10:04:15 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event
+10:04:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (8 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '300.00', 'description': 'QA e617c744 Nothing do risk much cultural price always.', 'incident_date': '2026-12-25'}
+  response: {"id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","reference":"CLM-C9821234","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"300.00","description":"QA e617c744 Nothing do risk much cultural price always.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:15.567402Z","updated_at":"2027-01-01T10:04:15.567402Z","withdrawn_at":null,"decided_by_id":null}
+10:04:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/transitions "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/transitions -> 200 (7 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","reference":"CLM-C9821234","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"300.00","description":"QA e617c744 Nothing do risk much cultural price always.","incident_date":"2026-12-25","status":"SUBMITTED","created_at":"2027-01-01T10:04:15.567402Z","updated_at":"2027-01-01T10:04:15.576309Z","withdrawn_at":null,"decided_by_id":null}
+10:04:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/events "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/events -> 200 (6 ms)
+  response: [{"id":"8487bc9e-c771-4132-aebd-cf365d103828","claim_id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","actor_id":"3903849b-a132-4fd3-a822-acf098b1dc33","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2027-01-01T10:04:15.567402Z"},{"id":"f1dcc2a4-487b-405c-baa0-b81fff9c0455","claim_id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","actor_id":"3903849b-a132-4fd3-a822-acf098b1dc33","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2027-01-01T10:04:15.576309Z"}]
+10:04:15 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/transitions "HTTP/1.1 409 Conflict"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/transitions -> 409 (4 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"detail":"Cannot pay a claim in status SUBMITTED; it must be APPROVED."}
+10:04:15 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/events "HTTP/1.1 200 OK"
+10:04:15 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/77541447-f7f3-40e2-9c6b-5b9fa8b03c3b/events -> 200 (5 ms)
+  response: [{"id":"8487bc9e-c771-4132-aebd-cf365d103828","claim_id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","actor_id":"3903849b-a132-4fd3-a822-acf098b1dc33","from_status":null,"to_status":"DRAFT","note":null,"occurred_at":"2027-01-01T10:04:15.567402Z"},{"id":"f1dcc2a4-487b-405c-baa0-b81fff9c0455","claim_id":"77541447-f7f3-40e2-9c6b-5b9fa8b03c3b","actor_id":"3903849b-a132-4fd3-a822-acf098b1dc33","from_status":"DRAFT","to_status":"SUBMITTED","note":null,"occurred_at":"2027-01-01T10:04:15.576309Z"}]
+10:04:15 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_refused_transition_writes_no_audit_event

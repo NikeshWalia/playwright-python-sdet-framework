@@ -1,0 +1,25 @@
+10:04:09 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
+10:04:09 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (3 ms)
+  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
+10:04:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA 6c2553a9 In thank final.', 'incident_date': '2026-12-25'}
+  response: {"id":"2154c7f5-3418-49a6-885a-378863abc229","reference":"CLM-F73D6EB5","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA 6c2553a9 In thank final.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:09.502023Z","updated_at":"2027-01-01T10:04:09.502023Z","withdrawn_at":null,"decided_by_id":null}
+10:04:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA c3af76fe Kid interest politics run our certainly.', 'incident_date': '2026-12-25'}
+  response: {"id":"2e66b76c-ae5a-4da3-9c35-e0203050ad51","reference":"CLM-E4E0C5F4","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA c3af76fe Kid interest politics run our certainly.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:09.508423Z","updated_at":"2027-01-01T10:04:09.508423Z","withdrawn_at":null,"decided_by_id":null}
+10:04:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA 319200b1 Fight travel green enter become.', 'incident_date': '2026-12-25'}
+  response: {"id":"f9a0270b-0bfb-4837-a82d-b405fc0e7a3c","reference":"CLM-20BA7D0F","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA 319200b1 Fight travel green enter become.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:09.514175Z","updated_at":"2027-01-01T10:04:09.514175Z","withdrawn_at":null,"decided_by_id":null}
+10:04:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (5 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA 8e53122c Herself skin team kid value especially group scene.', 'incident_date': '2026-12-25'}
+  response: {"id":"d481cbe5-33c4-4f65-9172-df15f1615fc5","reference":"CLM-344D62AB","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA 8e53122c Herself skin team kid value especially group scene.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:09.519984Z","updated_at":"2027-01-01T10:04:09.519984Z","withdrawn_at":null,"decided_by_id":null}
+10:04:09 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+10:04:09 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (6 ms)
+  request : {'policy_id': '1a9300e6-2d02-424a-b9f3-11748687ac4d', 'amount': '250.00', 'description': 'QA f0faa388 Discover deep really then we next number.', 'incident_date': '2026-12-25'}
+  response: {"id":"8fca4819-9727-405e-b12e-df75550bda59","reference":"CLM-505AD419","policy_id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","claimant_id":"3903849b-a132-4fd3-a822-acf098b1dc33","amount":"250.00","description":"QA f0faa388 Discover deep really then we next number.","incident_date":"2026-12-25","status":"DRAFT","created_at":"2027-01-01T10:04:09.525727Z","updated_at":"2027-01-01T10:04:09.525727Z","withdrawn_at":null,"decided_by_id":null}
+10:04:09 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_claims_crud.py::test_each_claim_receives_a_distinct_reference
