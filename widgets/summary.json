@@ -1,1 +1,1 @@
-{"reportName":"ClaimDesk QA","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":351,"unknown":0,"total":351},"time":{"start":1798797848257,"stop":1798797856342,"duration":8085,"minDuration":0,"maxDuration":330,"sumDuration":9056}}
+{"reportName":"ClaimDesk QA","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":351,"unknown":0,"total":351},"time":{"start":1798882177450,"stop":1798882189241,"duration":11791,"minDuration":0,"maxDuration":468,"sumDuration":13879}}

@@ -1,0 +1,24 @@
+09:29:38 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]
+09:29:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '9999.99', 'description': 'QA 97407a11 Fine sense maintain feel box.', 'incident_date': '2026-12-26'}
+  response: {"id":"ef460c46-e875-41c1-870b-4545d7ae4442","reference":"CLM-D793D041","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"9999.99","description":"QA 97407a11 Fine sense maintain feel box.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:38.905040Z","updated_at":"2027-01-02T09:29:38.905040Z","withdrawn_at":null,"decided_by_id":null}
+09:29:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions "HTTP/1.1 200 OK"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions -> 200 (11 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"ef460c46-e875-41c1-870b-4545d7ae4442","reference":"CLM-D793D041","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"9999.99","description":"QA 97407a11 Fine sense maintain feel box.","incident_date":"2026-12-26","status":"SUBMITTED","created_at":"2027-01-02T09:29:38.905040Z","updated_at":"2027-01-02T09:29:38.915934Z","withdrawn_at":null,"decided_by_id":null}
+09:29:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions "HTTP/1.1 200 OK"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"ef460c46-e875-41c1-870b-4545d7ae4442","reference":"CLM-D793D041","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"9999.99","description":"QA 97407a11 Fine sense maintain feel box.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:38.905040Z","updated_at":"2027-01-02T09:29:38.926080Z","withdrawn_at":null,"decided_by_id":null}
+09:29:38 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions "HTTP/1.1 403 Forbidden"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442/transitions -> 403 (6 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"detail":"Amount 9999.99 exceeds the adjuster approval limit of 5000.00; an administrator must approve it."}
+09:29:38 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442 "HTTP/1.1 200 OK"
+09:29:38 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/claims/ef460c46-e875-41c1-870b-4545d7ae4442 -> 200 (6 ms)
+  response: {"id":"ef460c46-e875-41c1-870b-4545d7ae4442","reference":"CLM-D793D041","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"9999.99","description":"QA 97407a11 Fine sense maintain feel box.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:38.905040Z","updated_at":"2027-01-02T09:29:38.926080Z","withdrawn_at":null,"decided_by_id":null}
+09:29:38 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_authorization.py::test_an_adjuster_may_not_approve_above_the_limit[far-above-limit]

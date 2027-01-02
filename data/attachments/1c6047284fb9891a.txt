@@ -1,0 +1,28 @@
+09:29:48 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_paid_claim_cannot_be_withdrawn
+09:29:48 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '300.00', 'description': 'QA 048b545b Magazine pick as worker wide beat establish.', 'incident_date': '2026-12-26'}
+  response: {"id":"a675883e-c381-47e8-9ac2-b99ec2450e98","reference":"CLM-7D034D54","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"300.00","description":"QA 048b545b Magazine pick as worker wide beat establish.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:48.526628Z","updated_at":"2027-01-02T09:29:48.526628Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"a675883e-c381-47e8-9ac2-b99ec2450e98","reference":"CLM-7D034D54","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"300.00","description":"QA 048b545b Magazine pick as worker wide beat establish.","incident_date":"2026-12-26","status":"SUBMITTED","created_at":"2027-01-02T09:29:48.526628Z","updated_at":"2027-01-02T09:29:48.536305Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions -> 200 (8 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"a675883e-c381-47e8-9ac2-b99ec2450e98","reference":"CLM-7D034D54","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"300.00","description":"QA 048b545b Magazine pick as worker wide beat establish.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:48.526628Z","updated_at":"2027-01-02T09:29:48.544934Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions -> 200 (8 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"a675883e-c381-47e8-9ac2-b99ec2450e98","reference":"CLM-7D034D54","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"300.00","description":"QA 048b545b Magazine pick as worker wide beat establish.","incident_date":"2026-12-26","status":"APPROVED","created_at":"2027-01-02T09:29:48.526628Z","updated_at":"2027-01-02T09:29:48.553305Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98/transitions -> 200 (11 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"a675883e-c381-47e8-9ac2-b99ec2450e98","reference":"CLM-7D034D54","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"300.00","description":"QA 048b545b Magazine pick as worker wide beat establish.","incident_date":"2026-12-26","status":"PAID","created_at":"2027-01-02T09:29:48.526628Z","updated_at":"2027-01-02T09:29:48.562034Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:48 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98 "HTTP/1.1 409 Conflict"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/a675883e-c381-47e8-9ac2-b99ec2450e98 -> 409 (5 ms)
+  response: {"detail":"Only a DRAFT claim can be withdrawn; this one is PAID."}
+09:29:48 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_paid_claim_cannot_be_withdrawn

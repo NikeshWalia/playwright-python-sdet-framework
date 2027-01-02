@@ -1,0 +1,10 @@
+09:29:40 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]
+09:29:40 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (9 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:40 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:40 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (17 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '640.00', 'description': 'QA 0620b345 Couple whatever through along mean push.', 'incident_date': '2026-12-26'}
+  response: {"id":"af754c41-1629-4729-8153-16cf93b12b61","reference":"CLM-6BE11309","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"640.00","description":"QA 0620b345 Couple whatever through along mean push.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:40.750258Z","updated_at":"2027-01-02T09:29:40.750258Z","withdrawn_at":null,"decided_by_id":null}
+09:29:40 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/af754c41-1629-4729-8153-16cf93b12b61
+09:29:40 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_a_customer_can_submit_their_draft[chromium]

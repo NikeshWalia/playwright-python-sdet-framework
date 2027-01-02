@@ -1,6 +1,0 @@
-10:04:13 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_form.py::test_a_future_incident_date_is_rejected[chromium]
-10:04:13 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/new
-10:04:13 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
-10:04:13 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (8 ms)
-  response: [{"id":"1a9300e6-2d02-424a-b9f3-11748687ac4d","policy_number":"POL-1001","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"10000.00","is_active":true},{"id":"3cd42b13-99fc-45c4-8fed-94a74749055a","policy_number":"POL-1002","holder_id":"3903849b-a132-4fd3-a822-acf098b1dc33","coverage_limit":"2500.00","is_active":true}]
-10:04:13 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_form.py::test_a_future_incident_date_is_rejected[chromium]

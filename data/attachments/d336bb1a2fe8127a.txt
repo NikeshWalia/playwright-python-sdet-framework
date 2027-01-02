@@ -1,0 +1,16 @@
+09:29:48 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]
+09:29:48 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '250.00', 'description': 'QA 645082ca Customer city practice statement yard everyone already continue.', 'incident_date': '2026-12-26'}
+  response: {"id":"6a341bab-dcd8-4fb3-a032-8cf4f7682e70","reference":"CLM-D3CA61CF","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"250.00","description":"QA 645082ca Customer city practice statement yard everyone already continue.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:48.358491Z","updated_at":"2027-01-02T09:29:48.358491Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: DELETE http://127.0.0.1:8000/api/v1/claims/6a341bab-dcd8-4fb3-a032-8cf4f7682e70 "HTTP/1.1 204 No Content"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client DELETE http://127.0.0.1:8000/api/v1/claims/6a341bab-dcd8-4fb3-a032-8cf4f7682e70 -> 204 (7 ms)
+  response: 
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/6a341bab-dcd8-4fb3-a032-8cf4f7682e70/transitions "HTTP/1.1 409 Conflict"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/6a341bab-dcd8-4fb3-a032-8cf4f7682e70/transitions -> 409 (5 ms)
+  request : {'action': 'reject', 'note': None}
+  response: {"detail":"Cannot reject a claim in status WITHDRAWN; it must be UNDER_REVIEW."}
+09:29:48 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_withdrawn_claim_accepts_no_transition[reject]

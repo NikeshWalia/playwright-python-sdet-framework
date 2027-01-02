@@ -1,0 +1,18 @@
+09:29:41 DEBUG    claimdesk_qa.tests.conftest start tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]
+09:29:42 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (9 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (21 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '5000.01', 'description': 'QA 88202be3 Fly institution get seek white policy event.', 'incident_date': '2026-12-26'}
+  response: {"id":"2960972d-3f37-4df5-84a9-46ee22a43a1e","reference":"CLM-42A531D7","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"5000.01","description":"QA 88202be3 Fly institution get seek white policy event.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:42.034772Z","updated_at":"2027-01-02T09:29:42.034772Z","withdrawn_at":null,"decided_by_id":null}
+09:29:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2960972d-3f37-4df5-84a9-46ee22a43a1e/transitions "HTTP/1.1 200 OK"
+09:29:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2960972d-3f37-4df5-84a9-46ee22a43a1e/transitions -> 200 (13 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"2960972d-3f37-4df5-84a9-46ee22a43a1e","reference":"CLM-42A531D7","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"5000.01","description":"QA 88202be3 Fly institution get seek white policy event.","incident_date":"2026-12-26","status":"SUBMITTED","created_at":"2027-01-02T09:29:42.034772Z","updated_at":"2027-01-02T09:29:42.054335Z","withdrawn_at":null,"decided_by_id":null}
+09:29:42 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/2960972d-3f37-4df5-84a9-46ee22a43a1e/transitions "HTTP/1.1 200 OK"
+09:29:42 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/2960972d-3f37-4df5-84a9-46ee22a43a1e/transitions -> 200 (13 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"2960972d-3f37-4df5-84a9-46ee22a43a1e","reference":"CLM-42A531D7","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"5000.01","description":"QA 88202be3 Fly institution get seek white policy event.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:42.034772Z","updated_at":"2027-01-02T09:29:42.067842Z","withdrawn_at":null,"decided_by_id":null}
+09:29:42 INFO     claimdesk_qa.claimdesk_qa.ui.base_page Opening http://127.0.0.1:8000/claims/2960972d-3f37-4df5-84a9-46ee22a43a1e
+09:29:42 DEBUG    claimdesk_qa.tests.conftest end tests/ui/test_claim_workflow.py::test_the_approve_button_is_offered_but_the_server_refuses_over_the_limit[chromium]

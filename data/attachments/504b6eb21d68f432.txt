@@ -1,0 +1,32 @@
+09:29:48 DEBUG    claimdesk_qa.tests.conftest start tests/db/test_audit_and_payouts.py::test_every_transition_writes_exactly_one_audit_row
+09:29:48 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (5 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection Connected read-only to postgresql://claimdesk_qa_ro:***masked***@127.0.0.1:5432/claimdesk
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (12 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '700.00', 'description': 'QA ffb597b2 Near style born system to conference live.', 'incident_date': '2026-12-26'}
+  response: {"id":"3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349","reference":"CLM-DB24C3FB","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"700.00","description":"QA ffb597b2 Near style born system to conference live.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:48.847515Z","updated_at":"2027-01-02T09:29:48.847515Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions -> 200 (8 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349","reference":"CLM-DB24C3FB","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"700.00","description":"QA ffb597b2 Near style born system to conference live.","incident_date":"2026-12-26","status":"SUBMITTED","created_at":"2027-01-02T09:29:48.847515Z","updated_at":"2027-01-02T09:29:48.860087Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions -> 200 (10 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349","reference":"CLM-DB24C3FB","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"700.00","description":"QA ffb597b2 Near style born system to conference live.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:48.847515Z","updated_at":"2027-01-02T09:29:48.870016Z","withdrawn_at":null,"decided_by_id":null}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions -> 200 (9 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349","reference":"CLM-DB24C3FB","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"700.00","description":"QA ffb597b2 Near style born system to conference live.","incident_date":"2026-12-26","status":"APPROVED","created_at":"2027-01-02T09:29:48.847515Z","updated_at":"2027-01-02T09:29:48.879624Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:48 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions "HTTP/1.1 200 OK"
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349/transitions -> 200 (11 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349","reference":"CLM-DB24C3FB","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"700.00","description":"QA ffb597b2 Near style born system to conference live.","incident_date":"2026-12-26","status":"PAID","created_at":"2027-01-02T09:29:48.847515Z","updated_at":"2027-01-02T09:29:48.888885Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT id, claim_id, actor_id, from_status, to_status, note, occurred_at FROM claim_events WHERE claim_id = %s ORDER BY occurred_at, id
+  params: ('3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349',)
+  rows: 5
+09:29:48 DEBUG    claimdesk_qa.claimdesk_qa.db.connection SQL: SELECT count(*) FROM claim_events WHERE claim_id = %s
+  params: ('3b3d1ee6-d6f2-4ecc-bd2b-9f880eae8349',)
+  rows: 1
+09:29:48 DEBUG    claimdesk_qa.tests.conftest end tests/db/test_audit_and_payouts.py::test_every_transition_writes_exactly_one_audit_row

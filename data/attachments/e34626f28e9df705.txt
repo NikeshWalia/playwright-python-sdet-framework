@@ -1,0 +1,25 @@
+09:29:44 DEBUG    claimdesk_qa.tests.conftest start tests/api/test_state_machine.py::test_a_claim_can_travel_the_full_lifecycle
+09:29:44 INFO     httpx HTTP Request: GET http://127.0.0.1:8000/api/v1/policies "HTTP/1.1 200 OK"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client GET http://127.0.0.1:8000/api/v1/policies -> 200 (6 ms)
+  response: [{"id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","policy_number":"POL-1001","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"10000.00","is_active":true},{"id":"62f7148d-e43d-46d6-8038-a36168d3d34f","policy_number":"POL-1002","holder_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","coverage_limit":"2500.00","is_active":true}]
+09:29:44 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims "HTTP/1.1 201 Created"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims -> 201 (9 ms)
+  request : {'policy_id': 'f84dc1ff-9c84-4eb5-838d-69374e5e07b6', 'amount': '750.00', 'description': 'QA 045204b0 A along risk water article care tend.', 'incident_date': '2026-12-26'}
+  response: {"id":"0c918a3b-d611-4a00-bd40-7bf63cb5813a","reference":"CLM-845FB020","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"750.00","description":"QA 045204b0 A along risk water article care tend.","incident_date":"2026-12-26","status":"DRAFT","created_at":"2027-01-02T09:29:44.659874Z","updated_at":"2027-01-02T09:29:44.659874Z","withdrawn_at":null,"decided_by_id":null}
+09:29:44 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions "HTTP/1.1 200 OK"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions -> 200 (9 ms)
+  request : {'action': 'submit', 'note': None}
+  response: {"id":"0c918a3b-d611-4a00-bd40-7bf63cb5813a","reference":"CLM-845FB020","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"750.00","description":"QA 045204b0 A along risk water article care tend.","incident_date":"2026-12-26","status":"SUBMITTED","created_at":"2027-01-02T09:29:44.659874Z","updated_at":"2027-01-02T09:29:44.669473Z","withdrawn_at":null,"decided_by_id":null}
+09:29:44 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions "HTTP/1.1 200 OK"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions -> 200 (12 ms)
+  request : {'action': 'start_review', 'note': None}
+  response: {"id":"0c918a3b-d611-4a00-bd40-7bf63cb5813a","reference":"CLM-845FB020","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"750.00","description":"QA 045204b0 A along risk water article care tend.","incident_date":"2026-12-26","status":"UNDER_REVIEW","created_at":"2027-01-02T09:29:44.659874Z","updated_at":"2027-01-02T09:29:44.679178Z","withdrawn_at":null,"decided_by_id":null}
+09:29:44 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions "HTTP/1.1 200 OK"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions -> 200 (19 ms)
+  request : {'action': 'approve', 'note': None}
+  response: {"id":"0c918a3b-d611-4a00-bd40-7bf63cb5813a","reference":"CLM-845FB020","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"750.00","description":"QA 045204b0 A along risk water article care tend.","incident_date":"2026-12-26","status":"APPROVED","created_at":"2027-01-02T09:29:44.659874Z","updated_at":"2027-01-02T09:29:44.690832Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:44 INFO     httpx HTTP Request: POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions "HTTP/1.1 200 OK"
+09:29:44 DEBUG    claimdesk_qa.claimdesk_qa.api.client POST http://127.0.0.1:8000/api/v1/claims/0c918a3b-d611-4a00-bd40-7bf63cb5813a/transitions -> 200 (12 ms)
+  request : {'action': 'pay', 'note': None}
+  response: {"id":"0c918a3b-d611-4a00-bd40-7bf63cb5813a","reference":"CLM-845FB020","policy_id":"f84dc1ff-9c84-4eb5-838d-69374e5e07b6","claimant_id":"d6a20a08-9b4a-4ddc-bb82-7d4fc9ca41a8","amount":"750.00","description":"QA 045204b0 A along risk water article care tend.","incident_date":"2026-12-26","status":"PAID","created_at":"2027-01-02T09:29:44.659874Z","updated_at":"2027-01-02T09:29:44.710490Z","withdrawn_at":null,"decided_by_id":"5f2e651b-d397-4b9a-8cb4-eb908142979d"}
+09:29:44 DEBUG    claimdesk_qa.tests.conftest end tests/api/test_state_machine.py::test_a_claim_can_travel_the_full_lifecycle
